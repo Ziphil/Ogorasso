@@ -1,6 +1,6 @@
 //
 
-import {assertNever} from "source/util/misc";
+import {assertNever} from "../../util/misc";
 import {Anatomy} from "../anatomy";
 import {EXCEPTIONAL_SHORTS, getForm, getInflectionSort} from "./form";
 import {toInflectionSpecifier} from "./function";
