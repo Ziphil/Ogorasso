@@ -2,7 +2,7 @@
 
 import {AnatomyRelation, Dictionary, RootEntry, Word} from "../../dictionary";
 import {decodeInflectionDescriptor, getAllPossibleForms} from "../../function";
-import {mapObjectKey} from "../../util/misc";
+import {assertNever, mapObjectKey} from "../../util/misc";
 
 
 export function writeDictionary(dictionary: Dictionary): string {
@@ -51,11 +51,10 @@ function serializeAnatomyRelation(anatomy: AnatomyRelation): {} | null {
         constituents: anatomy.constituents
       };
       return json;
-    } else if (anatomy.kind === "exceptional") {
+    } else if (anatomy.kind === "exceptional" || anatomy.kind === "preposition" || anatomy.kind === "particle") {
       return null;
     } else {
-      anatomy satisfies never;
-      throw new Error("cannot happen");
+      return assertNever(anatomy.kind);
     }
   } else {
     return null;

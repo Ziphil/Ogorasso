@@ -14,3 +14,7 @@ export function mapObjectKey<K extends string, L extends string, T>(object: Reco
 export function isTruthy<T>(arg: T): arg is NonNullable<T> {
   return !!arg;
 }
+
+export function assertNever(value: never): never {
+  throw new Error("cannot happen");
+}

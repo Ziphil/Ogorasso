@@ -4,6 +4,7 @@ import {
   AnatomyRelation,
   CompoundAnatomyRelation,
   ExceptionalAnatomyRelation,
+  OtherAnatomyRelation,
   SimpleAffixEntry,
   SimplePatternEntry,
   SimpleRootEntry,
@@ -24,24 +25,58 @@ import {
 } from "../../function";
 
 
-export function parseAnatomyRelation(rawSpelling: string, rawRelations: Array<any>): AnatomyRelation | null {
-  if (rawRelations.some((rawRelation) => rawRelation["titles"][0] === "複合要素")) {
-    const constituents = parseConstituents(rawRelations);
+export function parseAnatomyRelation(rawSpelling: string, rawConcreteSections: Array<any>, rawAnatomyRelations: Array<any>): AnatomyRelation | null {
+  if (checkPrepositionAnatomyRelation(rawSpelling, rawConcreteSections, rawAnatomyRelations)) {
+    const spelling = rawSpelling;
+    return new OtherAnatomyRelation({kind: "preposition", spelling});
+  } else if (checkParticleAnatomyRelation(rawSpelling, rawConcreteSections, rawAnatomyRelations)) {
+    const spelling = rawSpelling;
+    return new OtherAnatomyRelation({kind: "particle", spelling});
+  } else if (checkCompoundAnatomyRelation(rawSpelling, rawConcreteSections, rawAnatomyRelations)) {
+    const constituents = parseConstituents(rawAnatomyRelations);
     return new CompoundAnatomyRelation({constituents});
-  } else if (EXCEPTIONAL_SURFACE_FORMS.has(rawSpelling) || EXCEPTIONAL_STEM_UNDERLYING_FORMS.has(rawSpelling)) {
+  } else if (checkExceptionalAnatomyRelation(rawSpelling, rawConcreteSections, rawAnatomyRelations)) {
     const spelling = rawSpelling;
     return new ExceptionalAnatomyRelation({spelling});
   } else {
-    const root = parseSimpleRootEntry(rawRelations);
-    const pattern = parseSimplePatternEntry(rawRelations);
-    const theme = parseSimpleThemeEntry(rawRelations) ?? inferSimpleThemeEntry(rawSpelling);
-    const affixes = parseAffixEntries(rawRelations);
+    const root = parseSimpleRootEntry(rawAnatomyRelations);
+    const pattern = parseSimplePatternEntry(rawAnatomyRelations);
+    const theme = parseSimpleThemeEntry(rawAnatomyRelations) ?? inferSimpleThemeEntry(rawSpelling);
+    const affixes = parseAffixEntries(rawAnatomyRelations);
     if (root !== null && pattern !== null && theme !== null) {
       return new SimplexAnatomyRelation({root, pattern, theme, affixes});
     } else {
       return null;
     }
   }
+}
+
+function checkPrepositionAnatomyRelation(rawSpelling: string, rawConcreteSections: Array<any>, rawAnatomyRelations: Array<any>): boolean {
+  if (rawConcreteSections.length > 0) {
+    const rawSection = rawConcreteSections[0];
+    const rawEquivalents = rawSection["equivalents"] as Array<any>;
+    return rawEquivalents.some((rawEquivalent) => rawEquivalent["titles"][0] === "前置辞");
+  } else {
+    return false;
+  }
+}
+
+function checkParticleAnatomyRelation(rawSpelling: string, rawConcreteSections: Array<any>, rawAnatomyRelations: Array<any>): boolean {
+  if (rawConcreteSections.length > 0) {
+    const rawSection = rawConcreteSections[0];
+    const rawEquivalents = rawSection["equivalents"] as Array<any>;
+    return rawEquivalents.some((rawEquivalent) => rawEquivalent["titles"][0] === "小辞");
+  } else {
+    return false;
+  }
+}
+
+function checkCompoundAnatomyRelation(rawSpelling: string, rawConcreteSections: Array<any>, rawAnatomyRelations: Array<any>): boolean {
+  return rawAnatomyRelations.some((rawRelation) => rawRelation["titles"][0] === "複合要素");
+}
+
+function checkExceptionalAnatomyRelation(rawSpelling: string, rawConcreteSections: Array<any>, rawAnatomyRelations: Array<any>): boolean {
+  return EXCEPTIONAL_SURFACE_FORMS.has(rawSpelling) || EXCEPTIONAL_STEM_UNDERLYING_FORMS.has(rawSpelling);
 }
 
 export function parseConstituents(rawRelations: Array<any>): ReadonlyArray<SimpleWord> {

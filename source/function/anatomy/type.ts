@@ -1,7 +1,7 @@
 //
 
 
-export type Sort = "verbant" | "substant";
+export type Sort = "verbant" | "substant" | "preposition" | "particle";
 
 export const RADICALS = ["к", "г", "х", "ҕ", "т", "д", "с", "з", "п", "б", "ф", "в", "ҫ", "ҙ", "ш", "ж", "ц", "ӟ", "ч", "ӝ", "ӈ", "н", "м", "л", "р", "й", "ў", "ъ"] as const;
 
@@ -49,4 +49,8 @@ export type ExceptionalAnatomy = {
   kind: "exceptional",
   spelling: string
 };
-export type Anatomy = SimplexAnatomy | ExceptionalAnatomy;
+export type OtherAnatomy = {
+  kind: "preposition" | "particle",
+  spelling: string
+};
+export type Anatomy = SimplexAnatomy | ExceptionalAnatomy | OtherAnatomy;

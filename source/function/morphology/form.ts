@@ -1,11 +1,12 @@
 //
 
-import {Anatomy, Sort} from "../anatomy";
+import {assertNever} from "../../util/misc";
+import {Anatomy, ExceptionalAnatomy, OtherAnatomy, SimplexAnatomy, Sort} from "../anatomy";
 import {surfaceEuphony, surfaceLightSyllables, surfaceMerger, surfaceWeakConsonants} from "../surfacing";
 import {isConsonant} from "../surfacing/grapheme";
 import {toInflectionSpecifier} from "./function";
 import {getInflectionAffixes} from "./inflection";
-import {Inflection, InflectionDescriptor} from "./type";
+import {Inflection, InflectionDescriptor, ParticleInflection, PrepositionInflection, SubstantInflection, VerbantInflection} from "./type";
 
 
 export const EXCEPTIONAL_SURFACE_FORMS = new Map<string, Map<InflectionDescriptor, string>>([
@@ -45,15 +46,44 @@ export const EXCEPTIONAL_SURFACE_FORMS = new Map<string, Map<InflectionDescripto
 ]);
 
 export function getForm(anatomy: Anatomy, inflection: Inflection): string {
-  const exceptionalForms = (anatomy.kind === "exceptional") ? EXCEPTIONAL_SURFACE_FORMS.get(anatomy.spelling) : undefined;
-  if (!exceptionalForms) {
-    const stemUnderlyingForm = surfaceLightSyllables(getStemUnderlyingForm(anatomy, inflection));
-    const underlyingForm = getUnderlyingForm(stemUnderlyingForm, anatomy, inflection);
-    const surfaceForm = surfaceMerger(surfaceWeakConsonants(surfaceEuphony(surfaceLightSyllables(underlyingForm))));
-    return surfaceForm;
+  if (anatomy.kind === "simplex") {
+    if (inflection.sort === "verbant" || inflection.sort === "substant") {
+      const stemUnderlyingForm = surfaceLightSyllables(getStemUnderlyingForm(anatomy, inflection));
+      const underlyingForm = getUnderlyingForm(stemUnderlyingForm, anatomy, inflection);
+      const surfaceForm = surfaceMerger(surfaceWeakConsonants(surfaceEuphony(surfaceLightSyllables(underlyingForm))));
+      return surfaceForm;
+    } else {
+      throw new Error("invalid combination of anatomy and inflection");
+    }
+  } else if (anatomy.kind === "exceptional") {
+    const exceptionalForms = EXCEPTIONAL_SURFACE_FORMS.get(anatomy.spelling);
+    if (exceptionalForms) {
+      const surfaceForm = exceptionalForms.get(toInflectionSpecifier(inflection)) ?? "";
+      return surfaceForm;
+    } else if (inflection.sort === "verbant" || inflection.sort === "substant") {
+      const stemUnderlyingForm = surfaceLightSyllables(getStemUnderlyingForm(anatomy, inflection));
+      const underlyingForm = getUnderlyingForm(stemUnderlyingForm, anatomy, inflection);
+      const surfaceForm = surfaceMerger(surfaceWeakConsonants(surfaceEuphony(surfaceLightSyllables(underlyingForm))));
+      return surfaceForm;
+    } else {
+      throw new Error("invalid combination of anatomy and inflection");
+    }
+  } else if (anatomy.kind === "preposition") {
+    if (inflection.sort === "preposition") {
+      const surfaceForm = getPrepositionSurfaceForm(anatomy, inflection);
+      return surfaceForm;
+    } else {
+      throw new Error("invalid combination of anatomy and inflection");
+    }
+  } else if (anatomy.kind === "particle") {
+    if (inflection.sort === "particle") {
+      const surfaceForm = getParticleSurfaceForm(anatomy, inflection);
+      return surfaceForm;
+    } else {
+      throw new Error("invalid combination of anatomy and inflection");
+    }
   } else {
-    const surfaceForm = exceptionalForms.get(toInflectionSpecifier(inflection)) ?? "";
-    return surfaceForm;
+    return assertNever(anatomy.kind);
   }
 }
 
@@ -74,13 +104,16 @@ export function getInflectionSort(anatomy: Anatomy): Sort {
     } else {
       return "substant";
     }
+  } else if (anatomy.kind === "preposition") {
+    return "preposition";
+  } else if (anatomy.kind === "particle") {
+    return "particle";
   } else {
-    anatomy satisfies never;
-    throw new Error("cannot happen");
+    return assertNever(anatomy.kind);
   }
 }
 
-function getUnderlyingForm(stemUnderlyingForm: string, anatomy: Anatomy, inflection: Inflection): string {
+function getUnderlyingForm(stemUnderlyingForm: string, anatomy: SimplexAnatomy | ExceptionalAnatomy, inflection: VerbantInflection | SubstantInflection): string {
   const inflectionAffixes = getInflectionAffixes(inflection);
   let underlyingRealization = "";
   underlyingRealization += inflectionAffixes.prefixal.map((affix) => affix.replace(/‧/g, "")).join("");
@@ -106,7 +139,7 @@ function hasStemUnderlyingFormFinalGeminate(stemUnderlyingForm: string): boolean
   return stemUnderlyingForm.length >= 2 && isConsonant(stemUnderlyingForm[stemUnderlyingForm.length - 1]) && stemUnderlyingForm[stemUnderlyingForm.length - 1] === stemUnderlyingForm[stemUnderlyingForm.length - 2];
 }
 
-function hasStemUnderlyingFormGenderVowel(inflection: Inflection): boolean {
+function hasStemUnderlyingFormGenderVowel(inflection: VerbantInflection | SubstantInflection): boolean {
   return ("voice" in inflection && inflection.gender === "water") || ("phoricity" in inflection && inflection.gender === "water" && inflection.case === "nominative" && inflection.phoricity === "verbophoric");
 }
 
@@ -135,7 +168,7 @@ export const EXCEPTIONAL_SHORTS = new Set([
 /** 活用接辞のない語幹部分の基層形を計算します。
  * 語幹頭もしくは語幹末が重子音の場合でも、緩衝母音の а や е は付与されません (これは `getUnderlyingForm` 関数で付加される)。
  * また、語末型語型接辞は無視されます (これは活用接辞として扱って `getUnderlyingForm` 関数で追加する)。 */
-function getStemUnderlyingForm(anatomy: Anatomy, inflection: Inflection): string {
+function getStemUnderlyingForm(anatomy: SimplexAnatomy | ExceptionalAnatomy, inflection: VerbantInflection | SubstantInflection): string {
   if (anatomy.kind === "simplex") {
     const {root, pattern, theme, affixes} = anatomy;
     if (root.length === 3) {
@@ -162,8 +195,7 @@ function getStemUnderlyingForm(anatomy: Anatomy, inflection: Inflection): string
         coreUnderlyingRealization += affixes.suffixal.map((affix) => affix.replace(/‧/g, "")).join("");
         return coreUnderlyingRealization;
       } else {
-        pattern satisfies never;
-        throw new Error("cannot happen");
+        return assertNever(pattern);
       }
     } else {
       if (pattern.sort === "verbant") {
@@ -193,8 +225,7 @@ function getStemUnderlyingForm(anatomy: Anatomy, inflection: Inflection): string
         coreUnderlyingRealization += affixes.suffixal.map((affix) => affix.replace(/‧/g, "")).join("");
         return coreUnderlyingRealization;
       } else {
-        pattern satisfies never;
-        throw new Error("cannot happen");
+        return assertNever(pattern);
       }
     }
   } else if (anatomy.kind === "exceptional") {
@@ -204,7 +235,43 @@ function getStemUnderlyingForm(anatomy: Anatomy, inflection: Inflection): string
       return EXCEPTIONAL_STEM_UNDERLYING_FORMS.get(anatomy.spelling) ?? "";
     }
   } else {
-    anatomy satisfies never;
-    throw new Error("cannot happen");
+    return assertNever(anatomy);
+  }
+}
+
+export const PREPOSITION_ATTACHED_SURFACE_FORMS = new Map<InflectionDescriptor, string>([
+  ["preposition.attached.verbophoric.nominative", "у̂к"],
+  ["preposition.attached.verbophoric.accusative", "о̂к"],
+  ["preposition.attached.verbophoric.dative", "о̂сок"],
+  ["preposition.attached.verbophoric.ablative", "о̂замок"],
+  ["preposition.attached.verbophoric.instrumental", "у̂ток"],
+  ["preposition.attached.verbophoric.locative", "е̂ок"],
+  ["preposition.attached.substophoric.nominative", "о̂вок"],
+  ["preposition.attached.substophoric.accusative", "о̂вахок"],
+  ["preposition.attached.substophoric.dative", "о̂васок"],
+  ["preposition.attached.substophoric.ablative", "о̂взамок"],
+  ["preposition.attached.substophoric.instrumental", "о̂воток"],
+  ["preposition.attached.substophoric.locative", "о̂веок"]
+]);
+
+function getPrepositionSurfaceForm(anatomy: OtherAnatomy, inflection: PrepositionInflection): string {
+  if (inflection.type === "single") {
+    return anatomy.spelling;
+  } else if (inflection.type === "attached") {
+    const actualStem = (anatomy.spelling.endsWith("а")) ? anatomy.spelling.slice(0, -1) : anatomy.spelling;
+    const additionalConsonant = (anatomy.spelling.length <= 2) ? "к" : "";
+    return `${actualStem}${additionalConsonant}${PREPOSITION_ATTACHED_SURFACE_FORMS.get(toInflectionSpecifier(inflection)) ?? ""}`;
+  } else {
+    return assertNever(inflection);
+  }
+}
+
+function getParticleSurfaceForm(anatomy: OtherAnatomy, inflection: ParticleInflection): string {
+  if (inflection.type === "single") {
+    return anatomy.spelling;
+  } else if (inflection.type === "attached") {
+    return `и́${anatomy.spelling}`;
+  } else {
+    return assertNever(inflection.type);
   }
 }

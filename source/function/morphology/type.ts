@@ -67,5 +67,22 @@ export type VerbantInflectionDescriptor =
   `verbant.${"base"}.${Voice}.${Tense}.${Person}.${Gender}` |
   `verbant.${"noun" | "adjective"}.${Voice}.${Phoricity}.${Gender}.${Case}.${Definiteness}`;
 
-export type Inflection = VerbantInflection | SubstantInflection;
-export type InflectionDescriptor = VerbantInflectionDescriptor | SubstantInflectionDescriptor;
+export type PrepositionInflection = {
+  sort: "preposition",
+  type: "single"
+} | {
+  sort: "preposition",
+  type: "attached",
+  phoricity: Phoricity,
+  case: Case
+};
+export type PrepositionInflectionDescriptor = "preposition.single" | `preposition.attached.${Phoricity}.${Case}`;
+
+export type ParticleInflection = {
+  sort: "particle",
+  type: "single" | "attached"
+};
+export type ParticleInflectionDescriptor = `particle.${"single" | "attached"}`;
+
+export type Inflection = VerbantInflection | SubstantInflection | PrepositionInflection | ParticleInflection;
+export type InflectionDescriptor = VerbantInflectionDescriptor | SubstantInflectionDescriptor | PrepositionInflectionDescriptor | ParticleInflectionDescriptor;
