@@ -500,4 +500,14 @@ describe("inflections", () => {
       {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite"}
     )).toBe("ӈи̂чоа");
   });
+  test("random 7", () => {
+    expect(getForm(
+      {kind: "simplex", root: ["м", "ў", "ӟ"], pattern: {sort: "verbant", type: "doubleMedial"}, theme: "и", affixes: {prefixal: [], infixal: [], suffixal: [], terminal: []}},
+      {sort: "verbant", category: "base", voice: "active", tense: "present", person: "thirdDefinite", gender: "water"}
+    )).toBe("мае̂з");
+    expect(getForm(
+      {kind: "simplex", root: ["м", "ў", "ӟ"], pattern: {sort: "verbant", type: "doubleMedial"}, theme: "и", affixes: {prefixal: [], infixal: [], suffixal: [], terminal: []}},
+      {sort: "verbant", category: "base", voice: "passive", tense: "present", person: "thirdDefinite", gender: "water"}
+    )).toBe("до̀мае̂з");
+  });
 });

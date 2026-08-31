@@ -28,8 +28,16 @@ export function isLongVowel(grapheme: Grapheme): boolean {
   return isVowel(grapheme) && LONG_DIACTIRICS.has(grapheme[1]);
 }
 
+export function isCircumflexVowel(grapheme: Grapheme): boolean {
+  return isVowel(grapheme) && grapheme[1] === "\u0302";
+}
+
 export function isSolidLongVowel(grapheme: Grapheme): boolean {
   return isLongVowel(grapheme) && grapheme !== "а";
+}
+
+export function isSolidCircumflexVowel(grapheme: Grapheme): boolean {
+  return isCircumflexVowel(grapheme) && grapheme !== "а";
 }
 
 export function isConsonant(grapheme: Grapheme): boolean {
