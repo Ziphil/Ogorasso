@@ -136,6 +136,7 @@ export function deserializeEquivalent(rawEquivalent: any): Equivalent {
     titles: rawEquivalent["titles"],
     terms: rawEquivalent["terms"],
     termString: rawEquivalent["termString"],
+    fozinic: false,
     hidden: rawEquivalent["hidden"]
   } satisfies Equivalent;
   return equivalent;
