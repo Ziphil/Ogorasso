@@ -5,6 +5,7 @@ import {PatternEntry} from "./entry/pattern";
 import {RootEntry} from "./entry/root";
 import {ThemeEntry} from "./entry/theme";
 import {Word} from "./entry/word";
+import {RootMatch, RootParameter} from "./root-parameter";
 import {WordMatch, WordParameter} from "./word-parameter";
 
 
@@ -30,6 +31,17 @@ export class Dictionary {
       const matches = parameter.match(word);
       if (matches.length > 0) {
         results.push([word, matches]);
+      }
+    }
+    return results;
+  }
+
+  public searchRoots(parameter: RootParameter): Array<SearchResult<RootEntry, RootMatch>> {
+    const results = [] as Array<SearchResult<RootEntry, RootMatch>>;
+    for (const root of this.roots) {
+      const matches = parameter.match(root);
+      if (matches.length > 0) {
+        results.push([root, matches]);
       }
     }
     return results;
