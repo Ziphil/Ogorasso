@@ -1,7 +1,7 @@
 //
 
 import {Word} from "../entry";
-import {WordIgnoreOptions, WordMode, WordParameter, WordType, createCandidates, createMatcher, normalizeString} from "./common";
+import {Matcher, WordIgnoreOptions, WordMode, WordParameter, WordType, createCandidates, createMatcher} from "./common";
 
 
 export class NormalWordParameter extends WordParameter {
@@ -10,6 +10,7 @@ export class NormalWordParameter extends WordParameter {
   public readonly mode: WordMode;
   public readonly type: WordType;
   public readonly ignoreOptions: WordIgnoreOptions;
+  private readonly matcher: Matcher;
 
   public constructor(text: string, mode: WordMode, type: WordType, ignoreOptions: WordIgnoreOptions) {
     super();
@@ -17,17 +18,12 @@ export class NormalWordParameter extends WordParameter {
     this.mode = mode;
     this.type = type;
     this.ignoreOptions = ignoreOptions;
+    this.matcher = createMatcher(text, type, ignoreOptions);
   }
 
   public match(word: Word): boolean {
     const candidates = createCandidates(word, this.mode);
-    const matcher = createMatcher(this.type, this.ignoreOptions);
-    const normalizedText = normalizeString(this.text, (this.type === "regular") ? {...this.ignoreOptions, case: false} : this.ignoreOptions);
-    const predicate = candidates.some((candidate) => {
-      const normalizedCandidate = normalizeString(candidate, this.ignoreOptions);
-      return matcher(normalizedText, normalizedCandidate);
-    });
-    return predicate;
+    return candidates.some(this.matcher);
   }
 
 }

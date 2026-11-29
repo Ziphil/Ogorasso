@@ -22,33 +22,37 @@ export function createCandidates(word: Word, mode: WordMode): ReadonlyArray<stri
   }
 }
 
-export function createMatcher(type: WordType, ignoreOptions?: WordIgnoreOptions): Matcher {
+export function createMatcher(text: string, type: WordType, ignoreOptions: WordIgnoreOptions): Matcher {
   if (type === "exact") {
-    const matcher = function (text: string, candidate: string): boolean {
-      return candidate === text;
+    const normalizedText = normalizeString(text, ignoreOptions);
+    const matcher = function (candidate: string): boolean {
+      return normalizeString(candidate, ignoreOptions) === normalizedText;
     };
     return matcher;
   } else if (type === "prefix") {
-    const matcher = function (text: string, candidate: string): boolean {
-      return candidate.startsWith(text);
+    const normalizedText = normalizeString(text, ignoreOptions);
+    const matcher = function (candidate: string): boolean {
+      return normalizeString(candidate, ignoreOptions).startsWith(normalizedText);
     };
     return matcher;
   } else if (type === "suffix") {
-    const matcher = function (text: string, candidate: string): boolean {
-      return candidate.endsWith(text);
+    const normalizedText = normalizeString(text, ignoreOptions);
+    const matcher = function (candidate: string): boolean {
+      return normalizeString(candidate, ignoreOptions).endsWith(normalizedText);
     };
     return matcher;
   } else if (type === "part") {
-    const matcher = function (text: string, candidate: string): boolean {
-      return candidate.includes(text);
+    const normalizedText = normalizeString(text, ignoreOptions);
+    const matcher = function (candidate: string): boolean {
+      return normalizeString(candidate, ignoreOptions).includes(normalizedText);
     };
     return matcher;
   } else if (type === "regular") {
-    const matcher = function (text: string, candidate: string): boolean {
-      try {
-        const regexp = new RegExp(text, (ignoreOptions?.case) ? "mi" : "m");
-        return candidate.match(regexp) !== null;
-      } catch (error) {
+    const regexp = createRegExp(normalizeString(text, {...ignoreOptions, case: false}), ignoreOptions.case);
+    const matcher = function (candidate: string): boolean {
+      if (regexp !== null) {
+        return regexp.test(normalizeString(candidate, ignoreOptions));
+      } else {
         return false;
       }
     };
@@ -58,7 +62,15 @@ export function createMatcher(type: WordType, ignoreOptions?: WordIgnoreOptions)
   }
 }
 
-export function normalizeString(string: string, ignoreOptions?: WordIgnoreOptions): string {
+function createRegExp(pattern: string, ignoreCase: boolean): RegExp | null {
+  try {
+    return new RegExp(pattern, (ignoreCase) ? "mi" : "m");
+  } catch (error) {
+    return null;
+  }
+}
+
+function normalizeString(string: string, ignoreOptions?: WordIgnoreOptions): string {
   if (ignoreOptions !== undefined) {
     if (ignoreOptions.case) {
       string = string.toLowerCase();
@@ -84,4 +96,4 @@ export type WordType = (typeof WORD_TYPES)[number];
 
 export type WordIgnoreOptions = Readonly<Record<"case" | "diacritic" | "space" | "wave", boolean>>;
 
-export type Matcher = (text: string, candidate: string) => boolean;
+export type Matcher = (candidate: string) => boolean;
