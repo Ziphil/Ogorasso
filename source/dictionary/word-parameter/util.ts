@@ -70,7 +70,7 @@ function normalizeString(string: string, ignoreOptions?: WordIgnoreOptions): str
       string = string.toLowerCase();
     }
     if (ignoreOptions.diacritic) {
-      string = string.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      string = string.replace(/[\u0300\u0301\u0302]/g, "");
     }
     if (ignoreOptions.space) {
       string = string.replace(/\s/g, "");
