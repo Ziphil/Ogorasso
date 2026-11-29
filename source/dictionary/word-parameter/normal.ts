@@ -1,12 +1,14 @@
 //
 
+import {Kind} from "../../util/misc";
 import {Word} from "../entry";
-import {WordIgnoreOptions, WordMatch, WordMode, WordParameter, WordType} from "./common";
+import {WordIgnoreOptions, WordMatch, WordMode, WordType} from "./type";
 import {Matcher, createCandidates, createMatcher} from "./util";
 
 
-export class NormalWordParameter extends WordParameter {
+export class NormalWordParameter implements Kind<"normal"> {
 
+  public readonly kind: "normal";
   public readonly text: string;
   public readonly mode: WordMode;
   public readonly type: WordType;
@@ -14,7 +16,7 @@ export class NormalWordParameter extends WordParameter {
   private readonly matchers: {direct: Matcher, inflection: Matcher | null};
 
   public constructor(text: string, mode: WordMode, type: WordType, ignoreOptions: WordIgnoreOptions) {
-    super();
+    this.kind = "normal";
     this.text = text;
     this.mode = mode;
     this.type = type;

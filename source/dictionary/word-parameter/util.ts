@@ -1,7 +1,7 @@
 //
 
 import {Word} from "../entry";
-import {WordIgnoreOptions, WordMode, WordType} from "./common";
+import {WordIgnoreOptions, WordMode, WordType} from "./type";
 
 
 export function createCandidates(word: Word, mode: WordMode): ReadonlyArray<string> {

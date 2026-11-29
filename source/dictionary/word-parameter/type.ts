@@ -1,14 +1,6 @@
 //
 
 import {Inflection} from "../../function";
-import {Word} from "../entry";
-
-
-export abstract class WordParameter {
-
-  public abstract match(word: Word): Array<WordMatch>;
-
-}
 
 
 export const WORD_MODES = ["spelling", "term", "both"] as const;
