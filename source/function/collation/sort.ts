@@ -53,5 +53,15 @@ export function convertSortWeightToSortKey(sortWeight: SpellingSortWeight): stri
   return String.fromCodePoint(...sortWeight.map((weight) => weight + 0x22));
 }
 
+export function compareSortKey(firstSortKey: string, secondSortKey: string): number {
+  if (firstSortKey < secondSortKey) {
+    return -1;
+  } else if (firstSortKey > secondSortKey) {
+    return 1;
+  } else {
+    return 0;
+  }
+}
+
 export type CharSortWeight = readonly [letter: number, diacritic: number];
 export type SpellingSortWeight = ReadonlyArray<number>;

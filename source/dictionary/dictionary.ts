@@ -1,5 +1,6 @@
 //
 
+import {compareSortKey} from "../function";
 import {AffixEntry} from "./entry/affix";
 import {PatternEntry} from "./entry/pattern";
 import {RootEntry} from "./entry/root";
@@ -33,6 +34,7 @@ export class Dictionary {
         results.push([word, matches]);
       }
     }
+    results.sort((first, second) => compareSortKey(first[0].spellingSortKey, second[0].spellingSortKey) || first[0].number - second[0].number);
     return results;
   }
 
@@ -44,6 +46,7 @@ export class Dictionary {
         results.push([root, matches]);
       }
     }
+    results.sort((first, second) => compareSortKey(first[0].rootSortKey, second[0].rootSortKey) || first[0].number - second[0].number);
     return results;
   }
 
