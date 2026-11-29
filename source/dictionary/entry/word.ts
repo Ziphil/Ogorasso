@@ -1,6 +1,6 @@
 //
 
-import {Inflection, ParticleInflection, PrepositionInflection, SubstantInflection, VerbantInflection, getAllPossibleInflections, getForm} from "../../function";
+import {Inflection, getAllPossibleInflections, getForm} from "../../function";
 import {calcSpellingSortWeight, convertSortWeightToSortKey} from "../../function/collation/sort";
 import type {Kind} from "../../util/misc";
 import type {AnatomyRelation} from "../anatomy";
@@ -40,7 +40,7 @@ export class Word extends SimpleWord implements Kind<"word"> {
     this.separatedSpellings = initializer.separatedSpellings;
   }
 
-  public getAllPossibleInflections(): Array<SubstantInflection> | Array<VerbantInflection> | Array<PrepositionInflection> | Array<ParticleInflection> {
+  public getAllPossibleInflections(): Array<Inflection> {
     const anatomy = this.anatomy?.toPlain();
     if (anatomy !== undefined && anatomy !== null) {
       return getAllPossibleInflections(anatomy);

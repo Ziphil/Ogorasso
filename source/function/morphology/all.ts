@@ -2,13 +2,14 @@
 
 import {assertNever} from "../../util/misc";
 import {Anatomy} from "../anatomy";
-import {EXCEPTIONAL_SHORTS, getForm, getInflectionSort} from "./form";
+import {EXCEPTIONAL_SHORTS, EXCEPTIONAL_SURFACE_FORMS, getForm, getInflectionSort} from "./form";
 import {toInflectionSpecifier} from "./function";
 import {
   ADVERB_TYPES,
   CASES,
   DEFINITENESSES,
   GENDERS,
+  Inflection,
   InflectionDescriptor,
   PERSONS,
   PHORICITIES,
@@ -21,7 +22,18 @@ import {
 } from "./type";
 
 
-export function getAllPossibleInflections(anatomy: Anatomy): Array<SubstantInflection> | Array<VerbantInflection> | Array<PrepositionInflection> | Array<ParticleInflection> {
+export function getAllPossibleInflections(anatomy: Anatomy): Array<Inflection> {
+  const inflections = getAllPossibleInflectionsBySort(anatomy);
+  const exceptionalForms = (anatomy.kind === "exceptional") ? EXCEPTIONAL_SURFACE_FORMS.get(anatomy.spelling) : undefined;
+  if (exceptionalForms === undefined) {
+    return inflections;
+  } else {
+    const filteredInflections = (inflections).filter((inflection) => exceptionalForms.has(toInflectionSpecifier(inflection)));
+    return filteredInflections ;
+  }
+}
+
+function getAllPossibleInflectionsBySort(anatomy: Anatomy): Array<Inflection> {
   const sort = getInflectionSort(anatomy);
   if (sort === "substant") {
     const inflections = [] as Array<SubstantInflection>;

@@ -58,8 +58,12 @@ export function getForm(anatomy: Anatomy, inflection: Inflection): string {
   } else if (anatomy.kind === "exceptional") {
     const exceptionalForms = EXCEPTIONAL_SURFACE_FORMS.get(anatomy.spelling);
     if (exceptionalForms) {
-      const surfaceForm = exceptionalForms.get(toInflectionSpecifier(inflection)) ?? "";
-      return surfaceForm;
+      const surfaceForm = exceptionalForms.get(toInflectionSpecifier(inflection));
+      if (surfaceForm !== undefined) {
+        return surfaceForm;
+      } else {
+        throw new Error("invalid combination of anatomy and inflection");
+      }
     } else if (inflection.sort === "verbant" || inflection.sort === "substant") {
       const stemUnderlyingForm = surfaceLightSyllables(getStemUnderlyingForm(anatomy, inflection));
       const underlyingForm = getUnderlyingForm(stemUnderlyingForm, anatomy, inflection);
@@ -119,7 +123,7 @@ function getUnderlyingForm(stemUnderlyingForm: string, anatomy: SimplexAnatomy |
   underlyingRealization += inflectionAffixes.prefixal.map((affix) => affix.replace(/‧/g, "")).join("");
   underlyingRealization += (hasStemUnderlyingFormInitialGeminate(stemUnderlyingForm) && inflectionAffixes.prefixal.length <= 0) ? "а" : "";
   underlyingRealization += stemUnderlyingForm;
-  underlyingRealization += (hasStemUnderlyingFormFinalGeminate(stemUnderlyingForm) && inflectionAffixes.suffixal.length <= 0) ? "е" : "";
+  underlyingRealization += ((hasStemUnderlyingFormFinalGeminate(stemUnderlyingForm) || isStemUnderlyingFormSingleConsonant(stemUnderlyingForm)) && inflectionAffixes.suffixal.length <= 0) ? "е" : "";
   underlyingRealization += inflectionAffixes.suffixal.map((affix) => affix.replace(/‧/g, "")).join("");
   if ("affixes" in anatomy && anatomy.affixes.terminal.length > 0) {
     const last = underlyingRealization[underlyingRealization.length - 1];
@@ -137,6 +141,10 @@ function hasStemUnderlyingFormInitialGeminate(stemUnderlyingForm: string): boole
 
 function hasStemUnderlyingFormFinalGeminate(stemUnderlyingForm: string): boolean {
   return stemUnderlyingForm.length >= 2 && isConsonant(stemUnderlyingForm[stemUnderlyingForm.length - 1]) && stemUnderlyingForm[stemUnderlyingForm.length - 1] === stemUnderlyingForm[stemUnderlyingForm.length - 2];
+}
+
+function isStemUnderlyingFormSingleConsonant(stemUnderlyingForm: string): boolean {
+  return stemUnderlyingForm.length === 1 && isConsonant(stemUnderlyingForm);
 }
 
 function hasStemUnderlyingFormGenderVowel(inflection: VerbantInflection | SubstantInflection): boolean {
