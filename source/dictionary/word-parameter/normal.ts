@@ -1,7 +1,8 @@
 //
 
 import {Word} from "../entry";
-import {Matcher, WordIgnoreOptions, WordMode, WordParameter, WordType, createCandidates, createMatcher} from "./common";
+import {WordIgnoreOptions, WordMatch, WordMode, WordParameter, WordType} from "./common";
+import {Matcher, createCandidates, createMatcher} from "./util";
 
 
 export class NormalWordParameter extends WordParameter {
@@ -10,7 +11,7 @@ export class NormalWordParameter extends WordParameter {
   public readonly mode: WordMode;
   public readonly type: WordType;
   public readonly ignoreOptions: WordIgnoreOptions;
-  private readonly matcher: Matcher;
+  private readonly matchers: {direct: Matcher, inflection: Matcher | null};
 
   public constructor(text: string, mode: WordMode, type: WordType, ignoreOptions: WordIgnoreOptions) {
     super();
@@ -18,12 +19,28 @@ export class NormalWordParameter extends WordParameter {
     this.mode = mode;
     this.type = type;
     this.ignoreOptions = ignoreOptions;
-    this.matcher = createMatcher(text, type, ignoreOptions);
+    this.matchers = {
+      direct: createMatcher(text, type, ignoreOptions),
+      inflection: (this.mode === "spelling" || this.mode === "both") ? createMatcher(text, type, {...ignoreOptions, space: false, wave: false}) : null
+    };
   }
 
-  public match(word: Word): boolean {
+  public match(word: Word): Array<WordMatch> {
+    const matches = [] as Array<WordMatch>;
     const candidates = createCandidates(word, this.mode);
-    return candidates.some(this.matcher);
+    if (candidates.some(this.matchers.direct)) {
+      matches.push({kind: "direct"});
+    }
+    if (this.matchers.inflection !== null) {
+      const inflections = word.getAllPossibleInflections();
+      for (const inflection of inflections) {
+        const form = word.getForm(inflection);
+        if (form !== undefined && this.matchers.inflection(form)) {
+          matches.push({kind: "inflection", inflection});
+        }
+      }
+    }
+    return matches;
   }
 
 }

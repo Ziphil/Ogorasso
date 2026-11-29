@@ -61,6 +61,39 @@
       ]
     },
     {
+      "id": "6acb2b564e2c3616f631741c",
+      "number": 396,
+      "spelling": "бал",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "小辞"
+              ],
+              "terms": [
+                "さらに",
+                "しかも",
+                "その上",
+                "加えて"
+              ],
+              "termString": "さらに, しかも, その上, 加えて",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        }
+      ]
+    },
+    {
       "id": "6aca550044d2232959c09d62",
       "number": 3038,
       "spelling": "балбу̂л",
@@ -546,6 +579,84 @@
               "spelling": "‹ве‧›"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148ef48e7a451c35bc14b",
+      "number": 280,
+      "spelling": "вос",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "前置辞"
+              ],
+              "terms": [
+                "の間で"
+              ],
+              "termString": "[И] ～の間で",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            },
+            {
+              "titles": [
+                "前置辞"
+              ],
+              "terms": [
+                "の間へ"
+              ],
+              "termString": "[С] ～の間へ",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            },
+            {
+              "titles": [
+                "前置辞"
+              ],
+              "terms": [
+                "の間から"
+              ],
+              "termString": "[М] ～の間から",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "前置辞"
+              ],
+              "terms": [
+                "の中で",
+                "のうちで"
+              ],
+              "termString": "[И] ～の中で, ～のうちで",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [
+            {
+              "title": "語義",
+              "text": "選択肢や範囲を表す。",
+              "hidden": false
+            }
+          ],
+          "phrases": [],
+          "variations": [],
+          "relations": []
         }
       ]
     },

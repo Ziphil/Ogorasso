@@ -5,7 +5,7 @@ import {PatternEntry} from "./entry/pattern";
 import {RootEntry} from "./entry/root";
 import {ThemeEntry} from "./entry/theme";
 import {Word} from "./entry/word";
-import {WordParameter} from "./word-parameter";
+import {WordMatch, WordParameter} from "./word-parameter";
 
 
 export class Dictionary {
@@ -24,8 +24,18 @@ export class Dictionary {
     this.themes = initializer.themes;
   }
 
-  public searchWords(parameter: WordParameter): ReadonlyArray<Word> {
-    return this.words.filter((word) => parameter.match(word));
+  public searchWords(parameter: WordParameter): Array<SearchResult<Word, WordMatch>> {
+    const results = [] as Array<SearchResult<Word, WordMatch>>;
+    for (const word of this.words) {
+      const matches = parameter.match(word);
+      if (matches.length > 0) {
+        results.push([word, matches]);
+      }
+    }
+    return results;
   }
 
 }
+
+
+export type SearchResult<E, M> = [E, Array<M>];
