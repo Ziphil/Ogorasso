@@ -2,7 +2,7 @@
 
 import fs from "fs/promises";
 import {beforeAll, describe, expect, test} from "vitest";
-import {Dictionary, NormalWordParameter, WordIgnoreOptions, WordMatch, WordParameter, readDictionary} from "../../source";
+import {Dictionary, ExactWordParameter, NormalWordParameter, WordIgnoreOptions, WordMatch, WordParameter, readDictionary} from "../../source";
 
 
 async function getDictionary(): Promise<Dictionary> {
@@ -27,7 +27,7 @@ function expectHitMatches(dictionary: Dictionary, parameter: WordParameter, numb
   expect(new Set(matches), message).toEqual(new Set(expectedMatches));
 }
 
-describe("search words", () => {
+describe("normal", () => {
   let dictionary = undefined as unknown as Dictionary;
   beforeAll(async () => {
     dictionary = await getDictionary();
@@ -98,7 +98,7 @@ describe("search words", () => {
   });
 });
 
-describe("suggest inflected forms", () => {
+describe("normal, suggest inflected forms", () => {
   let dictionary = undefined as unknown as Dictionary;
   beforeAll(async () => {
     dictionary = await getDictionary();
@@ -180,5 +180,30 @@ describe("suggest inflected forms", () => {
     expectHitMatches(dictionary, new NormalWordParameter("и́бал", "spelling", "exact", createIgnoreOptions({})), 396, [
       {kind: "inflection", inflection: {sort: "particle", type: "attached"}}
     ]);
+  });
+});
+
+describe("exact", () => {
+  let dictionary = undefined as unknown as Dictionary;
+  beforeAll(async () => {
+    dictionary = await getDictionary();
+  });
+  test("existing", () => {
+    expectHitNumbers(dictionary, new ExactWordParameter(780), [780]);
+    expectHitNumbers(dictionary, new ExactWordParameter(2617), [2617]);
+    expectHitNumbers(dictionary, new ExactWordParameter(280), [280]);
+    expectHitNumbers(dictionary, new ExactWordParameter(2286), [2286]);
+  });
+  test("non-existing", () => {
+    expectHitNumbers(dictionary, new ExactWordParameter(2311), []);
+    expectHitNumbers(dictionary, new ExactWordParameter(99999), []);
+    expectHitNumbers(dictionary, new ExactWordParameter(0), []);
+    expectHitNumbers(dictionary, new ExactWordParameter(-780), []);
+    expectHitNumbers(dictionary, new ExactWordParameter(780.5), []);
+  });
+  test("kinds of matches", () => {
+    expectHitMatches(dictionary, new ExactWordParameter(126), 126, [{kind: "direct"}]);
+    expectHitMatches(dictionary, new ExactWordParameter(2617), 2617, [{kind: "direct"}]);
+    expectHitMatches(dictionary, new ExactWordParameter(396), 396, [{kind: "direct"}]);
   });
 });
