@@ -30,6 +30,7 @@ export class Word extends SimpleWord implements Kind<"word"> {
   public readonly origin: Origin;
   public readonly oldSpellings: ReadonlyArray<string>;
   public readonly separatedSpellings: ReadonlyArray<string>;
+  #inflectedFormSpecs: ReadonlyArray<{inflection: Inflection, form: string}> | null;
 
   public constructor(initializer: Pick<Word, "number" | "spelling" | "sections" | "anatomy" | "origin" | "oldSpellings" | "separatedSpellings">) {
     super(initializer);
@@ -38,12 +39,20 @@ export class Word extends SimpleWord implements Kind<"word"> {
     this.origin = initializer.origin;
     this.oldSpellings = initializer.oldSpellings;
     this.separatedSpellings = initializer.separatedSpellings;
+    this.#inflectedFormSpecs = null;
   }
 
-  public getAllPossibleInflections(): Array<Inflection> {
+  public getAllPossibleInflectedFormSpecs(): ReadonlyArray<{inflection: Inflection, form: string}> {
+    if (this.#inflectedFormSpecs === null) {
+      this.#inflectedFormSpecs = this.calcAllPossibleInflectedFormSpecs();
+    }
+    return this.#inflectedFormSpecs;
+  }
+
+  private calcAllPossibleInflectedFormSpecs(): ReadonlyArray<{inflection: Inflection, form: string}> {
     const anatomy = this.anatomy?.toPlain();
     if (anatomy !== undefined && anatomy !== null) {
-      return getAllPossibleInflections(anatomy);
+      return getAllPossibleInflections(anatomy).map((inflection) => ({inflection, form: getForm(anatomy, inflection)}));
     } else {
       return [];
     }

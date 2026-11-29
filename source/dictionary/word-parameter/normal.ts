@@ -34,10 +34,8 @@ export class NormalWordParameter implements Kind<"normal"> {
       matches.push({kind: "direct"});
     }
     if (this.matchers.inflection !== null) {
-      const inflections = word.getAllPossibleInflections();
-      for (const inflection of inflections) {
-        const form = word.getForm(inflection);
-        if (form !== undefined && this.matchers.inflection(form)) {
+      for (const {inflection, form} of word.getAllPossibleInflectedFormSpecs()) {
+        if (this.matchers.inflection(form)) {
           matches.push({kind: "inflection", inflection});
         }
       }

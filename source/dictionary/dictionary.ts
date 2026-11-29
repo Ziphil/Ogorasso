@@ -26,6 +26,14 @@ export class Dictionary {
     this.themes = initializer.themes;
   }
 
+  /** 全単語の変化形を事前に計算します。
+   * 変化形は初回の検索時にも計算されるので呼ばなくても動作しますが、読み込み直後に呼んでおくと最初の検索も速くなります。 */
+  public prepareWordInflectedFormSpecs(): void {
+    for (const word of this.words) {
+      word.getAllPossibleInflectedFormSpecs();
+    }
+  }
+
   public searchWords(parameter: WordParameter): Array<SearchResult<Word, WordMatch>> {
     const results = [] as Array<SearchResult<Word, WordMatch>>;
     for (const word of this.words) {
