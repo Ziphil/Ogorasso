@@ -17,7 +17,7 @@ export const PATTERN_DATA = new Map<string, Pattern>([
   ["аккатө̂п", {sort: "verbant", type: "doubleInitial"}],
   ["кө̂тап", {sort: "substant", type: "ground"}],
   ["кө̂ттап", {sort: "substant", type: "doubleMedial"}],
-  ["кө̂тaппе", {sort: "substant", type: "doubleFinal"}],
+  ["кө̂таппе", {sort: "substant", type: "doubleFinal"}],
   ["аккө̂тап", {sort: "substant", type: "doubleInitial"}]
 ] as const);
 
