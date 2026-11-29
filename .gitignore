@@ -1,6 +1,7 @@
 node_modules
 dist
 script/file
+test/dictionary/original.zpdc
 *.code-workspace
 *.env
 .vscode

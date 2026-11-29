@@ -21,8 +21,8 @@ export class NormalWordParameter extends WordParameter {
 
   public match(word: Word): boolean {
     const candidates = createCandidates(word, this.mode);
-    const matcher = createMatcher(this.type);
-    const normalizedText = normalizeString(this.text, this.ignoreOptions);
+    const matcher = createMatcher(this.type, this.ignoreOptions);
+    const normalizedText = normalizeString(this.text, (this.type === "regular") ? {...this.ignoreOptions, case: false} : this.ignoreOptions);
     const predicate = candidates.some((candidate) => {
       const normalizedCandidate = normalizeString(candidate, this.ignoreOptions);
       return matcher(normalizedText, normalizedCandidate);

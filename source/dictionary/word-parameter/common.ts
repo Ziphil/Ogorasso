@@ -22,7 +22,7 @@ export function createCandidates(word: Word, mode: WordMode): ReadonlyArray<stri
   }
 }
 
-export function createMatcher(type: WordType): Matcher {
+export function createMatcher(type: WordType, ignoreOptions?: WordIgnoreOptions): Matcher {
   if (type === "exact") {
     const matcher = function (text: string, candidate: string): boolean {
       return candidate === text;
@@ -46,7 +46,7 @@ export function createMatcher(type: WordType): Matcher {
   } else if (type === "regular") {
     const matcher = function (text: string, candidate: string): boolean {
       try {
-        const regexp = new RegExp(text, "m");
+        const regexp = new RegExp(text, (ignoreOptions?.case) ? "mi" : "m");
         return candidate.match(regexp) !== null;
       } catch (error) {
         return false;

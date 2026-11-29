@@ -1,7 +1,7 @@
 //
 
 import {describe, expect, test} from "vitest";
-import {Anatomy, getForm} from "../source";
+import {Anatomy, getForm} from "../../source";
 
 
 describe("inflections", () => {
