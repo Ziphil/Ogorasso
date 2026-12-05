@@ -49,13 +49,13 @@ export function deserializeEntry(rawEntry: any): Entry {
 export function deserializeWord(rawEntry: any): Word {
   const rawSections = rawEntry["sections"] as Array<any>;
   const lastRawSection = rawSections[rawSections.length - 1];
-  const concreteRawSections = (lastRawSection !== undefined && checkAnatomySection(lastRawSection)) ? rawSections.slice(0, -1) : rawSections;
+  const rawConcreteSections = (lastRawSection !== undefined && checkAnatomySection(lastRawSection)) ? rawSections.slice(0, -1) : rawSections;
   const rawAnatomyRelations = (lastRawSection !== undefined && checkAnatomySection(lastRawSection)) ? lastRawSection["relations"] as Array<any> : [];
   const word = new Word({
     number: +rawEntry["number"],
     spelling: rawEntry["spelling"],
-    anatomy: parseAnatomyRelation(rawEntry["spelling"], rawAnatomyRelations) ?? null,
-    sections: concreteRawSections.map(deserializeSection),
+    anatomy: parseAnatomyRelation(rawEntry["spelling"], rawConcreteSections, rawAnatomyRelations) ?? null,
+    sections: rawConcreteSections.map(deserializeSection),
     origin: (rawEntry["tags"].includes("借用語基")) ? "loan" : (rawEntry["tags"].includes("外来語基")) ? "foreign" : "proper",
     oldSpellings: (lastRawSection !== undefined && rawAnatomyRelations !== null) ? extractOldSpellings(lastRawSection) : [],
     separatedSpellings: (lastRawSection !== undefined && rawAnatomyRelations !== null) ? extractSeparatedSpellings(lastRawSection) : []
@@ -136,6 +136,7 @@ export function deserializeEquivalent(rawEquivalent: any): Equivalent {
     titles: rawEquivalent["titles"],
     terms: rawEquivalent["terms"],
     termString: rawEquivalent["termString"],
+    fozinic: false,
     hidden: rawEquivalent["hidden"]
   } satisfies Equivalent;
   return equivalent;

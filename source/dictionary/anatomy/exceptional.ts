@@ -14,7 +14,7 @@ export class ExceptionalAnatomyRelation implements Kind<"exceptional"> {
     this.spelling = initializer.spelling;
   }
 
-  public toPlain(): ExceptionalAnatomy | null {
+  public toPlain(): ExceptionalAnatomy {
     return {
       kind: "exceptional",
       spelling: this.spelling

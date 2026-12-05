@@ -1,10 +1,14 @@
 //
 
-import {Grapheme, extractDiacritic, extractLetter, isSolidLongVowel, isSolidWeakConsonant, isVowel, isWeakConsonant, toGraphemes} from "./grapheme";
+import {Grapheme, extractDiacritic, extractLetter, isSolidCircumflexVowel, isSolidLongVowel, isSolidWeakConsonant, isVowel, isWeakConsonant, toGraphemes} from "./grapheme";
 
 
 export function surfaceWeakConsonants(text: string): string {
-  const graphemes = desactivateGeminatedWeakConsonant([...toGraphemes(text)]);
+  return surfaceWeakConsonantsOnGraphemes(toGraphemes(text)).join("");
+}
+
+export function surfaceWeakConsonantsOnGraphemes(sourceGraphemes: ReadonlyArray<Grapheme>): Array<Grapheme> {
+  const graphemes = desactivateGeminatedWeakConsonant([...sourceGraphemes]);
   let index = 0;
   while (index < graphemes.length) {
     const fusingGraphemes = getFusingGraphemes(graphemes, index);
@@ -19,7 +23,7 @@ export function surfaceWeakConsonants(text: string): string {
     }
     index ++;
   }
-  return graphemes.join("");
+  return graphemes;
 }
 
 function desactivateGeminatedWeakConsonant(graphemes: Array<Grapheme>): Array<Grapheme> {
@@ -30,9 +34,9 @@ function desactivateGeminatedWeakConsonant(graphemes: Array<Grapheme>): Array<Gr
     if (isWeakConsonant(leftGrapheme) && isWeakConsonant(rightGrapheme) && leftGrapheme === rightGrapheme) {
       const precedingGraphemes = graphemes.slice(0, index);
       const followingGraphemes = graphemes.slice(index + 2);
-      if (precedingGraphemes.some((grapheme) => isSolidLongVowel(grapheme))) {
+      if (precedingGraphemes.some((grapheme) => isSolidCircumflexVowel(grapheme))) {
         graphemes.splice(index, 2, leftGrapheme, "ъ");
-      } else if (followingGraphemes.some((grapheme) => isSolidLongVowel(grapheme))) {
+      } else if (followingGraphemes.some((grapheme) => isSolidCircumflexVowel(grapheme))) {
         graphemes.splice(index, 2, "ъ", rightGrapheme);
       }
     }

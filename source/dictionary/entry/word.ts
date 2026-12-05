@@ -1,5 +1,7 @@
 //
 
+import {Inflection, getAllPossibleInflections, getForm} from "../../function";
+import {calcSpellingSortWeight, convertSortWeightToSortKey} from "../../function/collation/sort";
 import type {Kind} from "../../util/misc";
 import type {AnatomyRelation} from "../anatomy";
 
@@ -9,11 +11,13 @@ export class SimpleWord implements Kind<"word"> {
   public readonly kind: "word";
   public readonly number: number;
   public readonly spelling: string;
+  public readonly spellingSortKey: string;
 
   public constructor(initializer: Pick<SimpleWord, "number" | "spelling">) {
     this.kind = "word";
     this.number = initializer.number;
     this.spelling = initializer.spelling;
+    this.spellingSortKey = convertSortWeightToSortKey(calcSpellingSortWeight(initializer.spelling));
   }
 
 }
@@ -26,6 +30,7 @@ export class Word extends SimpleWord implements Kind<"word"> {
   public readonly origin: Origin;
   public readonly oldSpellings: ReadonlyArray<string>;
   public readonly separatedSpellings: ReadonlyArray<string>;
+  #inflectedFormSpecs: ReadonlyArray<{inflection: Inflection, form: string}> | null;
 
   public constructor(initializer: Pick<Word, "number" | "spelling" | "sections" | "anatomy" | "origin" | "oldSpellings" | "separatedSpellings">) {
     super(initializer);
@@ -34,6 +39,32 @@ export class Word extends SimpleWord implements Kind<"word"> {
     this.origin = initializer.origin;
     this.oldSpellings = initializer.oldSpellings;
     this.separatedSpellings = initializer.separatedSpellings;
+    this.#inflectedFormSpecs = null;
+  }
+
+  public getAllPossibleInflectedFormSpecs(): ReadonlyArray<{inflection: Inflection, form: string}> {
+    if (this.#inflectedFormSpecs === null) {
+      this.#inflectedFormSpecs = this.calcAllPossibleInflectedFormSpecs();
+    }
+    return this.#inflectedFormSpecs;
+  }
+
+  private calcAllPossibleInflectedFormSpecs(): ReadonlyArray<{inflection: Inflection, form: string}> {
+    const anatomy = this.anatomy?.toPlain();
+    if (anatomy !== undefined && anatomy !== null) {
+      return getAllPossibleInflections(anatomy).map((inflection) => ({inflection, form: getForm(anatomy, inflection)}));
+    } else {
+      return [];
+    }
+  }
+
+  public getForm(inflection: Inflection): string | undefined {
+    const anatomy = this.anatomy?.toPlain();
+    if (anatomy !== undefined && anatomy !== null) {
+      return getForm(anatomy, inflection);
+    } else {
+      return undefined;
+    }
   }
 
 }
@@ -54,6 +85,7 @@ export interface Equivalent {
   readonly titles: ReadonlyArray<string>;
   readonly terms: ReadonlyArray<string>;
   readonly termString: string;
+  readonly fozinic: boolean;
   readonly hidden: boolean;
 
 }

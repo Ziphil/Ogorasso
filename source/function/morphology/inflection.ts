@@ -1,8 +1,8 @@
 //
 
-import {isTruthy} from "../../util/misc";
+import {assertNever, isTruthy} from "../../util/misc";
 import {Affixes} from "../anatomy";
-import {AdverbType, Case, Definiteness, Gender, Inflection, Person, Phoricity, Tense, Voice} from "./type";
+import {AdverbType, Case, Definiteness, Gender, Inflection, Person, Phoricity, SubstantInflection, Tense, VerbantInflection, Voice} from "./type";
 
 
 export type InflectionAffixes = Pick<Affixes, "prefixal" | "suffixal">;
@@ -29,10 +29,9 @@ export function getInflectionAffixes(inflection: Inflection): InflectionAffixes 
         suffixal: adpredicativeAffixes.suffixal
       };
     } else {
-      inflection.category satisfies never;
-      throw new Error("cannot happen");
+      return assertNever(inflection.category);
     }
-  } else {
+  } else if (inflection.sort === "verbant") {
     if (inflection.category === "base") {
       const baseAffixes = getVerbantBaseInflectionAffixes(inflection);
       return {
@@ -47,9 +46,12 @@ export function getInflectionAffixes(inflection: Inflection): InflectionAffixes 
         suffixal: [...categoryAffixes.suffixal, ...baseAffixes.suffixal]
       };
     } else {
-      inflection.category satisfies never;
-      throw new Error("cannot happen");
+      return assertNever(inflection.category);
     }
+  } else if (inflection.sort === "preposition" || inflection.sort === "particle") {
+    return {prefixal: [], suffixal: []};
+  } else {
+    return assertNever(inflection);
   }
 }
 
@@ -146,7 +148,7 @@ export function getVerbantBaseInflectionAffixes(inflection: {voice: Voice, tense
   return {prefixal, suffixal};
 }
 
-export function getCategoryInflectionAffixes(category: Inflection["category"]): InflectionAffixes {
+export function getCategoryInflectionAffixes(category: (SubstantInflection | VerbantInflection)["category"]): InflectionAffixes {
   if (category === "adjective") {
     return {prefixal: [], suffixal: ["‧ар"]};
   } else if (category === "noun") {

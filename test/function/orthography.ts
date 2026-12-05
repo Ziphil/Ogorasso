@@ -1,7 +1,7 @@
 //
 
 import {describe, expect, test} from "vitest";
-import {convertCyrillicToLatin} from "../source";
+import {convertCyrillicToLatin} from "../../source";
 
 
 describe("orthography", () => {

@@ -1,16 +1,20 @@
 //
 
+import {assertNever} from "../../util/misc";
 import {Anatomy} from "../anatomy";
-import {EXCEPTIONAL_SHORTS, getForm, getInflectionSort} from "./form";
+import {EXCEPTIONAL_SHORTS, EXCEPTIONAL_SURFACE_FORMS, getForm, getInflectionSort} from "./form";
 import {toInflectionSpecifier} from "./function";
 import {
   ADVERB_TYPES,
   CASES,
   DEFINITENESSES,
   GENDERS,
+  Inflection,
   InflectionDescriptor,
   PERSONS,
   PHORICITIES,
+  ParticleInflection,
+  PrepositionInflection,
   SubstantInflection,
   TENSES,
   VOICES,
@@ -18,7 +22,18 @@ import {
 } from "./type";
 
 
-export function getAllPossibleInflections(anatomy: Anatomy): Array<SubstantInflection> | Array<VerbantInflection> {
+export function getAllPossibleInflections(anatomy: Anatomy): Array<Inflection> {
+  const inflections = getAllPossibleInflectionsBySort(anatomy);
+  const exceptionalForms = (anatomy.kind === "exceptional") ? EXCEPTIONAL_SURFACE_FORMS.get(anatomy.spelling) : undefined;
+  if (exceptionalForms === undefined) {
+    return inflections;
+  } else {
+    const filteredInflections = (inflections).filter((inflection) => exceptionalForms.has(toInflectionSpecifier(inflection)));
+    return filteredInflections ;
+  }
+}
+
+function getAllPossibleInflectionsBySort(anatomy: Anatomy): Array<Inflection> {
   const sort = getInflectionSort(anatomy);
   if (sort === "substant") {
     const inflections = [] as Array<SubstantInflection>;
@@ -48,7 +63,7 @@ export function getAllPossibleInflections(anatomy: Anatomy): Array<SubstantInfle
       }
     }
     return inflections;
-  } else {
+  } else if (sort === "verbant") {
     const inflections = [] as Array<VerbantInflection>;
     for (const category of ["base"] as const) {
       for (const voice of VOICES) {
@@ -77,6 +92,22 @@ export function getAllPossibleInflections(anatomy: Anatomy): Array<SubstantInfle
       }
     }
     return inflections;
+  } else if (sort === "preposition") {
+    const inflections = [] as Array<PrepositionInflection>;
+    inflections.push({sort, type: "single"});
+    for (const phoricity of PHORICITIES) {
+      for (const caze of CASES) {
+        inflections.push({sort, type: "attached", phoricity, case: caze});
+      }
+    }
+    return inflections;
+  } else if (sort === "particle") {
+    const inflections = [] as Array<ParticleInflection>;
+    inflections.push({sort, type: "single"});
+    inflections.push({sort, type: "attached"});
+    return inflections;
+  } else {
+    return assertNever(sort);
   }
 }
 

@@ -1,7 +1,7 @@
 //
 
 import {describe, expect, test} from "vitest";
-import {surfaceEuphony, surfaceLightSyllables, surfaceMerger, surfaceWeakConsonants} from "../source";
+import {surfaceEuphony, surfaceLightSyllables, surfaceMerger, surfaceWeakConsonants} from "../../source";
 
 
 describe("surface consecutive light syllables", () => {

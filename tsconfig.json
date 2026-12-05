@@ -15,8 +15,7 @@
     "experimentalDecorators": true,
     "removeComments": true,
     "resolveJsonModule": true,
-    "useUnknownInCatchVariables": false,
-    "ignoreDeprecations": "6.0"
+    "useUnknownInCatchVariables": false
   },
   "include": [
     "source/**/*",

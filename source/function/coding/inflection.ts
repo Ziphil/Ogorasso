@@ -8,6 +8,8 @@ export type NaturalLocale = "japanese" | "abbreviation";
 const INFLECTION_CODING_MAP = new Map<string, Record<NaturalLocale, string>>([
   ["verbant", {japanese: "用言", abbreviation: "VER"}],
   ["substant", {japanese: "体言", abbreviation: "SUB"}],
+  ["preposition", {japanese: "前置辞", abbreviation: "PREP"}],
+  ["particle", {japanese: "小辞", abbreviation: "PART"}],
   ["base", {japanese: "基本", abbreviation: "BAS"}],
   ["noun", {japanese: "名詞", abbreviation: "NON"}],
   ["adjective", {japanese: "形容詞", abbreviation: "ADJ"}],
@@ -35,7 +37,9 @@ const INFLECTION_CODING_MAP = new Map<string, Record<NaturalLocale, string>>([
   ["thirdIndefinite", {japanese: "三人称不定", abbreviation: "3INDF"}],
   ["second", {japanese: "二人称", abbreviation: "2"}],
   ["firstPlural", {japanese: "一人称複数", abbreviation: "1PL"}],
-  ["firstSingular", {japanese: "一人称単数", abbreviation: "1SG"}]
+  ["firstSingular", {japanese: "一人称単数", abbreviation: "1SG"}],
+  ["single", {japanese: "単独", abbreviation: "SNG"}],
+  ["attached", {japanese: "付随", abbreviation: "ATT"}]
 ]);
 
 export function decodeInflectionDescriptor(descriptor: InflectionDescriptor, locale: NaturalLocale): string {

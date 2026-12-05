@@ -1,0 +1,1786 @@
+{
+  "version": 1,
+  "words": [
+    {
+      "id": "6a8148ee48e7a451c35bb2f5",
+      "number": 2286,
+      "spelling": "афре̂нсарео̂рашше",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "水類"
+              ],
+              "terms": [
+                "フランス語"
+              ],
+              "termString": "フランス語",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [
+            {
+              "title": "分離形",
+              "spelling": "о̂рашше афре̂нсар",
+              "pronunciation": ""
+            }
+          ],
+          "relations": [
+            {
+              "titles": [
+                "複合要素"
+              ],
+              "number": 1097,
+              "spelling": "афре̂нсо"
+            },
+            {
+              "titles": [
+                "複合要素"
+              ],
+              "number": 21,
+              "spelling": "о̂рашше"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6acb2b564e2c3616f631741c",
+      "number": 396,
+      "spelling": "бал",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "小辞"
+              ],
+              "terms": [
+                "さらに",
+                "しかも",
+                "その上",
+                "加えて"
+              ],
+              "termString": "さらに, しかも, その上, 加えて",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        }
+      ]
+    },
+    {
+      "id": "6aca550044d2232959c09d62",
+      "number": 3038,
+      "spelling": "балбу̂л",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "動詞"
+              ],
+              "terms": [
+                "バンと叩く",
+                "ドンと叩く",
+                "打ち叩く",
+                "強く叩く",
+                "殴る"
+              ],
+              "termString": "[Х を] バンと叩く, ドンと叩く, 打ち叩く, 強く叩く, 殴る",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "類義語素"
+              ],
+              "number": 1641,
+              "spelling": "засу̂б"
+            },
+            {
+              "titles": [
+                "類義語素"
+              ],
+              "number": 1032,
+              "spelling": "себту̂ч"
+            }
+          ]
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 3037,
+              "spelling": "√б‧л‧б‧л"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 5,
+              "spelling": "‹катө̂п›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148ee48e7a451c35bb76f",
+      "number": 2078,
+      "spelling": "бо̂лан",
+      "pronunciation": "",
+      "tags": [
+        "語基",
+        "借用語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "水類"
+              ],
+              "terms": [
+                "バイオリン"
+              ],
+              "termString": "バイオリン",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [
+            {
+              "title": "語源",
+              "text": "< 「violín」。",
+              "hidden": false
+            }
+          ],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        }
+      ]
+    },
+    {
+      "id": "6a8148ee48e7a451c35bb7be",
+      "number": 514,
+      "spelling": "бовсо̂д",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "両類"
+              ],
+              "terms": [
+                "労働者",
+                "サラリーマン",
+                "キャリアウーマン",
+                "OL"
+              ],
+              "termString": "労働者, サラリーマン, キャリアウーマン, OL",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 182,
+              "spelling": "√в‧й‧д"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 35,
+              "spelling": "‹кө̂тап›"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 425,
+              "spelling": "‹бо‧›"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 200,
+              "spelling": "‹‧ес‧›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148ee48e7a451c35bb87d",
+      "number": 2698,
+      "spelling": "болли̂н",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "動詞"
+              ],
+              "terms": [
+                "脇で挟む",
+                "脇挟む"
+              ],
+              "termString": "[Х を] 脇で挟む, 脇挟む",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 1180,
+              "spelling": "√с‧л‧н"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 5,
+              "spelling": "‹катө̂п›"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 425,
+              "spelling": "‹бо‧›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148ee48e7a451c35bb978",
+      "number": 2734,
+      "spelling": "бошби̂кко",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "火類"
+              ],
+              "terms": [
+                "前提",
+                "前提条件"
+              ],
+              "termString": "前提, 前提条件",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "火類"
+              ],
+              "terms": [
+                "前提",
+                "前提条件"
+              ],
+              "termString": "⟨数学⟩ 前提, 前提条件",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [
+            {
+              "title": "語義",
+              "text": "論理学において、論証の際に結論を導くために用いられる命題を表す。",
+              "hidden": false
+            },
+            {
+              "title": "類義比較",
+              "text": "⟪[{бошби̂кко}](@#2734), [{ночте̂в}](@#2735)⟫\n{бошби̂кко} はメタ視点に置ける推論規則の前提を表し、{ночте̂в} は論理内部の含意関係の前件を表す。\n例えば、「*P*→*Q* と *P* から *Q* を導く」というモーダスポネンスにおいては、 *P*→*Q* と *P* がこの論証全体の {бошби̂кко} であり、 *P* が *P*→*Q* の {ночте̂в} である。",
+              "hidden": false
+            }
+          ],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "類義語素"
+              ],
+              "number": 2735,
+              "spelling": "ночте̂в"
+            },
+            {
+              "titles": [
+                "対義語素"
+              ],
+              "number": 2738,
+              "spelling": "гавви̂тко"
+            }
+          ]
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 101,
+              "spelling": "√ш‧б‧к"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 5,
+              "spelling": "‹катө̂п›"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 425,
+              "spelling": "‹бо‧›"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 311,
+              "spelling": "‹‧ак›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148ee48e7a451c35bb986",
+      "number": 2652,
+      "spelling": "бошу̂ну",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "火類"
+              ],
+              "terms": [
+                "枕"
+              ],
+              "termString": "枕",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 178,
+              "spelling": "√ш‧н‧ў"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 35,
+              "spelling": "‹кө̂тап›"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 425,
+              "spelling": "‹бо‧›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a869af5da31cff79b25e0b2",
+      "number": 2914,
+      "spelling": "вецу̂с",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "動詞"
+              ],
+              "terms": [
+                "含める",
+                "含有させる"
+              ],
+              "termString": "[Х を С に] 含める, 含有させる",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "対義語素"
+              ],
+              "number": 2915,
+              "spelling": "зоцу̂с"
+            }
+          ]
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 1873,
+              "spelling": "√ц‧ъ‧с"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 5,
+              "spelling": "‹катө̂п›"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 290,
+              "spelling": "‹ве‧›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148ef48e7a451c35bc14b",
+      "number": 280,
+      "spelling": "вос",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "前置辞"
+              ],
+              "terms": [
+                "の間で"
+              ],
+              "termString": "[И] ～の間で",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            },
+            {
+              "titles": [
+                "前置辞"
+              ],
+              "terms": [
+                "の間へ"
+              ],
+              "termString": "[С] ～の間へ",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            },
+            {
+              "titles": [
+                "前置辞"
+              ],
+              "terms": [
+                "の間から"
+              ],
+              "termString": "[М] ～の間から",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "前置辞"
+              ],
+              "terms": [
+                "の中で",
+                "のうちで"
+              ],
+              "termString": "[И] ～の中で, ～のうちで",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [
+            {
+              "title": "語義",
+              "text": "選択肢や範囲を表す。",
+              "hidden": false
+            }
+          ],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        }
+      ]
+    },
+    {
+      "id": "6a8148ef48e7a451c35bc1bf",
+      "number": 625,
+      "spelling": "восо̂рашше",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "水類"
+              ],
+              "terms": [
+                "人工言語"
+              ],
+              "termString": "人工言語",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "類義語素"
+              ],
+              "number": 2524,
+              "spelling": "ҕу̂вцео̂рашше"
+            }
+          ]
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 20,
+              "spelling": "√й‧р‧ш"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 24,
+              "spelling": "‹кө̂таппе›"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 891,
+              "spelling": "‹воҫа‧›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148ef48e7a451c35bc3f0",
+      "number": 2064,
+      "spelling": "гобли̂кассо",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "火類"
+              ],
+              "terms": [
+                "夜明け",
+                "早朝",
+                "翌朝"
+              ],
+              "termString": "夜明け, 早朝, 翌朝",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [
+            {
+              "title": "語義",
+              "text": "その日の夜が明けた後の次の日の早朝を指す。\nその日の過ぎ去った朝を指すことはない。",
+              "hidden": false
+            }
+          ],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 119,
+              "spelling": "√л‧к‧с"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 24,
+              "spelling": "‹кө̂таппе›"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 1442,
+              "spelling": "‹гоба‧›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148ef48e7a451c35bc739",
+      "number": 733,
+      "spelling": "е̂жжо",
+      "pronunciation": "",
+      "tags": [
+        "語基",
+        "借用語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "火類"
+              ],
+              "terms": [
+                "アジア",
+                "アジア州"
+              ],
+              "termString": "アジア, アジア州",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [
+            {
+              "title": "語源",
+              "text": "< 「Asia」。\n/sj/ が {жж} で写されているのは例外的だが、これは /j/ が {ж} で写された結果 /sj/ の部分が {сж} → {жж} と変化したためだと考えられる。\n/j/ が子音として移されたのは、そうしないと固有名詞を表す単語として短くなりすぎるからだろう。",
+              "hidden": false
+            }
+          ],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        }
+      ]
+    },
+    {
+      "id": "6a8148ef48e7a451c35bc73e",
+      "number": 1311,
+      "spelling": "е̂ззаревосо̂рашше",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "水類"
+              ],
+              "terms": [
+                "芸術言語",
+                "芸術人工言語"
+              ],
+              "termString": "芸術言語, 芸術人工言語",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [
+            {
+              "title": "分離形",
+              "spelling": "восо̂рашше е̂ззар",
+              "pronunciation": ""
+            }
+          ],
+          "relations": [
+            {
+              "titles": [
+                "複合要素"
+              ],
+              "number": 1310,
+              "spelling": "е̂лаз"
+            },
+            {
+              "titles": [
+                "複合要素"
+              ],
+              "number": 625,
+              "spelling": "восо̂рашше"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148ef48e7a451c35bd372",
+      "number": 2617,
+      "spelling": "коззе̂к",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "動詞"
+              ],
+              "terms": [
+                "溺れる"
+              ],
+              "termString": "溺れる",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 1103,
+              "spelling": "√з‧ў‧к"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 5,
+              "spelling": "‹катө̂п›"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 624,
+              "spelling": "‹кода‧›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148ef48e7a451c35bd536",
+      "number": 1570,
+      "spelling": "леби̂ккас",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "形容詞"
+              ],
+              "terms": [
+                "毎月の",
+                "月刊の"
+              ],
+              "termString": "毎月の, 月刊の",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|～",
+              "hidden": false
+            },
+            {
+              "titles": [
+                "副詞",
+                "K 型"
+              ],
+              "terms": [
+                "毎月",
+                "月に 1 回"
+              ],
+              "termString": "毎月, 月に 1 回",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 119,
+              "spelling": "√л‧к‧с"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 7,
+              "spelling": "‹кө̂ттап›"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 600,
+              "spelling": "‹‧еб‧›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a9995507fbb8c1fd59a4884",
+      "number": 2992,
+      "spelling": "лефи̂ккасо",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "火類"
+              ],
+              "terms": [
+                "月度"
+              ],
+              "termString": "月度",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [
+            {
+              "title": "語義",
+              "text": "特定の目的のために (しばしば暦の区切りとは異なる位置に) 区切りが決められた 1 ヶ月分の期間を表す。",
+              "hidden": false
+            }
+          ],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 119,
+              "spelling": "√л‧к‧с"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 7,
+              "spelling": "‹кө̂ттап›"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 63,
+              "spelling": "‹‧еф‧›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148ef48e7a451c35bd5a6",
+      "number": 126,
+      "spelling": "ли̂ккасо",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "火類"
+              ],
+              "terms": [
+                "月"
+              ],
+              "termString": "(暦の) 月",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 119,
+              "spelling": "√л‧к‧с"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 7,
+              "spelling": "‹кө̂ттап›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148ef48e7a451c35bd61b",
+      "number": 120,
+      "spelling": "лу̂кас",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "水類"
+              ],
+              "terms": [
+                "月"
+              ],
+              "termString": "月",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 119,
+              "spelling": "√л‧к‧с"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 35,
+              "spelling": "‹кө̂тап›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148f048e7a451c35bd91e",
+      "number": 780,
+      "spelling": "му̂рраҕ",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "水類"
+              ],
+              "terms": [
+                "牛"
+              ],
+              "termString": "牛",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            },
+            {
+              "titles": [],
+              "terms": [
+                "ウシ"
+              ],
+              "termString": "ウシ",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": true
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [
+            {
+              "title": "旧綴り",
+              "spelling": "бу̂к",
+              "pronunciation": ""
+            }
+          ],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 914,
+              "spelling": "√м‧р‧ҕ"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 7,
+              "spelling": "‹кө̂ттап›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148f048e7a451c35bd98b",
+      "number": 2488,
+      "spelling": "нази̂сез",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "動詞"
+              ],
+              "terms": [
+                "反れる",
+                "曲がる",
+                "弓なりになる"
+              ],
+              "termString": "反れる, 曲がる, 弓なりになる",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 2485,
+              "spelling": "√н‧ӟ‧ҫ"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 5,
+              "spelling": "‹катө̂п›"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 70,
+              "spelling": "‹‧ҙ›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6ad0c2fb29b394b8751fc009",
+      "number": 3066,
+      "spelling": "ти̂ввамо",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "火類"
+              ],
+              "terms": [
+                "小麦"
+              ],
+              "termString": "小麦",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 1969,
+              "spelling": "√т‧в‧м"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 7,
+              "spelling": "‹кө̂ттап›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148f048e7a451c35becfd",
+      "number": 2070,
+      "spelling": "фу̂хтехеси̂сал",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "両類"
+              ],
+              "terms": [
+                "高校生"
+              ],
+              "termString": "高校生",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [
+            {
+              "title": "分離形",
+              "spelling": "хеси̂сал фу̂хат",
+              "pronunciation": ""
+            }
+          ],
+          "relations": [
+            {
+              "titles": [
+                "複合要素"
+              ],
+              "number": 77,
+              "spelling": "фу̂хат"
+            },
+            {
+              "titles": [
+                "複合要素"
+              ],
+              "number": 2067,
+              "spelling": "хеси̂сал"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148f048e7a451c35bed04",
+      "number": 2048,
+      "spelling": "фу̂хтехи̂сал",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "水類"
+              ],
+              "terms": [
+                "高校",
+                "高等学校",
+                "ハイスクール"
+              ],
+              "termString": "高校, 高等学校, ハイスクール",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [
+            {
+              "title": "分離形",
+              "spelling": "хи̂сал фу̂хат",
+              "pronunciation": ""
+            }
+          ],
+          "relations": [
+            {
+              "titles": [
+                "複合要素"
+              ],
+              "number": 77,
+              "spelling": "фу̂хат"
+            },
+            {
+              "titles": [
+                "複合要素"
+              ],
+              "number": 951,
+              "spelling": "хи̂сал"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148f048e7a451c35bee5c",
+      "number": 1729,
+      "spelling": "хедду̂ччаф",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "水類"
+              ],
+              "terms": [
+                "18 個",
+                "18 人"
+              ],
+              "termString": "18 個, 18 人",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            },
+            {
+              "titles": [
+                "形容詞"
+              ],
+              "terms": [
+                "18"
+              ],
+              "termString": "18",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 162,
+              "spelling": "√д‧ч‧ф"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 7,
+              "spelling": "‹кө̂ттап›"
+            },
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 669,
+              "spelling": "‹хеда‧›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6acb376d4e2c3616f633cbd2",
+      "number": 3040,
+      "spelling": "ху̂ллад",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "水類"
+              ],
+              "terms": [
+                "笛"
+              ],
+              "termString": "笛",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 2325,
+              "spelling": "√х‧л‧д"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 7,
+              "spelling": "‹кө̂ттап›"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148f148e7a451c35bf532",
+      "number": 59,
+      "spelling": "ши̂ллахео̂рашше",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "名詞",
+                "水類"
+              ],
+              "terms": [
+                "シャレイア語"
+              ],
+              "termString": "シャレイア語",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": []
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [
+            {
+              "title": "分離形",
+              "spelling": "о̂рашше ши̂ллах",
+              "pronunciation": ""
+            }
+          ],
+          "relations": [
+            {
+              "titles": [
+                "複合要素"
+              ],
+              "number": 58,
+              "spelling": "ши̂ллах"
+            },
+            {
+              "titles": [
+                "複合要素"
+              ],
+              "number": 21,
+              "spelling": "о̂рашше"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6a8148f148e7a451c35bf5f8",
+      "number": 1501,
+      "spelling": "ҕани̂м",
+      "pronunciation": "",
+      "tags": [
+        "語基"
+      ],
+      "sections": [
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "動詞"
+              ],
+              "terms": [
+                "曲げる",
+                "折る",
+                "折り曲げる"
+              ],
+              "termString": "[Х を] 曲げる, 折る, 折り曲げる",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "類義語素"
+              ],
+              "number": 2486,
+              "spelling": "нази̂с"
+            }
+          ]
+        },
+        {
+          "equivalents": [
+            {
+              "titles": [
+                "動詞"
+              ],
+              "terms": [
+                "曲がる"
+              ],
+              "termString": "[С に] (方向を) 曲がる",
+              "ignoredPattern": "\\(.*?\\)|\\[.*?\\]|⟨.*?⟩|～",
+              "hidden": false
+            }
+          ],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "類義語素"
+              ],
+              "number": 12,
+              "spelling": "цу̂т"
+            }
+          ]
+        },
+        {
+          "equivalents": [],
+          "informations": [],
+          "phrases": [],
+          "variations": [],
+          "relations": [
+            {
+              "titles": [
+                "語根"
+              ],
+              "number": 1500,
+              "spelling": "√ҕ‧н‧м"
+            },
+            {
+              "titles": [
+                "語型"
+              ],
+              "number": 5,
+              "spelling": "‹катө̂п›"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

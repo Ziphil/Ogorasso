@@ -24,6 +24,17 @@ export function toInflectionSpecifier(inflection: Inflection): InflectionDescrip
       inflection.category satisfies never;
       throw new Error("cannot occur");
     }
+  } else if (inflection.sort === "preposition") {
+    if (inflection.type === "single") {
+      return "preposition.single";
+    } else if (inflection.type === "attached") {
+      return `preposition.attached.${inflection.phoricity}.${inflection.case}`;
+    } else {
+      inflection satisfies never;
+      throw new Error("cannot occur");
+    }
+  } else if (inflection.sort === "particle") {
+    return `particle.${inflection.type}`;
   } else {
     inflection satisfies never;
     throw new Error("cannot occur");

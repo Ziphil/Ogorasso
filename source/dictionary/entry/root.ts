@@ -1,6 +1,7 @@
 //
 
 import type {Root} from "../../function/anatomy/type";
+import {calcSpellingSortWeight, convertSortWeightToSortKey} from "../../function/collation/sort";
 import type {Kind} from "../../util/misc";
 import type {Origin, Section} from "./word";
 
@@ -10,11 +11,13 @@ export class SimpleRootEntry implements Kind<"root"> {
   public readonly kind: "root";
   public readonly number: number;
   public readonly root: Root;
+  public readonly rootSortKey: string;
 
   public constructor(initializer: Pick<SimpleRootEntry, "number" | "root">) {
     this.kind = "root";
     this.number = initializer.number;
     this.root = initializer.root;
+    this.rootSortKey = convertSortWeightToSortKey(calcSpellingSortWeight(initializer.root.join("")));
   }
 
 }

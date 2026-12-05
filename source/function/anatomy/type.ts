@@ -1,7 +1,7 @@
 //
 
 
-export type Sort = "verbant" | "substant";
+export type Sort = "verbant" | "substant" | "preposition" | "particle";
 
 export const RADICALS = ["к", "г", "х", "ҕ", "т", "д", "с", "з", "п", "б", "ф", "в", "ҫ", "ҙ", "ш", "ж", "ц", "ӟ", "ч", "ӝ", "ӈ", "н", "м", "л", "р", "й", "ў", "ъ"] as const;
 
@@ -17,7 +17,7 @@ export const PATTERN_DATA = new Map<string, Pattern>([
   ["аккатө̂п", {sort: "verbant", type: "doubleInitial"}],
   ["кө̂тап", {sort: "substant", type: "ground"}],
   ["кө̂ттап", {sort: "substant", type: "doubleMedial"}],
-  ["кө̂тaппе", {sort: "substant", type: "doubleFinal"}],
+  ["кө̂таппе", {sort: "substant", type: "doubleFinal"}],
   ["аккө̂тап", {sort: "substant", type: "doubleInitial"}]
 ] as const);
 
@@ -49,4 +49,8 @@ export type ExceptionalAnatomy = {
   kind: "exceptional",
   spelling: string
 };
-export type Anatomy = SimplexAnatomy | ExceptionalAnatomy;
+export type OtherAnatomy = {
+  kind: "preposition" | "particle",
+  spelling: string
+};
+export type Anatomy = SimplexAnatomy | ExceptionalAnatomy | OtherAnatomy;

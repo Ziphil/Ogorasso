@@ -1,7 +1,7 @@
 //
 
 import {describe, expect, test} from "vitest";
-import {Anatomy, getForm} from "../source";
+import {Anatomy, getForm} from "../../source";
 
 
 describe("inflections", () => {
@@ -290,6 +290,53 @@ describe("inflections", () => {
     expect(getForm(anatomy, {sort: "verbant", category: "base", voice: "passive", tense: "past", person: "firstPlural", gender: "water"})).toBe("бамедо̀ҕҕаву̂цан");
     expect(getForm(anatomy, {sort: "verbant", category: "base", voice: "passive", tense: "past", person: "firstSingular", gender: "fire"})).toBe("едо̀ҕҕаву̂цно");
   });
+  test("preposition, uniliteral", () => {
+    const anatomy = {
+      kind: "preposition",
+      spelling: "це"
+    } as Anatomy;
+    expect(getForm(anatomy, {sort: "preposition", type: "single"})).toBe("це");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "verbophoric", case: "nominative"})).toBe("цеку̂к");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "verbophoric", case: "accusative"})).toBe("цеко̂к");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "verbophoric", case: "ablative"})).toBe("цеко̂замок");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "verbophoric", case: "locative"})).toBe("цеке̂ок");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "substophoric", case: "dative"})).toBe("цеко̂васок");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "substophoric", case: "instrumental"})).toBe("цеко̂воток");
+  });
+  test("preposition, biliteral", () => {
+    const anatomy = {
+      kind: "preposition",
+      spelling: "сом"
+    } as Anatomy;
+    expect(getForm(anatomy, {sort: "preposition", type: "single"})).toBe("сом");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "verbophoric", case: "nominative"})).toBe("сому̂к");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "verbophoric", case: "accusative"})).toBe("сомо̂к");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "verbophoric", case: "ablative"})).toBe("сомо̂замок");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "verbophoric", case: "locative"})).toBe("соме̂ок");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "substophoric", case: "dative"})).toBe("сомо̂васок");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "substophoric", case: "instrumental"})).toBe("сомо̂воток");
+  });
+  test("preposition, triliteral", () => {
+    const anatomy = {
+      kind: "preposition",
+      spelling: "лозза"
+    } as Anatomy;
+    expect(getForm(anatomy, {sort: "preposition", type: "single"})).toBe("лозза");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "verbophoric", case: "nominative"})).toBe("лоззу̂к");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "verbophoric", case: "accusative"})).toBe("лоззо̂к");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "verbophoric", case: "ablative"})).toBe("лоззо̂замок");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "verbophoric", case: "locative"})).toBe("лоззе̂ок");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "substophoric", case: "dative"})).toBe("лоззо̂васок");
+    expect(getForm(anatomy, {sort: "preposition", type: "attached", phoricity: "substophoric", case: "instrumental"})).toBe("лоззо̂воток");
+  });
+  test("particle", () => {
+    const anatomy = {
+      kind: "particle",
+      spelling: "та"
+    } as Anatomy;
+    expect(getForm(anatomy, {sort: "particle", type: "single"})).toBe("та");
+    expect(getForm(anatomy, {sort: "particle", type: "attached"})).toBe("и́та");
+  });
   test("exceptional: хе̂е", () => {
     const anatomy = {
       kind: "exceptional",
@@ -452,5 +499,15 @@ describe("inflections", () => {
       {kind: "simplex", root: ["ӈ", "ч", "ў"], pattern: {sort: "substant", type: "doubleFinal"}, theme: "и", affixes: {prefixal: [], infixal: [], suffixal: [], terminal: []}},
       {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite"}
     )).toBe("ӈи̂чоа");
+  });
+  test("random 7", () => {
+    expect(getForm(
+      {kind: "simplex", root: ["м", "ў", "ӟ"], pattern: {sort: "verbant", type: "doubleMedial"}, theme: "и", affixes: {prefixal: [], infixal: [], suffixal: [], terminal: []}},
+      {sort: "verbant", category: "base", voice: "active", tense: "present", person: "thirdDefinite", gender: "water"}
+    )).toBe("мае̂з");
+    expect(getForm(
+      {kind: "simplex", root: ["м", "ў", "ӟ"], pattern: {sort: "verbant", type: "doubleMedial"}, theme: "и", affixes: {prefixal: [], infixal: [], suffixal: [], terminal: []}},
+      {sort: "verbant", category: "base", voice: "passive", tense: "present", person: "thirdDefinite", gender: "water"}
+    )).toBe("до̀мае̂з");
   });
 });
