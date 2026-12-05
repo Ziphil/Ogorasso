@@ -3,7 +3,7 @@
 import {isConsonant, toGraphemes} from "./grapheme";
 
 
-const EUPHONY_MAP = new Map<string, string>([
+const EUPHONY_MAP = createCodePairMap([
   ["кг", "гг"], ["кх", "хх"], ["кҕ", "ҕҕ"], ["кӈ", "ӈӈ"],
   ["гк", "кк"], ["гх", "хх"], ["гҕ", "ҕҕ"], ["гӈ", "ӈӈ"],
   ["хк", "кк"], ["хг", "гг"], ["хҕ", "ҕҕ"], ["хӈ", "ӈӈ"],
@@ -43,8 +43,8 @@ export function surfaceEuphony(text: string): string {
   while (index < graphemes.length - 1) {
     const leftGrapheme = graphemes[index];
     const rightGrapheme = graphemes[index + 1];
-    if (isConsonant(leftGrapheme) && isConsonant(rightGrapheme)) {
-      const replacement = EUPHONY_MAP.get(leftGrapheme + rightGrapheme);
+    if (isConsonant(leftGrapheme) && isConsonant(rightGrapheme) && leftGrapheme.length === 1 && rightGrapheme.length === 1) {
+      const replacement = EUPHONY_MAP.get(calcCodePair(leftGrapheme.charCodeAt(0), rightGrapheme.charCodeAt(0)));
       if (replacement !== undefined) {
         graphemes.splice(index, 2, replacement[0], replacement[1]);
       }
@@ -52,4 +52,12 @@ export function surfaceEuphony(text: string): string {
     index ++;
   }
   return graphemes.join("");
+}
+
+function createCodePairMap(entries: ReadonlyArray<[string, string]>): ReadonlyMap<number, string> {
+  return new Map(entries.map(([chars, replacement]) => [calcCodePair(chars.charCodeAt(0), chars.charCodeAt(1)), replacement]));
+}
+
+function calcCodePair(leftCode: number, rightCode: number): number {
+  return leftCode * 0x10000 + rightCode;
 }
