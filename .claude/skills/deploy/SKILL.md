@@ -29,7 +29,7 @@ description: この npm パッケージを新しいバージョンとしてリ�
 6. `master` へのマージ
 7. タグ付け
 8. origin への push
-9. npm への公開
+9. 公開内容の確認と npm への公開
 10. `develop` に戻る
 
 破壊的・外部反映を伴う操作 (マージ・タグ・push・npm 公開) に入る前に、後述の「実行前の最終確認」でユーザーに一度確認してから進めること。
@@ -75,18 +75,23 @@ npm test
 「major」「minor」「patch」という語だけのラベルにはしない。
 例えば現在のバージョンが `0.5.0` であれば、`major (1.0.0)`・`minor (0.6.0)`・`patch (0.5.1)` のように、選ぶとどのバージョンになるのかがラベルだけで分かるようにする。
 
-インクリメント後のバージョン番号 `X.Y.Z` を確定させ、以下の 2 箇所にあるバージョン表記の値を `X.Y.Z` に更新する。
-- `package.json` の `version` フィールド
-- `source/index.ts` の `VERSION` 定数
+インクリメント後のバージョン番号 `X.Y.Z` を確定させ、以下のコマンドでバージョン番号を `X.Y.Z` に更新する。
+```bash
+npm version X.Y.Z --no-git-tag-version
+```
 
-この 2 つを両方とも必ず更新する。
-また、他の箇所は変更しない。
+さらに、`source/index.ts` の `VERSION` 定数の値も `X.Y.Z` に更新する。
+以上により、`package.json`・`package-lock.json`・`source/index.ts` の 3 つのファイルに記されているバージョン番号が更新される。
+
+**注意点**:
+- このコマンドは `package.json` と `package-lock.json` の両方の `version` を書き換える。手で `package.json` を編集しない。
+- `--no-git-tag-version` を必ず付ける。付けないと npm が独自のメッセージでコミットとタグを作ってしまい、この手順の固定メッセージと食い違う。
 
 ## Step 4: バージョン変更のコミット
-`package.json` と `source/index.ts` の変更**のみ**をコミットする。
-他のファイルを巻き込まないよう、明示的にこの 2 ファイルだけをステージする。
+`package.json`・`package-lock.json`・`source/index.ts` の変更**のみ**をコミットする。
+他のファイルを巻き込まないよう、明示的にこの 3 ファイルだけをステージする。
 ```bash
-git add package.json source/index.ts
+git add package.json package-lock.json source/index.ts
 git commit -m "バージョン番号を変更"
 ```
 
@@ -140,12 +145,29 @@ git push origin vX.Y.Z
 **注意点**:
 - push が reject された場合は、**force push を試みない**。エラー内容をユーザーに報告して中断する。この時点ではローカルにマージコミットとタグが残り、npm 未公開の状態になっていることも併せて伝える。
 
-## Step 9: npm への公開
-`master` ブランチにいることを確認し、バージョン定数のインクリメントを反映するために再度ビルドを行い、npm に公開する。
-`dist` は git 管理外なので、この再ビルドは省略できない。
+## Step 9: 公開内容の確認と npm への公開
+`master` ブランチにいることを確認し、公開する `dist` が `master` の内容と確実に一致するよう再度ビルドを行う。
+`dist` は git 管理外なので、この再ビルドは省略しない。
 ```bash
 git checkout master
 npm run build
+```
+
+続いて、実際には公開せずにパッケージの中身を確認する。
+```bash
+npm pack --dry-run
+```
+
+**確認する内容**:
+- パッケージのバージョン (出力の `version`) がインクリメント後の `X.Y.Z` になっていること。
+- 含まれるファイルが `package.json`・`README.md`・`dist/` 以下だけであること (`package.json` の `files` で `dist` を指定している)。
+- `.npmrc`・`*.env`・`.claude/`・`CLAUDE.md` など、公開すべきでないファイルが含まれていないこと。
+
+想定外のファイルが含まれている場合やバージョンが違う場合は、**`npm publish` を実行せず**中断し、出力をユーザーに報告する。
+この時点では `master`・`develop`・タグは既に origin に push 済みで、npm だけ未公開の状態になっていることも併せて伝える。
+
+問題がなければ npm に公開する。
+```bash
 npm publish
 ```
 
