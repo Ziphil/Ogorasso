@@ -1,6 +1,6 @@
 //
 
-import {toGraphemes} from "./grapheme";
+import {Grapheme, toGraphemes} from "./grapheme";
 
 
 const MERGER_MAP = createCodeMap([
@@ -11,7 +11,11 @@ const MERGER_MAP = createCodeMap([
 ]);
 
 export function surfaceMerger(text: string): string {
-  const graphemes = [...toGraphemes(text)];
+  return surfaceMergerOnGraphemes(toGraphemes(text)).join("");
+}
+
+export function surfaceMergerOnGraphemes(sourceGraphemes: ReadonlyArray<Grapheme>): Array<Grapheme> {
+  const graphemes = [...sourceGraphemes];
   let index = 0;
   while (index < graphemes.length) {
     const grapheme = graphemes[index];
@@ -21,7 +25,7 @@ export function surfaceMerger(text: string): string {
     }
     index ++;
   }
-  return graphemes.join("");
+  return graphemes;
 }
 
 function createCodeMap(entries: ReadonlyArray<[string, string]>): ReadonlyMap<number, string> {

@@ -4,7 +4,11 @@ import {Grapheme, extractDiacritic, extractLetter, isSolidCircumflexVowel, isSol
 
 
 export function surfaceWeakConsonants(text: string): string {
-  const graphemes = desactivateGeminatedWeakConsonant([...toGraphemes(text)]);
+  return surfaceWeakConsonantsOnGraphemes(toGraphemes(text)).join("");
+}
+
+export function surfaceWeakConsonantsOnGraphemes(sourceGraphemes: ReadonlyArray<Grapheme>): Array<Grapheme> {
+  const graphemes = desactivateGeminatedWeakConsonant([...sourceGraphemes]);
   let index = 0;
   while (index < graphemes.length) {
     const fusingGraphemes = getFusingGraphemes(graphemes, index);
@@ -19,7 +23,7 @@ export function surfaceWeakConsonants(text: string): string {
     }
     index ++;
   }
-  return graphemes.join("");
+  return graphemes;
 }
 
 function desactivateGeminatedWeakConsonant(graphemes: Array<Grapheme>): Array<Grapheme> {

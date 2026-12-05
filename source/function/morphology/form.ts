@@ -2,8 +2,14 @@
 
 import {assertNever} from "../../util/misc";
 import {Anatomy, ExceptionalAnatomy, OtherAnatomy, SimplexAnatomy, Sort} from "../anatomy";
-import {surfaceEuphony, surfaceLightSyllables, surfaceMerger, surfaceWeakConsonants} from "../surfacing";
-import {isConsonant} from "../surfacing/grapheme";
+import {
+  surfaceEuphonyOnGraphemes,
+  surfaceLightSyllables,
+  surfaceLightSyllablesOnGraphemes,
+  surfaceMergerOnGraphemes,
+  surfaceWeakConsonantsOnGraphemes
+} from "../surfacing";
+import {isConsonant, toGraphemes} from "../surfacing/grapheme";
 import {toInflectionSpecifier} from "./function";
 import {getInflectionAffixes} from "./inflection";
 import {Inflection, InflectionDescriptor, ParticleInflection, PrepositionInflection, SubstantInflection, VerbantInflection} from "./type";
@@ -50,7 +56,7 @@ export function getForm(anatomy: Anatomy, inflection: Inflection): string {
     if (inflection.sort === "verbant" || inflection.sort === "substant") {
       const stemUnderlyingForm = surfaceLightSyllables(getStemUnderlyingForm(anatomy, inflection));
       const underlyingForm = getUnderlyingForm(stemUnderlyingForm, anatomy, inflection);
-      const surfaceForm = surfaceMerger(surfaceWeakConsonants(surfaceEuphony(surfaceLightSyllables(underlyingForm))));
+      const surfaceForm = getSurfaceForm(underlyingForm);
       return surfaceForm;
     } else {
       throw new Error("invalid combination of anatomy and inflection");
@@ -67,7 +73,7 @@ export function getForm(anatomy: Anatomy, inflection: Inflection): string {
     } else if (inflection.sort === "verbant" || inflection.sort === "substant") {
       const stemUnderlyingForm = surfaceLightSyllables(getStemUnderlyingForm(anatomy, inflection));
       const underlyingForm = getUnderlyingForm(stemUnderlyingForm, anatomy, inflection);
-      const surfaceForm = surfaceMerger(surfaceWeakConsonants(surfaceEuphony(surfaceLightSyllables(underlyingForm))));
+      const surfaceForm = getSurfaceForm(underlyingForm);
       return surfaceForm;
     } else {
       throw new Error("invalid combination of anatomy and inflection");
@@ -115,6 +121,15 @@ export function getInflectionSort(anatomy: Anatomy): Sort {
   } else {
     return assertNever(anatomy.kind);
   }
+}
+
+function getSurfaceForm(underlyingForm: string): string {
+  let graphemes = toGraphemes(underlyingForm);
+  graphemes = surfaceLightSyllablesOnGraphemes(graphemes);
+  graphemes = surfaceEuphonyOnGraphemes(graphemes);
+  graphemes = surfaceWeakConsonantsOnGraphemes(graphemes);
+  graphemes = surfaceMergerOnGraphemes(graphemes);
+  return graphemes.join("");
 }
 
 function getUnderlyingForm(stemUnderlyingForm: string, anatomy: SimplexAnatomy | ExceptionalAnatomy, inflection: VerbantInflection | SubstantInflection): string {

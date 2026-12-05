@@ -1,6 +1,6 @@
 //
 
-import {isConsonant, toGraphemes} from "./grapheme";
+import {Grapheme, isConsonant, toGraphemes} from "./grapheme";
 
 
 const EUPHONY_MAP = createCodePairMap([
@@ -38,7 +38,11 @@ const EUPHONY_MAP = createCodePairMap([
 ]);
 
 export function surfaceEuphony(text: string): string {
-  const graphemes = [...toGraphemes(text)];
+  return surfaceEuphonyOnGraphemes(toGraphemes(text)).join("");
+}
+
+export function surfaceEuphonyOnGraphemes(sourceGraphemes: ReadonlyArray<Grapheme>): Array<Grapheme> {
+  const graphemes = [...sourceGraphemes];
   let index = 0;
   while (index < graphemes.length - 1) {
     const leftGrapheme = graphemes[index];
@@ -51,7 +55,7 @@ export function surfaceEuphony(text: string): string {
     }
     index ++;
   }
-  return graphemes.join("");
+  return graphemes;
 }
 
 function createCodePairMap(entries: ReadonlyArray<[string, string]>): ReadonlyMap<number, string> {

@@ -4,13 +4,16 @@ import {Grapheme, isConsonant, isVowel, toGraphemes} from "./grapheme";
 
 
 export function surfaceLightSyllables(text: string): string {
-  let graphemes = toGraphemes(text);
-  graphemes = dropRedundantHollowVowels(graphemes);
-  graphemes = dropRedundantSolidVowels(graphemes);
-  return graphemes.join("");
+  return surfaceLightSyllablesOnGraphemes(toGraphemes(text)).join("");
 }
 
-function dropRedundantHollowVowels(graphemes: Array<Grapheme>): Array<Grapheme> {
+export function surfaceLightSyllablesOnGraphemes(sourceGraphemes: ReadonlyArray<Grapheme>): Array<Grapheme> {
+  let graphemes = dropRedundantHollowVowels(sourceGraphemes);
+  graphemes = dropRedundantSolidVowels(graphemes);
+  return graphemes;
+}
+
+function dropRedundantHollowVowels(graphemes: ReadonlyArray<Grapheme>): Array<Grapheme> {
   let resultGraphemes = [...graphemes];
   let index = 0;
   while (index < resultGraphemes.length - 4) {
@@ -28,7 +31,7 @@ function dropRedundantHollowVowels(graphemes: Array<Grapheme>): Array<Grapheme> 
   return resultGraphemes;
 }
 
-function dropRedundantSolidVowels(graphemes: Array<Grapheme>): Array<Grapheme> {
+function dropRedundantSolidVowels(graphemes: ReadonlyArray<Grapheme>): Array<Grapheme> {
   let resultGraphemes = [...graphemes];
   let index = 0;
   while (index < resultGraphemes.length - 5) {
