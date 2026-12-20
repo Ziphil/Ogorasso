@@ -21,10 +21,10 @@ import {
   checkRootSpelling,
   checkThemeSpelling,
   extractAffixSpelling,
+  extractAlternativeSpellings,
   extractOldSpellings,
   extractPatternSpelling,
   extractRoot,
-  extractSeparatedSpellings,
   extractThemeSpelling,
   parseAnatomyRelation
 } from "./anatomy";
@@ -58,7 +58,7 @@ export function deserializeWord(rawEntry: any): Word {
     sections: rawConcreteSections.map(deserializeSection),
     origin: (rawEntry["tags"].includes("借用語基")) ? "loan" : (rawEntry["tags"].includes("外来語基")) ? "foreign" : "proper",
     oldSpellings: (lastRawSection !== undefined && rawAnatomyRelations !== null) ? extractOldSpellings(lastRawSection) : [],
-    separatedSpellings: (lastRawSection !== undefined && rawAnatomyRelations !== null) ? extractSeparatedSpellings(lastRawSection) : []
+    alternativeSpellings: (lastRawSection !== undefined && rawAnatomyRelations !== null) ? extractAlternativeSpellings(lastRawSection) : []
   });
   return word;
 }

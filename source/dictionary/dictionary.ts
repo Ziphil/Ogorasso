@@ -26,9 +26,9 @@ export class Dictionary {
     this.themes = initializer.themes;
   }
 
-  /** 全単語の変化形を事前に計算します。
-   * 変化形は初回の検索時にも計算されるので呼ばなくても動作しますが、読み込み直後に呼んでおくと最初の検索も速くなります。 */
-  public prepareWordInflectedFormSpecs(): void {
+  /** 重めの処理をあらかじめ行っておくことで、検索時などの負荷を軽減します。
+   * これを実行しなくても正常に動作はしますが、読み込み直後に呼んでおくことで他の処理の高速化が期待できます。 */
+  public preprocess(): void {
     for (const word of this.words) {
       word.getAllPossibleInflectedFormSpecs();
     }

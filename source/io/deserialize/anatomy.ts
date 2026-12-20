@@ -241,7 +241,7 @@ export function extractOldSpellings(rawSection: any): Array<string> {
   return rawOldSpellingVariations.map((rawVariation) => rawVariation["spelling"]);
 }
 
-export function extractSeparatedSpellings(rawSection: any): Array<string> {
+export function extractAlternativeSpellings(rawSection: any): Array<string> {
   const rawVariations = rawSection["variations"] as Array<any>;
   const rawSeparatedSpellingVariations = rawVariations.filter((rawVariation) => rawVariation["title"] === "分離形");
   return rawSeparatedSpellingVariations.map((rawVariation) => rawVariation["spelling"]);

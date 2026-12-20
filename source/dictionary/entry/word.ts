@@ -29,27 +29,27 @@ export class Word extends SimpleWord implements Kind<"word"> {
   public readonly anatomy: AnatomyRelation | null;
   public readonly origin: Origin;
   public readonly oldSpellings: ReadonlyArray<string>;
-  public readonly separatedSpellings: ReadonlyArray<string>;
-  #inflectedFormSpecs: ReadonlyArray<{inflection: Inflection, form: string}> | null;
+  public readonly alternativeSpellings: ReadonlyArray<string>;
+  #inflectedFormSpecs: ReadonlyArray<InflectedFormSpec> | null;
 
-  public constructor(initializer: Pick<Word, "number" | "spelling" | "sections" | "anatomy" | "origin" | "oldSpellings" | "separatedSpellings">) {
+  public constructor(initializer: Pick<Word, "number" | "spelling" | "sections" | "anatomy" | "origin" | "oldSpellings" | "alternativeSpellings">) {
     super(initializer);
     this.sections = initializer.sections;
     this.anatomy = initializer.anatomy;
     this.origin = initializer.origin;
     this.oldSpellings = initializer.oldSpellings;
-    this.separatedSpellings = initializer.separatedSpellings;
+    this.alternativeSpellings = initializer.alternativeSpellings;
     this.#inflectedFormSpecs = null;
   }
 
-  public getAllPossibleInflectedFormSpecs(): ReadonlyArray<{inflection: Inflection, form: string}> {
+  public getAllPossibleInflectedFormSpecs(): ReadonlyArray<InflectedFormSpec> {
     if (this.#inflectedFormSpecs === null) {
       this.#inflectedFormSpecs = this.calcAllPossibleInflectedFormSpecs();
     }
     return this.#inflectedFormSpecs;
   }
 
-  private calcAllPossibleInflectedFormSpecs(): ReadonlyArray<{inflection: Inflection, form: string}> {
+  private calcAllPossibleInflectedFormSpecs(): ReadonlyArray<InflectedFormSpec> {
     const anatomy = this.anatomy?.toPlain();
     if (anatomy !== undefined && anatomy !== null) {
       return getAllPossibleInflections(anatomy).map((inflection) => ({inflection, form: getForm(anatomy, inflection)}));
@@ -118,3 +118,4 @@ export interface Relation {
 
 
 export type Origin = "proper" | "loan" | "foreign";
+export type InflectedFormSpec = {inflection: Inflection, form: string};
