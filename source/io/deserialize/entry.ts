@@ -25,6 +25,7 @@ import {
   extractOldSpellings,
   extractPatternSpelling,
   extractRoot,
+  extractRootWords,
   extractThemeSpelling,
   parseAnatomyRelation
 } from "./anatomy";
@@ -64,16 +65,18 @@ export function deserializeWord(rawEntry: any): Word {
 }
 
 export function deserializeRootEntry(rawEntry: any): RootEntry {
-  const radicals = extractRoot(rawEntry["spelling"]);
-  if (radicals !== null) {
-    const rawSections = rawEntry["sections"] as Array<any>;
-    const root = new RootEntry({
+  const root = extractRoot(rawEntry["spelling"]);
+  const rawSections = rawEntry["sections"] as Array<any>;
+  const lastRawSection = rawSections[rawSections.length - 1];
+  if (root !== null) {
+    const rootEntry = new RootEntry({
       number: +rawEntry["number"],
-      root: radicals,
+      root,
       sections: rawSections.map(deserializeSection),
-      origin: (rawEntry["tags"].includes("借用語根")) ? "loan" : (rawEntry["tags"].includes("外来語根")) ? "foreign" : "proper"
+      origin: (rawEntry["tags"].includes("借用語根")) ? "loan" : (rawEntry["tags"].includes("外来語根")) ? "foreign" : "proper",
+      words: (lastRawSection !== undefined) ? extractRootWords(lastRawSection) : []
     });
-    return root;
+    return rootEntry;
   } else {
     throw new Error(`invalid root entry: \`${rawEntry["spelling"]}\``);
   }
@@ -82,11 +85,11 @@ export function deserializeRootEntry(rawEntry: any): RootEntry {
 export function deserializePatternEntry(rawEntry: any): PatternEntry {
   const spelling = extractPatternSpelling(rawEntry["spelling"]);
   if (spelling !== null) {
-    const pattern = new PatternEntry({
+    const patternEntry = new PatternEntry({
       number: +rawEntry["number"],
       spelling
     });
-    return pattern;
+    return patternEntry;
   } else {
     throw new Error(`invalid pattern entry: \`${rawEntry["spelling"]}\``);
   }
@@ -96,12 +99,12 @@ export function deserializeAffixEntry(rawEntry: any): AffixEntry {
   const spelling = extractAffixSpelling(rawEntry["spelling"]);
   if (spelling !== null) {
     const rawSections = rawEntry["sections"] as Array<any>;
-    const affix = new AffixEntry({
+    const affixEntry = new AffixEntry({
       number: +rawEntry["number"],
       spelling,
       sections: rawSections.map(deserializeSection)
     });
-    return affix;
+    return affixEntry;
   } else {
     throw new Error(`invalid affix entry: \`${rawEntry["spelling"]}\``);
   }
@@ -110,11 +113,11 @@ export function deserializeAffixEntry(rawEntry: any): AffixEntry {
 export function deserializeThemeEntry(rawEntry: any): ThemeEntry {
   const spelling = extractThemeSpelling(rawEntry["spelling"]);
   if (spelling !== null) {
-    const theme = new ThemeEntry({
+    const themeEntry = new ThemeEntry({
       number: +rawEntry["number"],
       spelling
     });
-    return theme;
+    return themeEntry;
   } else {
     throw new Error(`invalid theme entry: \`${rawEntry["spelling"]}\``);
   }

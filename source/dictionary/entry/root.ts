@@ -3,7 +3,7 @@
 import type {Root} from "../../function/anatomy/type";
 import {calcSpellingSortWeight, convertSortWeightToSortKey} from "../../function/collation/sort";
 import type {Kind} from "../../util/misc";
-import type {Origin, Section} from "./word";
+import type {Origin, Section, SimpleWord} from "./word";
 
 
 export class SimpleRootEntry implements Kind<"root"> {
@@ -27,11 +27,13 @@ export class RootEntry extends SimpleRootEntry implements Kind<"root"> {
 
   public readonly sections: ReadonlyArray<Section>;
   public readonly origin: Origin;
+  public readonly words: ReadonlyArray<SimpleWord>;
 
-  public constructor(initializer: Pick<RootEntry, "number" | "root" | "sections" | "origin">) {
+  public constructor(initializer: Pick<RootEntry, "number" | "root" | "words" | "sections" | "origin">) {
     super(initializer);
     this.sections = initializer.sections;
     this.origin = initializer.origin;
+    this.words = initializer.words;
   }
 
 }

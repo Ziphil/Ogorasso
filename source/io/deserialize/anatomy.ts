@@ -125,6 +125,12 @@ export function extractRoot(rawSpelling: string): Root | null {
   }
 }
 
+export function extractRootWords(rawSection: any): Array<SimpleWord> {
+  const rawRelations = rawSection["relations"] as Array<any>;
+  const rawRootRelations = rawRelations.filter((rawRelation) => rawRelation["titles"].includes("語根"));
+  return rawRootRelations.map((rawRelation) => new SimpleWord({number: rawRelation["number"], spelling: rawRelation["spelling"]}));
+}
+
 export function parseSimplePatternEntry(rawRelations: Array<any>): SimplePatternEntry | null {
   const rawPatternRelations = rawRelations.find((rawRelation) => checkPatternSpelling(rawRelation["spelling"]));
   if (rawPatternRelations !== undefined) {
