@@ -68,13 +68,14 @@ export function deserializeRootEntry(rawEntry: any): RootEntry {
   const root = extractRoot(rawEntry["spelling"]);
   const rawSections = rawEntry["sections"] as Array<any>;
   const lastRawSection = rawSections[rawSections.length - 1];
+  const rawConcreteSections = (lastRawSection !== undefined && checkAnatomySection(lastRawSection)) ? rawSections.slice(0, -1) : rawSections;
   if (root !== null) {
     const rootEntry = new RootEntry({
       number: +rawEntry["number"],
       root,
       sections: rawSections.map(deserializeSection),
       origin: (rawEntry["tags"].includes("借用語根")) ? "loan" : (rawEntry["tags"].includes("外来語根")) ? "foreign" : "proper",
-      words: (lastRawSection !== undefined) ? extractRootWords(lastRawSection) : []
+      words: rawConcreteSections.flatMap(extractRootWords)
     });
     return rootEntry;
   } else {
