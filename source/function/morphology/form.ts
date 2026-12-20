@@ -126,8 +126,8 @@ export function getInflectionSort(anatomy: Anatomy): Sort {
 function getSurfaceForm(underlyingForm: string): string {
   let graphemes = toGraphemes(underlyingForm);
   graphemes = surfaceLightSyllablesOnGraphemes(graphemes);
-  graphemes = surfaceEuphonyOnGraphemes(graphemes);
   graphemes = surfaceWeakConsonantsOnGraphemes(graphemes);
+  graphemes = surfaceEuphonyOnGraphemes(graphemes);
   graphemes = surfaceMergerOnGraphemes(graphemes);
   return graphemes.join("");
 }
