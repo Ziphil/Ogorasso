@@ -30,24 +30,24 @@ export const EXCEPTIONAL_SURFACE_FORMS = new Map<string, Map<InflectionDescripto
     ["substant.base.substophoric.water.instrumental.indefinite", "уват"], ["substant.base.substophoric.fire.instrumental.indefinite", "уват"],
     ["substant.base.substophoric.water.locative.indefinite", "уве"], ["substant.base.substophoric.fire.locative.indefinite", "уве"]
   ])],
-  ["ку̂к", new Map<InflectionDescriptor, string>([
-    ["substant.base.verbophoric.fire.nominative.indefinite", "ку̂к"],
-    ["substant.base.verbophoric.fire.accusative.indefinite", "ко̂к"],
-    ["substant.base.verbophoric.fire.dative.indefinite", "ко̂сок"],
-    ["substant.base.verbophoric.fire.ablative.indefinite", "ко̂замок"],
-    ["substant.base.verbophoric.fire.instrumental.indefinite", "ку̂ток"],
-    ["substant.base.verbophoric.fire.locative.indefinite", "ке̂ок"],
-    ["substant.base.substophoric.fire.nominative.indefinite", "ко̂вок"],
-    ["substant.base.substophoric.fire.accusative.indefinite", "ко̂вахок"],
-    ["substant.base.substophoric.fire.dative.indefinite", "ко̂васок"],
-    ["substant.base.substophoric.fire.ablative.indefinite", "ко̂взамок"],
-    ["substant.base.substophoric.fire.instrumental.indefinite", "ко̂воток"],
-    ["substant.base.substophoric.fire.locative.indefinite", "ко̂веок"]
+  ["ко̂вук", new Map<InflectionDescriptor, string>([
+    ["substant.base.verbophoric.fire.nominative.indefinite", "ко̂вук"],
+    ["substant.base.verbophoric.fire.accusative.indefinite", "ко̂вук"],
+    ["substant.base.verbophoric.fire.dative.indefinite", "ко̂свук"],
+    ["substant.base.verbophoric.fire.ablative.indefinite", "ко̂замвук"],
+    ["substant.base.verbophoric.fire.instrumental.indefinite", "ку̂твук"],
+    ["substant.base.verbophoric.fire.locative.indefinite", "ке̂вук"],
+    ["substant.base.substophoric.fire.nominative.indefinite", "ко̂ввук"],
+    ["substant.base.substophoric.fire.accusative.indefinite", "ко̂вахвук"],
+    ["substant.base.substophoric.fire.dative.indefinite", "ко̂васвук"],
+    ["substant.base.substophoric.fire.ablative.indefinite", "ко̂взамвук"],
+    ["substant.base.substophoric.fire.instrumental.indefinite", "ко̂вотвук"],
+    ["substant.base.substophoric.fire.locative.indefinite", "ко̂вевук"]
   ])],
-  ["ко̂ддео", new Map<InflectionDescriptor, string>([
-    ["substant.base.verbophoric.fire.dative.indefinite", "ко̂ддосо"],
-    ["substant.base.verbophoric.fire.ablative.indefinite", "ко̂ддозамо"],
-    ["substant.base.verbophoric.fire.locative.indefinite", "ко̂ддео"]
+  ["ко̂ддеву", new Map<InflectionDescriptor, string>([
+    ["substant.base.verbophoric.fire.dative.indefinite", "ко̂ддосву"],
+    ["substant.base.verbophoric.fire.ablative.indefinite", "ко̂ддозамву"],
+    ["substant.base.verbophoric.fire.locative.indefinite", "ко̂ддеву"]
   ])]
 ]);
 
@@ -169,9 +169,8 @@ function hasStemUnderlyingFormGenderVowel(inflection: VerbantInflection | Substa
 /** 例外的な語幹をとる単語 (の辞書形) とその語幹のマップです。
  * е̂к もここに含まれていますが、動形容詞と動名詞においてさらに語幹が変化する現象は `getStemUnderlyingForm` 関数内で個別に対応されています。 */
 export const EXCEPTIONAL_STEM_UNDERLYING_FORMS = new Map<string, string>([
-  ["ѐ", "ъ"], ["шѐ", "ш"], ["бамѐ", "бам"], ["цѐ", "ц"],
-  ["ех", "ъ"], ["шех", "ш"], ["бамех", "бам"], ["цех", "ц"],
-  ["хе̂е", "хе̂ъъ"], ["хо̂е", "хо̂ъъ"], ["те̂шше", "те̂шш"], ["бе̂мме", "бе̂мм"], ["и̂цце", "йе̂цц"],
+  ["ѐ", "ъ"], ["зѐ", "ҙ"], ["шѐ", "ш"], ["бамѐ", "бам"], ["цѐ", "ц"],
+  ["хе̂е", "хе̂ъъ"], ["хо̂е", "хо̂ъъ"], ["зе̂е", "ҙе̂ъъ"], ["зо̂е", "ҙо̂ъъ"], ["те̂шше", "те̂шш"], ["бе̂мме", "бе̂мм"], ["и̂цце", "йе̂цц"],
   ["хѐ", "х"], ["тѐ", "т"], ["ѝ", "й"], ["кѐ", "к"], ["фѐ", "ф"], ["аффѐ", "фф"], ["нѐ", "н"], ["аннѐ", "нн"], ["ажжѐ", "жж"],
   ["хе̂с", "хе̂с"], ["те̂с", "те̂с"], ["и̂с", "йе̂с"], ["ке̂с", "ке̂с"], ["фе̂с", "фе̂с"], ["аффе̂с", "ффе̂с"], ["не̂с", "не̂с"], ["анне̂с", "нне̂с"], ["ажже̂с", "жже̂с"],
   ["хо̂с", "хо̂с"], ["то̂с", "то̂с"], ["е̂с", "йо̂с"], ["ко̂с", "ко̂с"], ["фо̂с", "фо̂с"], ["аффо̂с", "ффо̂с"], ["но̂с", "но̂с"], ["анно̂с", "нно̂с"], ["ажжо̂с", "жжо̂с"],
@@ -185,7 +184,7 @@ export const EXCEPTIONAL_STEM_UNDERLYING_FORMS = new Map<string, string>([
  * 人称代体言のみが該当します。
  * 辞書では、人称代体言は短形と前置形が同じエントリーになっており、辞書形として前置形の方が採用されているため、ここでも前置形が格納されています。 */
 export const EXCEPTIONAL_SHORTS = new Set([
-  "ѐ", "шѐ", "бамѐ", "цѐ"
+  "ѐ", "зѐ", "шѐ", "бамѐ", "цѐ"
 ]);
 
 /** 活用接辞のない語幹部分の基層形を計算します。
@@ -263,18 +262,18 @@ function getStemUnderlyingForm(anatomy: SimplexAnatomy | ExceptionalAnatomy, inf
 }
 
 export const PREPOSITION_ATTACHED_SURFACE_FORMS = new Map<InflectionDescriptor, string>([
-  ["preposition.attached.verbophoric.nominative", "у̂к"],
-  ["preposition.attached.verbophoric.accusative", "о̂к"],
-  ["preposition.attached.verbophoric.dative", "о̂сок"],
-  ["preposition.attached.verbophoric.ablative", "о̂замок"],
-  ["preposition.attached.verbophoric.instrumental", "у̂ток"],
-  ["preposition.attached.verbophoric.locative", "е̂ок"],
-  ["preposition.attached.substophoric.nominative", "о̂вок"],
-  ["preposition.attached.substophoric.accusative", "о̂вахок"],
-  ["preposition.attached.substophoric.dative", "о̂васок"],
-  ["preposition.attached.substophoric.ablative", "о̂взамок"],
-  ["preposition.attached.substophoric.instrumental", "о̂воток"],
-  ["preposition.attached.substophoric.locative", "о̂веок"]
+  ["preposition.attached.verbophoric.nominative", "о̂вук"],
+  ["preposition.attached.verbophoric.accusative", "о̂вук"],
+  ["preposition.attached.verbophoric.dative", "о̂свук"],
+  ["preposition.attached.verbophoric.ablative", "о̂замвук"],
+  ["preposition.attached.verbophoric.instrumental", "у̂твук"],
+  ["preposition.attached.verbophoric.locative", "е̂вук"],
+  ["preposition.attached.substophoric.nominative", "о̂ввук"],
+  ["preposition.attached.substophoric.accusative", "о̂вахвук"],
+  ["preposition.attached.substophoric.dative", "о̂васвук"],
+  ["preposition.attached.substophoric.ablative", "о̂взамвук"],
+  ["preposition.attached.substophoric.instrumental", "о̂вотвук"],
+  ["preposition.attached.substophoric.locative", "о̂вевук"]
 ]);
 
 function getPrepositionSurfaceForm(anatomy: OtherAnatomy, inflection: PrepositionInflection): string {

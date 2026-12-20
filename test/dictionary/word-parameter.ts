@@ -165,10 +165,10 @@ describe("normal, suggest inflected forms", () => {
       {kind: "direct"},
       {kind: "inflection", inflection: {sort: "preposition", type: "single"}}
     ]);
-    expectHitMatches(dictionary, new NormalWordParameter("восо̂сок", "spelling", "exact", createIgnoreOptions({})), 280, [
+    expectHitMatches(dictionary, new NormalWordParameter("восо̂свук", "spelling", "exact", createIgnoreOptions({})), 280, [
       {kind: "inflection", inflection: {sort: "preposition", type: "attached", phoricity: "verbophoric", case: "dative"}}
     ]);
-    expectHitMatches(dictionary, new NormalWordParameter("восо̂взамок", "spelling", "exact", createIgnoreOptions({})), 280, [
+    expectHitMatches(dictionary, new NormalWordParameter("восо̂взамвук", "spelling", "exact", createIgnoreOptions({})), 280, [
       {kind: "inflection", inflection: {sort: "preposition", type: "attached", phoricity: "substophoric", case: "ablative"}}
     ]);
   });

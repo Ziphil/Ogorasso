@@ -33,7 +33,7 @@ describe("surface according to consonant euphony", () => {
     expect(surfaceEuphony("пв")).toBe("вв");
     expect(surfaceEuphony("фп")).toBe("пп");
     expect(surfaceEuphony("шҫ")).toBe("ҫҫ");
-    expect(surfaceEuphony("цс")).toBe("цс");
+    expect(surfaceEuphony("цс")).toBe("цц");
     expect(surfaceEuphony("цҫ")).toBe("цц");
     expect(surfaceEuphony("чҙ")).toBe("ӟӟ");
     expect(surfaceEuphony("ӈз")).toBe("нз");
