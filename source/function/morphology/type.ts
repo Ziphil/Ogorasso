@@ -27,12 +27,19 @@ export type AdverbType = (typeof ADVERB_TYPES)[number];
 
 export type SubstantInflection = {
   sort: "substant",
-  category: "base" | "adjective",
+  category: "base",
   phoricity: Phoricity,
   gender: Gender,
   case: Case,
   definiteness: Definiteness,
   short?: boolean
+} | {
+  sort: "substant",
+  category: "adjective",
+  phoricity: Phoricity,
+  gender: Gender,
+  case: Case,
+  definiteness: Definiteness
 } | {
   sort: "substant",
   category: "adverb",
