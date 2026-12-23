@@ -28,8 +28,8 @@ export function getAllPossibleInflections(anatomy: Anatomy): Array<Inflection> {
   if (exceptionalForms === undefined) {
     return inflections;
   } else {
-    const filteredInflections = (inflections).filter((inflection) => exceptionalForms.has(toInflectionSpecifier(inflection)));
-    return filteredInflections ;
+    const filteredInflections = inflections.filter((inflection) => exceptionalForms.has(toInflectionSpecifier(inflection)));
+    return filteredInflections;
   }
 }
 
