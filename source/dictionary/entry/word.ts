@@ -2,6 +2,7 @@
 
 import {Inflection, getAllPossibleInflections, getForm} from "../../function";
 import {calcSpellingSortWeight, convertSortWeightToSortKey} from "../../function/collation/sort";
+import type {SpellingSortKey} from "../../function/collation/sort";
 import type {Kind} from "../../util/misc";
 import type {AnatomyRelation} from "../anatomy";
 
@@ -11,7 +12,7 @@ export class SimpleWord implements Kind<"word"> {
   public readonly kind: "word";
   public readonly number: number;
   public readonly spelling: string;
-  public readonly spellingSortKey: string;
+  public readonly spellingSortKey: SpellingSortKey;
 
   public constructor(initializer: Pick<SimpleWord, "number" | "spelling">) {
     this.kind = "word";

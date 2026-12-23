@@ -27,7 +27,14 @@ export function calcSpellingSortWeight(spelling: string): SpellingSortWeight {
   return spellingWeight;
 }
 
-export function calcCharSortWeights(spelling: string): Array<CharSortWeight> {
+/** 綴りをソートキーに変換します。
+ * ソートキー同士を単純な文字列比較 (`<` など) で比べると、綴りの字母順の比較になります。
+ * `localeCompare` は字母順にならないので使わないでください。*/
+export function calcSpellingSortKey(spelling: string): SpellingSortKey {
+  return convertSortWeightToSortKey(calcSpellingSortWeight(spelling));
+}
+
+function calcCharSortWeights(spelling: string): Array<CharSortWeight> {
   const weights = [] as Array<CharSortWeight>;
   let previousLetter = false;
   for (const char of spelling.toLowerCase()) {
@@ -49,11 +56,11 @@ export function calcCharSortWeights(spelling: string): Array<CharSortWeight> {
 /** 重み配列をソートキーに変換します。
  * ソートキー同士を単純な文字列比較 (`<` など) で比べると、綴りの字母順の比較になります。
  * `localeCompare` は字母順にならないので使わないでください。*/
-export function convertSortWeightToSortKey(sortWeight: SpellingSortWeight): string {
+export function convertSortWeightToSortKey(sortWeight: SpellingSortWeight): SpellingSortKey {
   return String.fromCodePoint(...sortWeight.map((weight) => weight + 0x22));
 }
 
-export function compareSortKey(firstSortKey: string, secondSortKey: string): number {
+export function compareSortKey(firstSortKey: SpellingSortKey, secondSortKey: SpellingSortKey): number {
   if (firstSortKey < secondSortKey) {
     return -1;
   } else if (firstSortKey > secondSortKey) {
@@ -65,3 +72,4 @@ export function compareSortKey(firstSortKey: string, secondSortKey: string): num
 
 export type CharSortWeight = readonly [letter: number, diacritic: number];
 export type SpellingSortWeight = ReadonlyArray<number>;
+export type SpellingSortKey = string;;
