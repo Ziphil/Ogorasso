@@ -78,6 +78,8 @@ export function getForm(anatomy: Anatomy, inflection: Inflection): string {
     } else {
       throw new Error("invalid combination of anatomy and inflection");
     }
+  } else if (anatomy.kind === "compound") {
+    throw new Error("compound anatomy is not supported yet");
   } else if (anatomy.kind === "preposition") {
     if (inflection.sort === "preposition") {
       const surfaceForm = getPrepositionSurfaceForm(anatomy, inflection);
@@ -114,6 +116,9 @@ export function getInflectionSort(anatomy: Anatomy): Sort {
     } else {
       return "substant";
     }
+  } else if (anatomy.kind === "compound") {
+    const lastConstituent = anatomy.constituents[anatomy.constituents.length - 1];
+    return getInflectionSort(lastConstituent);
   } else if (anatomy.kind === "preposition") {
     return "preposition";
   } else if (anatomy.kind === "particle") {
