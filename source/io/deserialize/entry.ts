@@ -31,8 +31,9 @@ import {
 } from "./anatomy";
 
 
-/** ZpDIC Online API (v1) から返される単語エントリーを、このライブラリが提供するクラスのインスタンスに変換します。 */
-export function deserializeEntry(rawEntry: any): Entry {
+/** ZpDIC Online API (v1) から返されるエントリーを、このライブラリが提供するクラスのインスタンスに変換します。
+ * 単語エントリーの場合は、`wordResolver` がその単語エントリーを返せばそれを用い、返さなければ新たに作成します。 */
+export function deserializeEntry(rawEntry: any, wordResolver: WordResolver): Entry {
   const rawSpelling = rawEntry["spelling"] as string;
   if (checkRootSpelling(rawSpelling)) {
     return deserializeRootEntry(rawEntry);
@@ -43,11 +44,11 @@ export function deserializeEntry(rawEntry: any): Entry {
   } else if (checkPatternSpelling(rawSpelling)) {
     return deserializePatternEntry(rawEntry);
   } else {
-    return deserializeWord(rawEntry);
+    return wordResolver(+rawEntry["number"]) ?? deserializeWord(rawEntry, wordResolver);
   }
 }
 
-export function deserializeWord(rawEntry: any): Word {
+export function deserializeWord(rawEntry: any, wordResolver: WordResolver): Word {
   const rawSections = rawEntry["sections"] as Array<any>;
   const lastRawSection = rawSections[rawSections.length - 1];
   const rawConcreteSections = (lastRawSection !== undefined && checkAnatomySection(lastRawSection)) ? rawSections.slice(0, -1) : rawSections;
@@ -55,7 +56,7 @@ export function deserializeWord(rawEntry: any): Word {
   const word = new Word({
     number: +rawEntry["number"],
     spelling: rawEntry["spelling"],
-    anatomy: parseAnatomyRelation(rawEntry["spelling"], rawConcreteSections, rawAnatomyRelations) ?? null,
+    anatomy: parseAnatomyRelation(rawEntry["spelling"], rawConcreteSections, rawAnatomyRelations, wordResolver) ?? null,
     sections: rawConcreteSections.map(deserializeSection),
     origin: (rawEntry["tags"].includes("借用語基")) ? "loan" : (rawEntry["tags"].includes("外来語基")) ? "foreign" : "proper",
     oldSpellings: (lastRawSection !== undefined && rawAnatomyRelations !== null) ? extractOldSpellings(lastRawSection) : [],
@@ -171,3 +172,5 @@ export function deserializeRelation(rawRelation: any): Relation {
   } satisfies Relation;
   return relation;
 }
+
+export type WordResolver = (number: number) => Word | null;

@@ -79,7 +79,7 @@ export function getForm(anatomy: Anatomy, inflection: Inflection): string {
       throw new Error("invalid combination of anatomy and inflection");
     }
   } else if (anatomy.kind === "compound") {
-    throw new Error("compound anatomy is not supported yet");
+    return "";
   } else if (anatomy.kind === "preposition") {
     if (inflection.sort === "preposition") {
       const surfaceForm = getPrepositionSurfaceForm(anatomy, inflection);

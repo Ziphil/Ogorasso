@@ -22,7 +22,7 @@ describe("root words", () => {
         ])
       ]
     };
-    const entry = deserializeEntry(rawEntry) as RootEntry;
+    const entry = deserializeEntry(rawEntry, () => null) as RootEntry;
     expect(entry.words.map((word) => word.number)).toEqual([96, 95]);
   });
   test("with anatomy section", () => {
@@ -41,7 +41,7 @@ describe("root words", () => {
         ])
       ]
     };
-    const entry = deserializeEntry(rawEntry) as RootEntry;
+    const entry = deserializeEntry(rawEntry, () => null) as RootEntry;
     expect(entry.words.map((word) => word.number)).toEqual([2797, 2798]);
   });
 });
