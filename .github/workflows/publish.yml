@@ -1,0 +1,61 @@
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Check version
+        run: |
+          PACKAGE_VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$PACKAGE_VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $PACKAGE_VERSION"
+            exit 1
+          fi
+          if ! grep -q "export const VERSION = \"${GITHUB_REF_NAME#v}\";" source/index.ts; then
+            echo "Tag $GITHUB_REF_NAME does not match VERSION in source/index.ts"
+            exit 1
+          fi
+      - name: Install packages
+        run: npm ci
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Pack
+        run: npm pack
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: "*.tgz"
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - name: Setup Node 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Update npm
+        run: npm install -g npm@11
+      - name: Download package
+        uses: actions/download-artifact@v4
+        with:
+          name: package
+      - name: Publish
+        run: npm publish ./*.tgz --ignore-scripts

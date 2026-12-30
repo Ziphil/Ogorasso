@@ -2,9 +2,11 @@
 
 import {
   AffixEntry,
+  ComparisonInformation,
   Entry,
   Equivalent,
   Information,
+  OtherInformation,
   PatternEntry,
   Phrase,
   Relation,
@@ -21,17 +23,19 @@ import {
   checkRootSpelling,
   checkThemeSpelling,
   extractAffixSpelling,
+  extractAlternativeSpellings,
   extractOldSpellings,
   extractPatternSpelling,
   extractRoot,
-  extractSeparatedSpellings,
+  extractRootWords,
   extractThemeSpelling,
   parseAnatomyRelation
 } from "./anatomy";
 
 
-/** ZpDIC Online API (v1) から返される単語エントリーを、このライブラリが提供するクラスのインスタンスに変換します。 */
-export function deserializeEntry(rawEntry: any): Entry {
+/** ZpDIC Online API (v1) から返されるエントリーを、このライブラリが提供するクラスのインスタンスに変換します。
+ * 単語エントリーの場合は、`wordResolver` がその単語エントリーを返せばそれを用い、返さなければ新たに作成します。 */
+export function deserializeEntry(rawEntry: any, wordResolver: WordResolver): Entry {
   const rawSpelling = rawEntry["spelling"] as string;
   if (checkRootSpelling(rawSpelling)) {
     return deserializeRootEntry(rawEntry);
@@ -42,11 +46,11 @@ export function deserializeEntry(rawEntry: any): Entry {
   } else if (checkPatternSpelling(rawSpelling)) {
     return deserializePatternEntry(rawEntry);
   } else {
-    return deserializeWord(rawEntry);
+    return wordResolver(+rawEntry["number"]) ?? deserializeWord(rawEntry, wordResolver);
   }
 }
 
-export function deserializeWord(rawEntry: any): Word {
+export function deserializeWord(rawEntry: any, wordResolver: WordResolver): Word {
   const rawSections = rawEntry["sections"] as Array<any>;
   const lastRawSection = rawSections[rawSections.length - 1];
   const rawConcreteSections = (lastRawSection !== undefined && checkAnatomySection(lastRawSection)) ? rawSections.slice(0, -1) : rawSections;
@@ -54,26 +58,29 @@ export function deserializeWord(rawEntry: any): Word {
   const word = new Word({
     number: +rawEntry["number"],
     spelling: rawEntry["spelling"],
-    anatomy: parseAnatomyRelation(rawEntry["spelling"], rawConcreteSections, rawAnatomyRelations) ?? null,
+    anatomy: parseAnatomyRelation(rawEntry["spelling"], rawConcreteSections, rawAnatomyRelations, wordResolver) ?? null,
     sections: rawConcreteSections.map(deserializeSection),
     origin: (rawEntry["tags"].includes("借用語基")) ? "loan" : (rawEntry["tags"].includes("外来語基")) ? "foreign" : "proper",
     oldSpellings: (lastRawSection !== undefined && rawAnatomyRelations !== null) ? extractOldSpellings(lastRawSection) : [],
-    separatedSpellings: (lastRawSection !== undefined && rawAnatomyRelations !== null) ? extractSeparatedSpellings(lastRawSection) : []
+    alternativeSpellings: (lastRawSection !== undefined && rawAnatomyRelations !== null) ? extractAlternativeSpellings(lastRawSection) : []
   });
   return word;
 }
 
 export function deserializeRootEntry(rawEntry: any): RootEntry {
-  const radicals = extractRoot(rawEntry["spelling"]);
-  if (radicals !== null) {
-    const rawSections = rawEntry["sections"] as Array<any>;
-    const root = new RootEntry({
+  const root = extractRoot(rawEntry["spelling"]);
+  const rawSections = rawEntry["sections"] as Array<any>;
+  const lastRawSection = rawSections[rawSections.length - 1];
+  const rawConcreteSections = (lastRawSection !== undefined && checkAnatomySection(lastRawSection)) ? rawSections.slice(0, -1) : rawSections;
+  if (root !== null) {
+    const rootEntry = new RootEntry({
       number: +rawEntry["number"],
-      root: radicals,
+      root,
       sections: rawSections.map(deserializeSection),
-      origin: (rawEntry["tags"].includes("借用語根")) ? "loan" : (rawEntry["tags"].includes("外来語根")) ? "foreign" : "proper"
+      origin: (rawEntry["tags"].includes("借用語根")) ? "loan" : (rawEntry["tags"].includes("外来語根")) ? "foreign" : "proper",
+      words: rawConcreteSections.flatMap(extractRootWords)
     });
-    return root;
+    return rootEntry;
   } else {
     throw new Error(`invalid root entry: \`${rawEntry["spelling"]}\``);
   }
@@ -82,11 +89,11 @@ export function deserializeRootEntry(rawEntry: any): RootEntry {
 export function deserializePatternEntry(rawEntry: any): PatternEntry {
   const spelling = extractPatternSpelling(rawEntry["spelling"]);
   if (spelling !== null) {
-    const pattern = new PatternEntry({
+    const patternEntry = new PatternEntry({
       number: +rawEntry["number"],
       spelling
     });
-    return pattern;
+    return patternEntry;
   } else {
     throw new Error(`invalid pattern entry: \`${rawEntry["spelling"]}\``);
   }
@@ -96,12 +103,12 @@ export function deserializeAffixEntry(rawEntry: any): AffixEntry {
   const spelling = extractAffixSpelling(rawEntry["spelling"]);
   if (spelling !== null) {
     const rawSections = rawEntry["sections"] as Array<any>;
-    const affix = new AffixEntry({
+    const affixEntry = new AffixEntry({
       number: +rawEntry["number"],
       spelling,
       sections: rawSections.map(deserializeSection)
     });
-    return affix;
+    return affixEntry;
   } else {
     throw new Error(`invalid affix entry: \`${rawEntry["spelling"]}\``);
   }
@@ -110,11 +117,11 @@ export function deserializeAffixEntry(rawEntry: any): AffixEntry {
 export function deserializeThemeEntry(rawEntry: any): ThemeEntry {
   const spelling = extractThemeSpelling(rawEntry["spelling"]);
   if (spelling !== null) {
-    const theme = new ThemeEntry({
+    const themeEntry = new ThemeEntry({
       number: +rawEntry["number"],
       spelling
     });
-    return theme;
+    return themeEntry;
   } else {
     throw new Error(`invalid theme entry: \`${rawEntry["spelling"]}\``);
   }
@@ -143,12 +150,55 @@ export function deserializeEquivalent(rawEquivalent: any): Equivalent {
 }
 
 export function deserializeInformation(rawInformation: any): Information {
-  const information = {
-    title: rawInformation["title"],
-    text: rawInformation["text"],
-    hidden: rawInformation["hidden"]
-  } satisfies Information;
-  return information;
+  const kind = getInformationKind(rawInformation["title"]);
+  if (kind === "comparison") {
+    const [comparedWords, text] = extractComparedWords(rawInformation["text"]);
+    const information = {
+      kind,
+      comparedWords,
+      text,
+      hidden: rawInformation["hidden"]
+    } satisfies ComparisonInformation;
+    return information;
+  } else {
+    const information = {
+      kind,
+      text: rawInformation["text"],
+      hidden: rawInformation["hidden"]
+    } satisfies OtherInformation;
+    return information;
+  }
+}
+
+function getInformationKind(rawInformationTitle: string): "comparison" | "meaning" | "usage" | "etymology" | "note" | "other" {
+  if (rawInformationTitle === "類義比較") {
+    return "comparison";
+  } else if (rawInformationTitle === "語義") {
+    return "meaning";
+  } else if (rawInformationTitle === "語法") {
+    return "usage";
+  } else if (rawInformationTitle === "語源") {
+    return "etymology";
+  } else if (rawInformationTitle === "備考") {
+    return "note";
+  } else {
+    return "other";
+  }
+}
+
+function extractComparedWords(rawText: string): [ReadonlyArray<SimpleWord>, string] {
+  const match = rawText.match(/^⟪([^⟫]*)⟫\s*/);
+  if (match !== null) {
+    const linkMatches = match[1].split(/\s*,\s*/).map((rawLink) => rawLink.match(/^\[\{([^}]+)\}\]\((?:@#(\d+))?\)$/));
+    const comparedWords = (linkMatches.every((linkMatch) => linkMatch !== null)) ? linkMatches.map((linkMatch) => new SimpleWord({
+      number: (linkMatch[2] !== undefined) ? +linkMatch[2] : -1,
+      spelling: linkMatch[1]
+    })) : [];
+    const text = rawText.slice(match[0].length);
+    return [comparedWords, text];
+  } else {
+    return [[], rawText];
+  }
 }
 
 export function deserializePhrase(rawPhrase: any): Phrase {
@@ -167,3 +217,5 @@ export function deserializeRelation(rawRelation: any): Relation {
   } satisfies Relation;
   return relation;
 }
+
+export type WordResolver = (number: number) => Word | null;

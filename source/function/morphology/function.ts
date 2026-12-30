@@ -12,7 +12,7 @@ export function toInflectionSpecifier(inflection: Inflection): InflectionDescrip
     } else if (inflection.category === "prepositional") {
       return `substant.prepositional.${inflection.gender}`;
     } else {
-      inflection.category satisfies never;
+      inflection satisfies never;
       throw new Error("cannot occur");
     }
   } else if (inflection.sort === "verbant") {

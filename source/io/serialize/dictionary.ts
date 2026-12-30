@@ -48,7 +48,11 @@ function serializeAnatomyRelation(anatomy: AnatomyRelation): {} | null {
     } else if (anatomy.kind === "compound") {
       const json = {
         kind: "compound",
-        constituents: anatomy.constituents
+        constituents: anatomy.constituents.map((constituent) => ({
+          kind: constituent.kind,
+          number: constituent.number,
+          spelling: constituent.spelling
+        }))
       };
       return json;
     } else if (anatomy.kind === "exceptional" || anatomy.kind === "preposition" || anatomy.kind === "particle") {

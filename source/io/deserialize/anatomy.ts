@@ -10,7 +10,8 @@ import {
   SimpleRootEntry,
   SimpleThemeEntry,
   SimpleWord,
-  SimplexAnatomyRelation
+  SimplexAnatomyRelation,
+  Word
 } from "../../dictionary";
 import {
   AffixSpelling,
@@ -23,9 +24,10 @@ import {
   ThemeSpelling,
   getAffixType
 } from "../../function";
+import type {WordResolver} from "./entry";
 
 
-export function parseAnatomyRelation(rawSpelling: string, rawConcreteSections: Array<any>, rawAnatomyRelations: Array<any>): AnatomyRelation | null {
+export function parseAnatomyRelation(rawSpelling: string, rawConcreteSections: Array<any>, rawAnatomyRelations: Array<any>, wordResolver: WordResolver): AnatomyRelation | null {
   if (checkPrepositionAnatomyRelation(rawSpelling, rawConcreteSections, rawAnatomyRelations)) {
     const spelling = rawSpelling;
     return new OtherAnatomyRelation({kind: "preposition", spelling});
@@ -33,8 +35,12 @@ export function parseAnatomyRelation(rawSpelling: string, rawConcreteSections: A
     const spelling = rawSpelling;
     return new OtherAnatomyRelation({kind: "particle", spelling});
   } else if (checkCompoundAnatomyRelation(rawSpelling, rawConcreteSections, rawAnatomyRelations)) {
-    const constituents = parseConstituents(rawAnatomyRelations);
-    return new CompoundAnatomyRelation({constituents});
+    const constituents = parseConstituents(rawAnatomyRelations, wordResolver);
+    if (constituents !== null) {
+      return new CompoundAnatomyRelation({constituents});
+    } else {
+      return null;
+    }
   } else if (checkExceptionalAnatomyRelation(rawSpelling, rawConcreteSections, rawAnatomyRelations)) {
     const spelling = rawSpelling;
     return new ExceptionalAnatomyRelation({spelling});
@@ -79,13 +85,18 @@ function checkExceptionalAnatomyRelation(rawSpelling: string, rawConcreteSection
   return EXCEPTIONAL_SURFACE_FORMS.has(rawSpelling) || EXCEPTIONAL_STEM_UNDERLYING_FORMS.has(rawSpelling);
 }
 
-export function parseConstituents(rawRelations: Array<any>): ReadonlyArray<SimpleWord> {
+export function parseConstituents(rawRelations: Array<any>, wordResolver: WordResolver): ReadonlyArray<Word> | null {
   const rawConstituents = rawRelations.filter((rawRelation) => rawRelation["titles"][0] === "複合要素");
-  const constituents = rawConstituents.map((rawRelation) => new SimpleWord({
-    number: +rawRelation["number"],
-    spelling: rawRelation["spelling"]
-  }));
-  return constituents;
+  const constituents = rawConstituents.map((rawRelation) => wordResolver(+rawRelation["number"]));
+  if (constituents.every((constituent) => constituent !== null)) {
+    return constituents;
+  } else {
+    return null;
+  }
+}
+
+export function checkWordSpelling(rawSpelling: string): boolean {
+  return !checkRootSpelling(rawSpelling) && !checkThemeSpelling(rawSpelling) && !checkAffixSpelling(rawSpelling) && !checkPatternSpelling(rawSpelling);
 }
 
 export function checkAnatomySection(rawSection: any): boolean {
@@ -123,6 +134,12 @@ export function extractRoot(rawSpelling: string): Root | null {
   } else {
     return null;
   }
+}
+
+export function extractRootWords(rawSection: any): Array<SimpleWord> {
+  const rawRelations = rawSection["relations"] as Array<any>;
+  const rawRootRelations = rawRelations.filter((rawRelation) => rawRelation["titles"].includes("語根"));
+  return rawRootRelations.map((rawRelation) => new SimpleWord({number: rawRelation["number"], spelling: rawRelation["spelling"]}));
 }
 
 export function parseSimplePatternEntry(rawRelations: Array<any>): SimplePatternEntry | null {
@@ -241,7 +258,7 @@ export function extractOldSpellings(rawSection: any): Array<string> {
   return rawOldSpellingVariations.map((rawVariation) => rawVariation["spelling"]);
 }
 
-export function extractSeparatedSpellings(rawSection: any): Array<string> {
+export function extractAlternativeSpellings(rawSection: any): Array<string> {
   const rawVariations = rawSection["variations"] as Array<any>;
   const rawSeparatedSpellingVariations = rawVariations.filter((rawVariation) => rawVariation["title"] === "分離形");
   return rawSeparatedSpellingVariations.map((rawVariation) => rawVariation["spelling"]);

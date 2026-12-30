@@ -49,8 +49,12 @@ export type ExceptionalAnatomy = {
   kind: "exceptional",
   spelling: string
 };
+export type CompoundAnatomy = {
+  kind: "compound",
+  constituents: ReadonlyArray<Anatomy>
+};
 export type OtherAnatomy = {
   kind: "preposition" | "particle",
   spelling: string
 };
-export type Anatomy = SimplexAnatomy | ExceptionalAnatomy | OtherAnatomy;
+export type Anatomy = SimplexAnatomy | ExceptionalAnatomy | CompoundAnatomy | OtherAnatomy;

@@ -1,9 +1,13 @@
 {
   "name": "ogorasso",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "author": "Ziphil",
   "description": "",
   "homepage": "https://github.com/Ziphil/Ogorasso",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ziphil/Ogorasso.git"
+  },
   "license": "MIT",
   "main": "dist/index.js",
   "files": [

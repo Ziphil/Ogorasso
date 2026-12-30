@@ -38,6 +38,12 @@ export class NormalWordParameter implements Kind<"normal"> {
         if (this.matchers.inflection(form)) {
           matches.push({kind: "inflection", inflection});
         }
+        if (form.startsWith("а") && this.matchers.inflection("’" + form.slice(1))) {
+          matches.push({kind: "inflection", inflection});
+        }
+        if ((form.endsWith("а") || form.endsWith("е")) && this.matchers.inflection(form.slice(0, -1) + "’")) {
+          matches.push({kind: "inflection", inflection});
+        }
       }
     }
     return matches;

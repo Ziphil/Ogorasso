@@ -28,8 +28,8 @@ export function getAllPossibleInflections(anatomy: Anatomy): Array<Inflection> {
   if (exceptionalForms === undefined) {
     return inflections;
   } else {
-    const filteredInflections = (inflections).filter((inflection) => exceptionalForms.has(toInflectionSpecifier(inflection)));
-    return filteredInflections ;
+    const filteredInflections = inflections.filter((inflection) => exceptionalForms.has(toInflectionSpecifier(inflection)));
+    return filteredInflections;
   }
 }
 
@@ -37,13 +37,25 @@ function getAllPossibleInflectionsBySort(anatomy: Anatomy): Array<Inflection> {
   const sort = getInflectionSort(anatomy);
   if (sort === "substant") {
     const inflections = [] as Array<SubstantInflection>;
-    for (const category of ["base", "adjective"] as const) {
+    for (const category of ["base"] as const) {
       for (const phoricity of PHORICITIES) {
         for (const gender of GENDERS) {
           for (const caze of CASES) {
             for (const definiteness of DEFINITENESSES) {
               const short = anatomy.kind === "exceptional" && EXCEPTIONAL_SHORTS.has(anatomy.spelling);
               const inflection = {sort, category, phoricity, gender, case: caze, definiteness, short};
+              inflections.push(inflection);
+            }
+          }
+        }
+      }
+    }
+    for (const category of ["adjective"] as const) {
+      for (const phoricity of PHORICITIES) {
+        for (const gender of GENDERS) {
+          for (const caze of CASES) {
+            for (const definiteness of DEFINITENESSES) {
+              const inflection = {sort, category, phoricity, gender, case: caze, definiteness};
               inflections.push(inflection);
             }
           }
