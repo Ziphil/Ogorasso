@@ -3,7 +3,7 @@
 import {getAffixType} from "../../function/anatomy/function";
 import type {AffixSpelling, AffixType} from "../../function/anatomy/type";
 import type {Kind} from "../../util/misc";
-import type {Section} from "./word";
+import type {Section} from "./section";
 
 
 export class SimpleAffixEntry implements Kind<"affix"> {

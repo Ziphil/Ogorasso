@@ -5,6 +5,7 @@ import {calcSpellingSortWeight, convertSortWeightToSortKey} from "../../function
 import type {SpellingSortKey} from "../../function/collation/sort";
 import type {Kind} from "../../util/misc";
 import type {AnatomyRelation} from "../anatomy";
+import type {Section} from "./section";
 
 
 export class SimpleWord implements Kind<"word"> {
@@ -67,53 +68,6 @@ export class Word extends SimpleWord implements Kind<"word"> {
       return undefined;
     }
   }
-
-}
-
-
-export interface Section {
-
-  readonly equivalents: ReadonlyArray<Equivalent>;
-  readonly informations: ReadonlyArray<Information>;
-  readonly phrases: ReadonlyArray<Phrase>;
-  readonly relations: ReadonlyArray<Relation>;
-
-}
-
-
-export interface Equivalent {
-
-  readonly titles: ReadonlyArray<string>;
-  readonly terms: ReadonlyArray<string>;
-  readonly termString: string;
-  readonly fozinic: boolean;
-  readonly hidden: boolean;
-
-}
-
-
-export interface Information {
-
-  readonly title: string;
-  readonly text: string;
-  readonly hidden: boolean;
-
-}
-
-
-export interface Phrase {
-
-  readonly spelling: string;
-  readonly terms: ReadonlyArray<string>;
-  readonly termString: string;
-
-}
-
-
-export interface Relation {
-
-  readonly title: string;
-  readonly word: SimpleWord;
 
 }
 

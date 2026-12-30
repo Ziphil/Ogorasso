@@ -2,9 +2,11 @@
 
 import {
   AffixEntry,
+  ComparisonInformation,
   Entry,
   Equivalent,
   Information,
+  OtherInformation,
   PatternEntry,
   Phrase,
   Relation,
@@ -148,12 +150,55 @@ export function deserializeEquivalent(rawEquivalent: any): Equivalent {
 }
 
 export function deserializeInformation(rawInformation: any): Information {
-  const information = {
-    title: rawInformation["title"],
-    text: rawInformation["text"],
-    hidden: rawInformation["hidden"]
-  } satisfies Information;
-  return information;
+  const kind = getInformationKind(rawInformation["title"]);
+  if (kind === "comparison") {
+    const [comparedWords, text] = extractComparedWords(rawInformation["text"]);
+    const information = {
+      kind,
+      comparedWords,
+      text,
+      hidden: rawInformation["hidden"]
+    } satisfies ComparisonInformation;
+    return information;
+  } else {
+    const information = {
+      kind,
+      text: rawInformation["text"],
+      hidden: rawInformation["hidden"]
+    } satisfies OtherInformation;
+    return information;
+  }
+}
+
+function getInformationKind(rawInformationTitle: string): "comparison" | "meaning" | "usage" | "etymology" | "note" | "other" {
+  if (rawInformationTitle === "類義比較") {
+    return "comparison";
+  } else if (rawInformationTitle === "語義") {
+    return "meaning";
+  } else if (rawInformationTitle === "語法") {
+    return "usage";
+  } else if (rawInformationTitle === "語源") {
+    return "etymology";
+  } else if (rawInformationTitle === "備考") {
+    return "note";
+  } else {
+    return "other";
+  }
+}
+
+function extractComparedWords(rawText: string): [ReadonlyArray<SimpleWord>, string] {
+  const match = rawText.match(/^⟪([^⟫]*)⟫\s*/);
+  if (match !== null) {
+    const linkMatches = match[1].split(/\s*,\s*/).map((rawLink) => rawLink.match(/^\[\{([^}]+)\}\]\((?:@#(\d+))?\)$/));
+    const comparedWords = (linkMatches.every((linkMatch) => linkMatch !== null)) ? linkMatches.map((linkMatch) => new SimpleWord({
+      number: (linkMatch[2] !== undefined) ? +linkMatch[2] : -1,
+      spelling: linkMatch[1]
+    })) : [];
+    const text = rawText.slice(match[0].length);
+    return [comparedWords, text];
+  } else {
+    return [[], rawText];
+  }
 }
 
 export function deserializePhrase(rawPhrase: any): Phrase {

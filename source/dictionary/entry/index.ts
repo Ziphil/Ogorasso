@@ -9,6 +9,7 @@ import type {Word} from "./word";
 export * from "./affix";
 export * from "./pattern";
 export * from "./root";
+export * from "./section";
 export * from "./theme";
 export * from "./word";
 

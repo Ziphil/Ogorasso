@@ -4,7 +4,8 @@ import type {Root} from "../../function/anatomy/type";
 import {calcSpellingSortWeight, convertSortWeightToSortKey} from "../../function/collation/sort";
 import type {SpellingSortKey} from "../../function/collation/sort";
 import type {Kind} from "../../util/misc";
-import type {Origin, Section, SimpleWord} from "./word";
+import type {Section} from "./section";
+import type {Origin, SimpleWord} from "./word";
 
 
 export class SimpleRootEntry implements Kind<"root"> {
