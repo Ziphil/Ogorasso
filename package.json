@@ -4,6 +4,10 @@
   "author": "Ziphil",
   "description": "",
   "homepage": "https://github.com/Ziphil/Ogorasso",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ziphil/Ogorasso.git"
+  },
   "license": "MIT",
   "main": "dist/index.js",
   "files": [
