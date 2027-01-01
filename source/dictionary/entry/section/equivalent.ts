@@ -5,7 +5,7 @@ import type {SectionKind} from "./section";
 
 export interface Equivalent<K extends SectionKind = SectionKind> {
 
-  readonly titles: EquivalentTitlesMap[K];
+  readonly type: EquivalentTypeMap[K];
   readonly terms: ReadonlyArray<string>;
   readonly termString: string;
   readonly fozinic: boolean;
@@ -14,7 +14,7 @@ export interface Equivalent<K extends SectionKind = SectionKind> {
 }
 
 
-export type EquivalentTitlesMap = {
+export type EquivalentTypeMap = {
   word: ["noun", "water" | "fire" | "biclass"] | ["adjective"] | ["adverb", "simple" | "k"] | ["adpredicative"] | ["omnimodic"] | ["verb"] | ["interjection"] | ["preposition"] | ["particle"] | ["conjunction"] | ["functional"] | [],
   root: ["root"] | [],
   affix: ["affix"] | []

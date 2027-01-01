@@ -8,6 +8,11 @@
 いくつかの用語の後には、`` ` `` で囲む形でこのライブラリ内での識別子を記載してある。
 ソースコードを確認したり利用したりする際は、これも参考にすること。
 
+なお、識別子に用いる以下の語は、このライブラリ中で意味を区別して使っている。
+- `sort` — 体言と用言の区別を表す (語型の言 `PatternSort` や屈折の種類 `Inflection.sort` など)。ただし、並べ替えの意味で用いる `SpellingSortKey` などは除く。
+- `category` — 屈折形の種類もしくは品詞を表す (`SubstantInflection.category` や `VerbantInflection.category` など)。
+- `type` — 特定の意味をもたせず、単に何らかの概念の種類を表す (`AffixType`, `AdverbType`, `Equivalent.type` など)。
+
 ## 正書法
 **関連するソースコード**: `source/function/orthography/*`
 

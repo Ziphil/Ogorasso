@@ -5,7 +5,7 @@ import {
   ComparisonInformation,
   Entry,
   Equivalent,
-  EquivalentTitlesMap,
+  EquivalentTypeMap,
   Information,
   OtherInformation,
   PatternEntry,
@@ -142,7 +142,7 @@ export function deserializeSection<K extends SectionKind>(rawSection: any, kind:
 
 export function deserializeEquivalent<K extends SectionKind>(rawEquivalent: any, kind: K): Equivalent<K> {
   const equivalent = {
-    titles: deserializeEquivalentTitles(rawEquivalent["titles"], kind) as EquivalentTitlesMap[K],
+    type: deserializeEquivalentType(rawEquivalent["titles"], kind) as EquivalentTypeMap[K],
     terms: rawEquivalent["terms"],
     termString: rawEquivalent["termString"],
     fozinic: false,
@@ -151,7 +151,7 @@ export function deserializeEquivalent<K extends SectionKind>(rawEquivalent: any,
   return equivalent;
 }
 
-function deserializeEquivalentTitles(rawTitles: Array<string>, kind: SectionKind): EquivalentTitlesMap[SectionKind] {
+function deserializeEquivalentType(rawTitles: Array<string>, kind: SectionKind): EquivalentTypeMap[SectionKind] {
   const rawTitleString = rawTitles.join(",");
   if (kind === "word") {
     if (rawTitleString === "名詞,水類") {
