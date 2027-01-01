@@ -3,8 +3,8 @@
 import {
   AnatomyRelation,
   CompoundAnatomyRelation,
+  DefixAnatomyRelation,
   ExceptionalAnatomyRelation,
-  OtherAnatomyRelation,
   SimpleAffixEntry,
   SimplePatternEntry,
   SimpleRootEntry,
@@ -30,10 +30,10 @@ import type {WordResolver} from "./entry";
 export function parseAnatomyRelation(rawSpelling: string, rawConcreteSections: Array<any>, rawAnatomyRelations: Array<any>, wordResolver: WordResolver): AnatomyRelation | null {
   if (checkPrepositionAnatomyRelation(rawSpelling, rawConcreteSections, rawAnatomyRelations)) {
     const spelling = rawSpelling;
-    return new OtherAnatomyRelation({kind: "preposition", spelling});
+    return new DefixAnatomyRelation({kind: "preposition", spelling});
   } else if (checkParticleAnatomyRelation(rawSpelling, rawConcreteSections, rawAnatomyRelations)) {
     const spelling = rawSpelling;
-    return new OtherAnatomyRelation({kind: "particle", spelling});
+    return new DefixAnatomyRelation({kind: "particle", spelling});
   } else if (checkCompoundAnatomyRelation(rawSpelling, rawConcreteSections, rawAnatomyRelations)) {
     const constituents = parseConstituents(rawAnatomyRelations, wordResolver);
     if (constituents !== null) {

@@ -1,7 +1,7 @@
 //
 
 import {assertNever} from "../../util/misc";
-import {Anatomy, ExceptionalAnatomy, OtherAnatomy, SimplexAnatomy, Sort} from "../anatomy";
+import {Anatomy, DefixAnatomy, ExceptionalAnatomy, SimplexAnatomy, Sort} from "../anatomy";
 import {
   surfaceEuphonyOnGraphemes,
   surfaceLightSyllables,
@@ -281,7 +281,7 @@ export const PREPOSITION_ATTACHED_SURFACE_FORMS = new Map<InflectionDescriptor, 
   ["preposition.attached.substophoric.locative", "о̂вевук"]
 ]);
 
-function getPrepositionSurfaceForm(anatomy: OtherAnatomy, inflection: PrepositionInflection): string {
+function getPrepositionSurfaceForm(anatomy: DefixAnatomy, inflection: PrepositionInflection): string {
   if (inflection.type === "single") {
     return anatomy.spelling;
   } else if (inflection.type === "attached") {
@@ -293,7 +293,7 @@ function getPrepositionSurfaceForm(anatomy: OtherAnatomy, inflection: Prepositio
   }
 }
 
-function getParticleSurfaceForm(anatomy: OtherAnatomy, inflection: ParticleInflection): string {
+function getParticleSurfaceForm(anatomy: DefixAnatomy, inflection: ParticleInflection): string {
   if (inflection.type === "single") {
     return anatomy.spelling;
   } else if (inflection.type === "attached") {
