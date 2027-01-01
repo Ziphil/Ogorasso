@@ -66,16 +66,14 @@ camelCase においては、頭文字語でも 1 文字目のみ大文字にし�
 値の等価性を調べるときは、常に `===` と `!==` を用いてください。
 
 ### 列挙型
-列挙型が必要なときは、まず値の配列を定数として定義します。
-その定数の型を `LiteralType` 型関数に渡すことで、それらの文字列のユニオン型を得ることができるので、これを列挙型として利用します。
-また、`LiteralUtilType.create` 関数を用いることで、この型に関するユーティリティ関数群 (キャストなど) を得ることができるので、適宜作成しておきます。
+列挙型が必要なときは、まず値の配列を `as const` を付けた定数として定義します。
+その定数の型に `[number]` でアクセスすることで、それらの文字列のユニオン型を得ることができるので、これを列挙型として利用します。
 
 以下のようなコードになります。
 
 ```typescript
 export const SOME_ENUMS = ["edit", "transfer"] as const;
-export type SomeEnum = LiteralType<typeof SOME_ENUMS>;
-export const SomeEnumUtil = LiteralUtilType.create(SOME_ENUMS);
+export type SomeEnum = (typeof SOME_ENUMS)[number];
 ```
 
 TypeScript の **`enum` は使用しないでください**。

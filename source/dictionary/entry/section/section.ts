@@ -6,11 +6,14 @@ import type {Phrase} from "./phrase";
 import type {Relation} from "./relation";
 
 
-export interface Section {
+export interface Section<K extends SectionKind = SectionKind> {
 
-  readonly equivalents: ReadonlyArray<Equivalent>;
+  readonly equivalents: ReadonlyArray<Equivalent<K>>;
   readonly informations: ReadonlyArray<Information>;
   readonly phrases: ReadonlyArray<Phrase>;
   readonly relations: ReadonlyArray<Relation>;
 
 }
+
+
+export type SectionKind = "word" | "root" | "affix";

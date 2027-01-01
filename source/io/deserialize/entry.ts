@@ -5,6 +5,7 @@ import {
   ComparisonInformation,
   Entry,
   Equivalent,
+  EquivalentTitlesMap,
   Information,
   OtherInformation,
   PatternEntry,
@@ -12,6 +13,7 @@ import {
   Relation,
   RootEntry,
   Section,
+  SectionKind,
   SimpleWord,
   ThemeEntry,
   Word
@@ -59,7 +61,7 @@ export function deserializeWord(rawEntry: any, wordResolver: WordResolver): Word
     number: +rawEntry["number"],
     spelling: rawEntry["spelling"],
     anatomy: parseAnatomyRelation(rawEntry["spelling"], rawConcreteSections, rawAnatomyRelations, wordResolver) ?? null,
-    sections: rawConcreteSections.map(deserializeSection),
+    sections: rawConcreteSections.map((rawSection) => deserializeSection(rawSection, "word")),
     origin: (rawEntry["tags"].includes("借用語基")) ? "loan" : (rawEntry["tags"].includes("外来語基")) ? "foreign" : "proper",
     oldSpellings: (lastRawSection !== undefined && rawAnatomyRelations !== null) ? extractOldSpellings(lastRawSection) : [],
     alternativeSpellings: (lastRawSection !== undefined && rawAnatomyRelations !== null) ? extractAlternativeSpellings(lastRawSection) : []
@@ -76,7 +78,7 @@ export function deserializeRootEntry(rawEntry: any): RootEntry {
     const rootEntry = new RootEntry({
       number: +rawEntry["number"],
       root,
-      sections: rawSections.map(deserializeSection),
+      sections: rawSections.map((rawSection) => deserializeSection(rawSection, "root")),
       origin: (rawEntry["tags"].includes("借用語根")) ? "loan" : (rawEntry["tags"].includes("外来語根")) ? "foreign" : "proper",
       words: rawConcreteSections.flatMap(extractRootWords)
     });
@@ -106,7 +108,7 @@ export function deserializeAffixEntry(rawEntry: any): AffixEntry {
     const affixEntry = new AffixEntry({
       number: +rawEntry["number"],
       spelling,
-      sections: rawSections.map(deserializeSection)
+      sections: rawSections.map((rawSection) => deserializeSection(rawSection, "affix"))
     });
     return affixEntry;
   } else {
@@ -127,26 +129,75 @@ export function deserializeThemeEntry(rawEntry: any): ThemeEntry {
   }
 }
 
-export function deserializeSection(rawSection: any): Section {
+export function deserializeSection<K extends SectionKind>(rawSection: any, kind: K): Section<K> {
   const rawRelations = rawSection["relations"] as Array<any>;
   const section = {
-    equivalents: rawSection["equivalents"].map(deserializeEquivalent),
+    equivalents: rawSection["equivalents"].map((rawEquivalent: any) => deserializeEquivalent(rawEquivalent, kind)),
     informations: rawSection["informations"].map(deserializeInformation),
     phrases: rawSection["phrases"].map(deserializePhrase),
     relations: rawRelations.filter((rawRelation) => !rawRelation["spelling"].includes("√") && !rawRelation["spelling"].includes("‹")).map(deserializeRelation)
-  } satisfies Section;
+  } satisfies Section<K>;
   return section;
 }
 
-export function deserializeEquivalent(rawEquivalent: any): Equivalent {
+export function deserializeEquivalent<K extends SectionKind>(rawEquivalent: any, kind: K): Equivalent<K> {
   const equivalent = {
-    titles: rawEquivalent["titles"],
+    titles: deserializeEquivalentTitles(rawEquivalent["titles"], kind) as EquivalentTitlesMap[K],
     terms: rawEquivalent["terms"],
     termString: rawEquivalent["termString"],
     fozinic: false,
     hidden: rawEquivalent["hidden"]
-  } satisfies Equivalent;
+  } satisfies Equivalent<K>;
   return equivalent;
+}
+
+function deserializeEquivalentTitles(rawTitles: Array<string>, kind: SectionKind): EquivalentTitlesMap[SectionKind] {
+  const rawTitleString = rawTitles.join(",");
+  if (kind === "word") {
+    if (rawTitleString === "名詞,水類") {
+      return ["noun", "water"];
+    } else if (rawTitleString === "名詞,火類") {
+      return ["noun", "fire"];
+    } else if (rawTitleString === "名詞,両類") {
+      return ["noun", "biclass"];
+    } else if (rawTitleString === "形容詞" || rawTitleString === "形容詞,分詞") {
+      return ["adjective"];
+    } else if (rawTitleString === "副詞,単純型") {
+      return ["adverb", "simple"];
+    } else if (rawTitleString === "副詞,K 型") {
+      return ["adverb", "k"];
+    } else if (rawTitleString === "連述詞") {
+      return ["adpredicative"];
+    } else if (rawTitleString === "汎詞") {
+      return ["omnimodic"];
+    } else if (rawTitleString === "動詞") {
+      return ["verb"];
+    } else if (rawTitleString === "間投詞") {
+      return ["interjection"];
+    } else if (rawTitleString === "前置辞") {
+      return ["preposition"];
+    } else if (rawTitleString === "小辞") {
+      return ["particle"];
+    } else if (rawTitleString === "連結辞") {
+      return ["conjunction"];
+    } else if (rawTitleString === "機能辞") {
+      return ["functional"];
+    } else {
+      return [];
+    }
+  } else if (kind === "root") {
+    if (rawTitleString === "語根") {
+      return ["root"];
+    } else {
+      return [];
+    }
+  } else {
+    if (rawTitleString === "成幹辞") {
+      return ["affix"];
+    } else {
+      return [];
+    }
+  }
 }
 
 export function deserializeInformation(rawInformation: any): Information {

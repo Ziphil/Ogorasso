@@ -27,7 +27,7 @@ export class SimpleAffixEntry implements Kind<"affix"> {
 
 export class AffixEntry extends SimpleAffixEntry implements Kind<"affix"> {
 
-  public readonly sections: ReadonlyArray<Section>;
+  public readonly sections: ReadonlyArray<Section<"affix">>;
 
   public constructor(initializer: Pick<AffixEntry, "number" | "spelling" | "sections">) {
     super(initializer);

@@ -27,7 +27,7 @@ export class SimpleWord implements Kind<"word"> {
 
 export class Word extends SimpleWord implements Kind<"word"> {
 
-  public readonly sections: ReadonlyArray<Section>;
+  public readonly sections: ReadonlyArray<Section<"word">>;
   public readonly anatomy: AnatomyRelation | null;
   public readonly origin: Origin;
   public readonly oldSpellings: ReadonlyArray<string>;

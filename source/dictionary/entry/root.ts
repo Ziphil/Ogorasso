@@ -27,7 +27,7 @@ export class SimpleRootEntry implements Kind<"root"> {
 
 export class RootEntry extends SimpleRootEntry implements Kind<"root"> {
 
-  public readonly sections: ReadonlyArray<Section>;
+  public readonly sections: ReadonlyArray<Section<"root">>;
   public readonly origin: Origin;
   public readonly words: ReadonlyArray<SimpleWord>;
 
