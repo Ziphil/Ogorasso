@@ -9,7 +9,7 @@
 ソースコードを確認したり利用したりする際は、これも参考にすること。
 
 なお、識別子に用いる以下の語は、このライブラリ中で意味を区別して使っている。
-- `sort` — 体言と用言の区別を表す (語型の言 `PatternSort` や屈折の種類 `Inflection.sort` など)。ただし、並べ替えの意味で用いる `SpellingSortKey` などは除く。
+- `sort` — 体言と用言の区別を表す (語型の言 `PatternSort` や屈折の種類 `Inflection.sort` など)。
 - `category` — 屈折形の種類もしくは品詞を表す (`SubstantInflection.category` や `VerbantInflection.category` など)。
 - `type` — 特定の意味をもたせず、単に何らかの概念の種類を表す (`AffixType`, `AdverbType`, `Equivalent.type` など)。
 
@@ -265,10 +265,10 @@
 大まかに、(1) 母音字のダイアクリティカルマークを無視した上で**フェンナ語独自の**アルファベット順に則って並べ、(2) それで同列になった場合は無印→サーカムフレックス→グレイヴ→アキュートの順で並べる。
 詳細なアルゴリズムはソースコードを参照すること。
 
-このライブラリでは、照合の方針として、(1) 文字列に対して何らかの “ソート用の値” を計算し、(2) その “ソート用の値” を何らかの方法で大小比較することでもとの文字列の前後関係を得る、という方法を採用している。
-“ソート用の値” としては以下の 2 種類が用意されています。
+このライブラリでは、照合の方針として、(1) 文字列に対して何らかの “照合用の値” を計算し、(2) その “照合用の値” を何らかの方法で大小比較することでもとの文字列の前後関係を得る、という方法を採用している。
+“照合用の値” としては以下の 2 種類が用意されています。
 
-| “ソート用の値” | 比較方法 | 計算関数 |
+| “照合用の値” | 比較方法 | 計算関数 |
 |:--|:--|:--|
-| `SpellingSortWeight` (＝ `Array<number>`) | インデックスの小さい順に大小比較 | `calcSpellingSortWeight` |
-| `SpellingSortKey` (＝ `string`) | 単純な文字列比較 (ロケール依存の比較ではない) | `calcSpellingSortKey` |
+| `SpellingCollationWeight` (＝ `Array<number>`) | インデックスの小さい順に大小比較 | `calcSpellingCollationWeight` |
+| `SpellingCollationKey` (＝ `string`) | 単純な文字列比較 (ロケール依存の比較ではない) | `calcSpellingCollationKey` |
