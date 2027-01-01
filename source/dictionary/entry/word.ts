@@ -51,17 +51,21 @@ export class Word extends SimpleWord {
   }
 
   private calcAllPossibleInflectedFormSpecs(): ReadonlyArray<InflectedFormSpec> {
-    const anatomy = this.anatomy?.toPlain();
-    if (anatomy !== undefined && anatomy !== null) {
-      return getAllPossibleInflections(anatomy).map((inflection) => ({inflection, form: getForm(anatomy, inflection)}));
+    const anatomy = this.anatomy?.toPlain() ?? null;
+    if (anatomy !== null) {
+      const inflections = getAllPossibleInflections(anatomy);
+      return inflections.flatMap((inflection) => {
+        const form = getForm(anatomy, inflection);
+        return (form !== undefined) ? [{inflection, form}] : [];
+      });
     } else {
       return [];
     }
   }
 
   public getForm(inflection: Inflection): string | undefined {
-    const anatomy = this.anatomy?.toPlain();
-    if (anatomy !== undefined && anatomy !== null) {
+    const anatomy = this.anatomy?.toPlain() ?? null;
+    if (anatomy !== null) {
       return getForm(anatomy, inflection);
     } else {
       return undefined;

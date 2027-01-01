@@ -51,7 +51,10 @@ export const EXCEPTIONAL_SURFACE_FORMS = new Map<string, Map<InflectionDescripto
   ])]
 ]);
 
-export function getForm(anatomy: Anatomy, inflection: Inflection): string {
+/** 与えられた語形成情報と屈折種から、その屈折形を生成します。
+ * 与えられた語形成情報と屈折種の組み合わせが理論上であっても不可能な場合は、`undefined` を返します。
+ * 語基によっては、理論上可能な屈折形であっても実際に使われないことがあります (副詞語素がない語基の副詞形など) が、そうであっても理論上生成できるのであればその生成された屈折形を返します。*/
+export function getForm(anatomy: Anatomy, inflection: Inflection): string | undefined {
   if (anatomy.kind === "simplex") {
     if (inflection.sort === "verbant" || inflection.sort === "substant") {
       const stemUnderlyingForm = surfaceLightSyllables(getStemUnderlyingForm(anatomy, inflection));
@@ -59,7 +62,7 @@ export function getForm(anatomy: Anatomy, inflection: Inflection): string {
       const surfaceForm = getSurfaceForm(underlyingForm);
       return surfaceForm;
     } else {
-      throw new Error("invalid combination of anatomy and inflection");
+      return undefined;
     }
   } else if (anatomy.kind === "exceptional") {
     const exceptionalForms = EXCEPTIONAL_SURFACE_FORMS.get(anatomy.spelling);
@@ -68,7 +71,7 @@ export function getForm(anatomy: Anatomy, inflection: Inflection): string {
       if (surfaceForm !== undefined) {
         return surfaceForm;
       } else {
-        throw new Error("invalid combination of anatomy and inflection");
+        return undefined;
       }
     } else if (inflection.sort === "verbant" || inflection.sort === "substant") {
       const stemUnderlyingForm = surfaceLightSyllables(getStemUnderlyingForm(anatomy, inflection));
@@ -76,23 +79,23 @@ export function getForm(anatomy: Anatomy, inflection: Inflection): string {
       const surfaceForm = getSurfaceForm(underlyingForm);
       return surfaceForm;
     } else {
-      throw new Error("invalid combination of anatomy and inflection");
+      return undefined;
     }
   } else if (anatomy.kind === "compound") {
-    return "";
+    return undefined;
   } else if (anatomy.kind === "preposition") {
     if (inflection.sort === "preposition") {
       const surfaceForm = getPrepositionSurfaceForm(anatomy, inflection);
       return surfaceForm;
     } else {
-      throw new Error("invalid combination of anatomy and inflection");
+      return undefined;
     }
   } else if (anatomy.kind === "particle") {
     if (inflection.sort === "particle") {
       const surfaceForm = getParticleSurfaceForm(anatomy, inflection);
       return surfaceForm;
     } else {
-      throw new Error("invalid combination of anatomy and inflection");
+      return undefined;
     }
   } else {
     return assertNever(anatomy.kind);
