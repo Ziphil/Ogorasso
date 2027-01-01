@@ -1,11 +1,10 @@
 //
 
-import {Kind} from "../../util/misc";
 import {Word} from "../entry";
 import {WordMatch} from "./type";
 
 
-export class ExactWordParameter implements Kind<"exact"> {
+export class ExactWordParameter {
 
   public readonly kind: "exact";
   public readonly number: number;

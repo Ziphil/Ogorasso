@@ -1,33 +1,32 @@
 //
 
 import {Inflection, getAllPossibleInflections, getForm} from "../../function";
-import {calcSpellingSortWeight, convertSortWeightToSortKey} from "../../function/collation/sort";
-import type {SpellingSortKey} from "../../function/collation/sort";
-import type {Kind} from "../../util/misc";
+import {calcSpellingCollationKey} from "../../function/collation/collation";
+import type {SpellingCollationKey} from "../../function/collation/collation";
 import type {AnatomyRelation} from "../anatomy";
 import type {Section} from "./section";
 
 
-export class SimpleWord implements Kind<"word"> {
+export class SimpleWord {
 
   public readonly kind: "word";
   public readonly number: number;
   public readonly spelling: string;
-  public readonly spellingSortKey: SpellingSortKey;
+  public readonly spellingCollationKey: SpellingCollationKey;
 
   public constructor(initializer: Pick<SimpleWord, "number" | "spelling">) {
     this.kind = "word";
     this.number = initializer.number;
     this.spelling = initializer.spelling;
-    this.spellingSortKey = convertSortWeightToSortKey(calcSpellingSortWeight(initializer.spelling));
+    this.spellingCollationKey = calcSpellingCollationKey(initializer.spelling);
   }
 
 }
 
 
-export class Word extends SimpleWord implements Kind<"word"> {
+export class Word extends SimpleWord {
 
-  public readonly sections: ReadonlyArray<Section>;
+  public readonly sections: ReadonlyArray<Section<"word">>;
   public readonly anatomy: AnatomyRelation | null;
   public readonly origin: Origin;
   public readonly oldSpellings: ReadonlyArray<string>;
@@ -52,17 +51,21 @@ export class Word extends SimpleWord implements Kind<"word"> {
   }
 
   private calcAllPossibleInflectedFormSpecs(): ReadonlyArray<InflectedFormSpec> {
-    const anatomy = this.anatomy?.toPlain();
-    if (anatomy !== undefined && anatomy !== null) {
-      return getAllPossibleInflections(anatomy).map((inflection) => ({inflection, form: getForm(anatomy, inflection)}));
+    const anatomy = this.anatomy?.toPlain() ?? null;
+    if (anatomy !== null) {
+      const inflections = getAllPossibleInflections(anatomy);
+      return inflections.flatMap((inflection) => {
+        const form = getForm(anatomy, inflection);
+        return (form !== undefined) ? [{inflection, form}] : [];
+      });
     } else {
       return [];
     }
   }
 
   public getForm(inflection: Inflection): string | undefined {
-    const anatomy = this.anatomy?.toPlain();
-    if (anatomy !== undefined && anatomy !== null) {
+    const anatomy = this.anatomy?.toPlain() ?? null;
+    if (anatomy !== null) {
       return getForm(anatomy, inflection);
     } else {
       return undefined;

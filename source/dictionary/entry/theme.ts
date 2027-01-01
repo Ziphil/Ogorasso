@@ -1,10 +1,9 @@
 //
 
 import type {ThemeSpelling} from "../../function/anatomy/type";
-import type {Kind} from "../../util/misc";
 
 
-export class SimpleThemeEntry implements Kind<"theme"> {
+export class SimpleThemeEntry {
 
   public readonly kind: "theme";
   public readonly number: number;
@@ -19,7 +18,7 @@ export class SimpleThemeEntry implements Kind<"theme"> {
 }
 
 
-export class ThemeEntry extends SimpleThemeEntry implements Kind<"theme"> {
+export class ThemeEntry extends SimpleThemeEntry {
 
   public constructor(initializer: Pick<ThemeEntry, "number" | "spelling">) {
     super(initializer);

@@ -1,11 +1,10 @@
 //
 
 import type {CompoundAnatomy} from "../../function/anatomy";
-import type {Kind} from "../../util/misc";
 import type {Word} from "../entry";
 
 
-export class CompoundAnatomyRelation implements Kind<"compound"> {
+export class CompoundAnatomyRelation {
 
   public readonly kind: "compound";
   public readonly constituents: ReadonlyArray<Word>;

@@ -1,3 +1,3 @@
 //
 
-export * from "./sort";
+export * from "./collation";

@@ -1,11 +1,10 @@
 //
 
-import {Kind} from "../../util/misc";
 import {RootEntry} from "../entry";
 import {RootMatch} from "./type";
 
 
-export class ExactRootParameter implements Kind<"exact"> {
+export class ExactRootParameter {
 
   public readonly kind: "exact";
   public readonly number: number;

@@ -1,33 +1,32 @@
 //
 
 import type {Root} from "../../function/anatomy/type";
-import {calcSpellingSortWeight, convertSortWeightToSortKey} from "../../function/collation/sort";
-import type {SpellingSortKey} from "../../function/collation/sort";
-import type {Kind} from "../../util/misc";
+import {calcSpellingCollationKey} from "../../function/collation/collation";
+import type {SpellingCollationKey} from "../../function/collation/collation";
 import type {Section} from "./section";
 import type {Origin, SimpleWord} from "./word";
 
 
-export class SimpleRootEntry implements Kind<"root"> {
+export class SimpleRootEntry {
 
   public readonly kind: "root";
   public readonly number: number;
   public readonly root: Root;
-  public readonly rootSortKey: SpellingSortKey;
+  public readonly rootCollationKey: SpellingCollationKey;
 
   public constructor(initializer: Pick<SimpleRootEntry, "number" | "root">) {
     this.kind = "root";
     this.number = initializer.number;
     this.root = initializer.root;
-    this.rootSortKey = convertSortWeightToSortKey(calcSpellingSortWeight(initializer.root.join("")));
+    this.rootCollationKey = calcSpellingCollationKey(initializer.root.join(""));
   }
 
 }
 
 
-export class RootEntry extends SimpleRootEntry implements Kind<"root"> {
+export class RootEntry extends SimpleRootEntry {
 
-  public readonly sections: ReadonlyArray<Section>;
+  public readonly sections: ReadonlyArray<Section<"root">>;
   public readonly origin: Origin;
   public readonly words: ReadonlyArray<SimpleWord>;
 
