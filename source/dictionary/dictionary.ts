@@ -7,7 +7,7 @@ import {RootEntry} from "./entry/root";
 import {ThemeEntry} from "./entry/theme";
 import {Word} from "./entry/word";
 import {RootMatch, RootParameter} from "./root-parameter";
-import {WordMatch, WordParameter} from "./word-parameter";
+import {WordMatch, WordParameter, calcWordMatchPriority} from "./word-parameter";
 
 
 export class Dictionary {
@@ -42,7 +42,7 @@ export class Dictionary {
         results.push([word, matches]);
       }
     }
-    results.sort((first, second) => compareCollationKey(first[0].spellingCollationKey, second[0].spellingCollationKey) || first[0].number - second[0].number);
+    results.sort((first, second) => calcWordMatchPriority(first[1]) - calcWordMatchPriority(second[1]) || compareCollationKey(first[0].spellingCollationKey, second[0].spellingCollationKey) || first[0].number - second[0].number);
     return results;
   }
 
