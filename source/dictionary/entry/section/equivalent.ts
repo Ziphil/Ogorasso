@@ -6,6 +6,7 @@ import type {SectionKind} from "./section";
 export interface Equivalent<K extends SectionKind = SectionKind> {
 
   readonly type: EquivalentTypeMap[K];
+  readonly genre: string | null;
   readonly terms: ReadonlyArray<string>;
   readonly termString: string;
   readonly fozinic: boolean;

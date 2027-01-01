@@ -143,10 +143,12 @@ export function deserializeSection<K extends SectionKind>(rawSection: any, kind:
 }
 
 export function deserializeEquivalent<K extends SectionKind>(rawEquivalent: any, kind: K): Equivalent<K> {
+  const [genre, termString] = extractGenre(rawEquivalent["termString"]);
   const equivalent = {
     type: deserializeEquivalentType(rawEquivalent["titles"], kind) as EquivalentTypeMap[K],
+    genre,
     terms: rawEquivalent["terms"],
-    termString: rawEquivalent["termString"],
+    termString,
     fozinic: false,
     hidden: rawEquivalent["hidden"]
   } satisfies Equivalent<K>;
@@ -201,6 +203,17 @@ function deserializeEquivalentType(rawTitles: Array<string>, kind: SectionKind):
     }
   } else {
     return assertNever(kind);
+  }
+}
+
+function extractGenre(rawTermString: string): [string | null, string] {
+  const match = rawTermString.match(/^⟨([^⟩]*)⟩\s*/);
+  if (match !== null) {
+    const genre = match[1];
+    const termString = rawTermString.slice(match[0].length);
+    return [genre, termString];
+  } else {
+    return [null, rawTermString];
   }
 }
 
