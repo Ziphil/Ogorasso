@@ -81,6 +81,8 @@ export function getForm(anatomy: Anatomy, inflection: Inflection): string | unde
     } else {
       return undefined;
     }
+  } else if (anatomy.kind === "loan") {
+    return undefined;
   } else if (anatomy.kind === "compound") {
     return undefined;
   } else if (anatomy.kind === "preposition") {
@@ -119,6 +121,8 @@ export function getInflectionSort(anatomy: Anatomy): Sort {
     } else {
       return "substant";
     }
+  } else if (anatomy.kind === "loan") {
+    return "substant";
   } else if (anatomy.kind === "compound") {
     const lastConstituent = anatomy.constituents[anatomy.constituents.length - 1];
     return getInflectionSort(lastConstituent);

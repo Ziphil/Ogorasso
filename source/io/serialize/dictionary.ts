@@ -55,7 +55,7 @@ function serializeAnatomyRelation(anatomy: AnatomyRelation): {} | null {
         }))
       };
       return json;
-    } else if (anatomy.kind === "exceptional" || anatomy.kind === "preposition" || anatomy.kind === "particle") {
+    } else if (anatomy.kind === "exceptional" || anatomy.kind === "loan" || anatomy.kind === "preposition" || anatomy.kind === "particle") {
       return null;
     } else {
       return assertNever(anatomy.kind);

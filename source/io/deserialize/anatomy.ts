@@ -5,6 +5,7 @@ import {
   CompoundAnatomyRelation,
   DefixAnatomyRelation,
   ExceptionalAnatomyRelation,
+  LoanAnatomyRelation,
   SimpleAffixEntry,
   SimplePatternEntry,
   SimpleRootEntry,
@@ -27,7 +28,7 @@ import {
 import type {WordResolver} from "./entry";
 
 
-export function parseAnatomyRelation(rawSpelling: string, rawConcreteSections: Array<any>, rawAnatomyRelations: Array<any>, wordResolver: WordResolver): AnatomyRelation | null {
+export function parseAnatomyRelation(rawSpelling: string, rawTags: Array<string>, rawConcreteSections: Array<any>, rawAnatomyRelations: Array<any>, wordResolver: WordResolver): AnatomyRelation | null {
   if (checkPrepositionAnatomyRelation(rawSpelling, rawConcreteSections, rawAnatomyRelations)) {
     const spelling = rawSpelling;
     return new DefixAnatomyRelation({kind: "preposition", spelling});
@@ -44,6 +45,9 @@ export function parseAnatomyRelation(rawSpelling: string, rawConcreteSections: A
   } else if (checkExceptionalAnatomyRelation(rawSpelling, rawConcreteSections, rawAnatomyRelations)) {
     const spelling = rawSpelling;
     return new ExceptionalAnatomyRelation({spelling});
+  } else if (checkLoanAnatomyRelation(rawSpelling, rawTags)) {
+    const spelling = rawSpelling;
+    return new LoanAnatomyRelation({spelling});
   } else {
     const root = parseSimpleRootEntry(rawAnatomyRelations);
     const pattern = parseSimplePatternEntry(rawAnatomyRelations);
@@ -83,6 +87,10 @@ function checkCompoundAnatomyRelation(rawSpelling: string, rawConcreteSections: 
 
 function checkExceptionalAnatomyRelation(rawSpelling: string, rawConcreteSections: Array<any>, rawAnatomyRelations: Array<any>): boolean {
   return EXCEPTIONAL_SURFACE_FORMS.has(rawSpelling) || EXCEPTIONAL_STEM_UNDERLYING_FORMS.has(rawSpelling);
+}
+
+function checkLoanAnatomyRelation(rawSpelling: string, rawTags: Array<string>): boolean {
+  return rawTags.includes("借用語基");
 }
 
 export function parseConstituents(rawRelations: Array<any>, wordResolver: WordResolver): ReadonlyArray<Word> | null {

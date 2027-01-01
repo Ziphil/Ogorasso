@@ -62,7 +62,7 @@ export function deserializeWord(rawEntry: any, wordResolver: WordResolver): Word
   const word = new Word({
     number: +rawEntry["number"],
     spelling: rawEntry["spelling"],
-    anatomy: parseAnatomyRelation(rawEntry["spelling"], rawConcreteSections, rawAnatomyRelations, wordResolver) ?? null,
+    anatomy: parseAnatomyRelation(rawEntry["spelling"], rawEntry["tags"], rawConcreteSections, rawAnatomyRelations, wordResolver) ?? null,
     sections: rawConcreteSections.map((rawSection) => deserializeSection(rawSection, "word")),
     origin: (rawEntry["tags"].includes("借用語基")) ? "loan" : (rawEntry["tags"].includes("外来語基")) ? "foreign" : "proper",
     oldSpellings: (lastRawSection !== undefined && rawAnatomyRelations !== null) ? extractOldSpellings(lastRawSection) : [],
