@@ -11,7 +11,7 @@ export interface Section<K extends SectionKind = SectionKind> {
   readonly equivalents: ReadonlyArray<Equivalent<K>>;
   readonly informations: ReadonlyArray<Information>;
   readonly phrases: ReadonlyArray<Phrase>;
-  readonly relations: ReadonlyArray<Relation>;
+  readonly relations: ReadonlyArray<Relation<K>>;
 
 }
 

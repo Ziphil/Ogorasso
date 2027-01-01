@@ -11,6 +11,7 @@ import {
   PatternEntry,
   Phrase,
   Relation,
+  RelationTypeMap,
   RootEntry,
   Section,
   SectionKind,
@@ -18,6 +19,7 @@ import {
   ThemeEntry,
   Word
 } from "../../dictionary";
+import {assertNever} from "../../util/misc";
 import {
   checkAffixSpelling,
   checkAnatomySection,
@@ -135,7 +137,7 @@ export function deserializeSection<K extends SectionKind>(rawSection: any, kind:
     equivalents: rawSection["equivalents"].map((rawEquivalent: any) => deserializeEquivalent(rawEquivalent, kind)),
     informations: rawSection["informations"].map(deserializeInformation),
     phrases: rawSection["phrases"].map(deserializePhrase),
-    relations: rawRelations.filter((rawRelation) => !rawRelation["spelling"].includes("√") && !rawRelation["spelling"].includes("‹")).map(deserializeRelation)
+    relations: rawRelations.filter((rawRelation) => !rawRelation["spelling"].includes("√") && !rawRelation["spelling"].includes("‹")).map((rawRelation) => deserializeRelation(rawRelation, kind))
   } satisfies Section<K>;
   return section;
 }
@@ -191,12 +193,14 @@ function deserializeEquivalentType(rawTitles: Array<string>, kind: SectionKind):
     } else {
       return [];
     }
-  } else {
+  } else if (kind === "affix") {
     if (rawTitleString === "成幹辞") {
       return ["affix"];
     } else {
       return [];
     }
+  } else {
+    return assertNever(kind);
   }
 }
 
@@ -261,12 +265,33 @@ export function deserializePhrase(rawPhrase: any): Phrase {
   return phrase;
 }
 
-export function deserializeRelation(rawRelation: any): Relation {
+export function deserializeRelation<K extends SectionKind>(rawRelation: any, kind: K): Relation<K> {
   const relation = {
-    title: rawRelation["titles"][0] ?? "関連語素",
+    type: deserializeRelationType(rawRelation["titles"], kind) as RelationTypeMap[K],
     word: new SimpleWord({number: rawRelation["number"], spelling: rawRelation["spelling"]})
-  } satisfies Relation;
+  } satisfies Relation<K>;
   return relation;
+}
+
+function deserializeRelationType(rawTitles: Array<string>, kind: SectionKind): RelationTypeMap[SectionKind] {
+  const rawTitleString = rawTitles.join(",");
+  if (kind === "word") {
+    if (rawTitleString === "類義語素") {
+      return "synonymous";
+    } else if (rawTitleString === "対義語素") {
+      return "antonymous";
+    } else if (rawTitleString === "同義語素") {
+      return "interchangeable";
+    } else {
+      return "other";
+    }
+  } else if (kind === "root") {
+    return "other";
+  } else if (kind === "affix") {
+    return "other";
+  } else {
+    return assertNever(kind);
+  }
 }
 
 export type WordResolver = (number: number) => Word | null;
