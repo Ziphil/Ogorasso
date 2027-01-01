@@ -1,10 +1,9 @@
 //
 
 import type {DefixAnatomy} from "../../function/anatomy";
-import type {Kind} from "../../util/misc";
 
 
-export class DefixAnatomyRelation implements Kind<"preposition" | "particle"> {
+export class DefixAnatomyRelation {
 
   public readonly kind: "preposition" | "particle";
   public readonly spelling: string;

@@ -1,10 +1,9 @@
 //
 
 import type {ExceptionalAnatomy} from "../../function/anatomy";
-import type {Kind} from "../../util/misc";
 
 
-export class ExceptionalAnatomyRelation implements Kind<"exceptional"> {
+export class ExceptionalAnatomyRelation {
 
   public readonly kind: "exceptional";
   public readonly spelling: string;

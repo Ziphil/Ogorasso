@@ -3,12 +3,11 @@
 import type {Root} from "../../function/anatomy/type";
 import {calcSpellingCollationKey} from "../../function/collation/collation";
 import type {SpellingCollationKey} from "../../function/collation/collation";
-import type {Kind} from "../../util/misc";
 import type {Section} from "./section";
 import type {Origin, SimpleWord} from "./word";
 
 
-export class SimpleRootEntry implements Kind<"root"> {
+export class SimpleRootEntry {
 
   public readonly kind: "root";
   public readonly number: number;
@@ -25,7 +24,7 @@ export class SimpleRootEntry implements Kind<"root"> {
 }
 
 
-export class RootEntry extends SimpleRootEntry implements Kind<"root"> {
+export class RootEntry extends SimpleRootEntry {
 
   public readonly sections: ReadonlyArray<Section<"root">>;
   public readonly origin: Origin;

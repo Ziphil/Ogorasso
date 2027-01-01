@@ -201,11 +201,11 @@ function deserializeEquivalentType(rawTitles: Array<string>, kind: SectionKind):
 }
 
 export function deserializeInformation(rawInformation: any): Information {
-  const kind = getInformationKind(rawInformation["title"]);
-  if (kind === "comparison") {
+  const type = getInformationType(rawInformation["title"]);
+  if (type === "comparison") {
     const [comparedWords, text] = extractComparedWords(rawInformation["text"]);
     const information = {
-      kind,
+      type,
       comparedWords,
       text,
       hidden: rawInformation["hidden"]
@@ -213,7 +213,7 @@ export function deserializeInformation(rawInformation: any): Information {
     return information;
   } else {
     const information = {
-      kind,
+      type,
       text: rawInformation["text"],
       hidden: rawInformation["hidden"]
     } satisfies OtherInformation;
@@ -221,7 +221,7 @@ export function deserializeInformation(rawInformation: any): Information {
   }
 }
 
-function getInformationKind(rawInformationTitle: string): "comparison" | "meaning" | "usage" | "etymology" | "note" | "other" {
+function getInformationType(rawInformationTitle: string): "comparison" | "meaning" | "usage" | "etymology" | "note" | "other" {
   if (rawInformationTitle === "類義比較") {
     return "comparison";
   } else if (rawInformationTitle === "語義") {

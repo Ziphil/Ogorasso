@@ -2,10 +2,9 @@
 
 import {getPatternSort, getPatternType} from "../../function/anatomy/function";
 import type {PatternSort, PatternSpelling, PatternType} from "../../function/anatomy/type";
-import type {Kind} from "../../util/misc";
 
 
-export class SimplePatternEntry implements Kind<"pattern"> {
+export class SimplePatternEntry {
 
   public readonly kind: "pattern";
   public readonly number: number;
@@ -28,7 +27,7 @@ export class SimplePatternEntry implements Kind<"pattern"> {
 }
 
 
-export class PatternEntry extends SimplePatternEntry implements Kind<"pattern"> {
+export class PatternEntry extends SimplePatternEntry {
 
   public constructor(initializer: Pick<PatternEntry, "number" | "spelling">) {
     super(initializer);

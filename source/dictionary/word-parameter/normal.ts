@@ -1,12 +1,11 @@
 //
 
-import {Kind} from "../../util/misc";
 import {Word} from "../entry";
 import {WordIgnoreOptions, WordMatch, WordMode, WordType} from "./type";
 import {Matcher, createCandidates, createMatcher} from "./util";
 
 
-export class NormalWordParameter implements Kind<"normal"> {
+export class NormalWordParameter {
 
   public readonly kind: "normal";
   public readonly text: string;

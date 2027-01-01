@@ -2,14 +2,13 @@
 
 import type {AffixType, SimplexAnatomy} from "../../function/anatomy";
 import {mapObjectValue} from "../../util/misc";
-import type {Kind} from "../../util/misc";
 import type {SimpleAffixEntry} from "../entry/affix";
 import type {SimplePatternEntry} from "../entry/pattern";
 import type {SimpleRootEntry} from "../entry/root";
 import type {SimpleThemeEntry} from "../entry/theme";
 
 
-export class SimplexAnatomyRelation implements Kind<"simplex"> {
+export class SimplexAnatomyRelation {
 
   public readonly kind: "simplex";
   public readonly root: SimpleRootEntry;

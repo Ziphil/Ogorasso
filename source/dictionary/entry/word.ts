@@ -3,12 +3,11 @@
 import {Inflection, getAllPossibleInflections, getForm} from "../../function";
 import {calcSpellingCollationKey} from "../../function/collation/collation";
 import type {SpellingCollationKey} from "../../function/collation/collation";
-import type {Kind} from "../../util/misc";
 import type {AnatomyRelation} from "../anatomy";
 import type {Section} from "./section";
 
 
-export class SimpleWord implements Kind<"word"> {
+export class SimpleWord {
 
   public readonly kind: "word";
   public readonly number: number;
@@ -25,7 +24,7 @@ export class SimpleWord implements Kind<"word"> {
 }
 
 
-export class Word extends SimpleWord implements Kind<"word"> {
+export class Word extends SimpleWord {
 
   public readonly sections: ReadonlyArray<Section<"word">>;
   public readonly anatomy: AnatomyRelation | null;

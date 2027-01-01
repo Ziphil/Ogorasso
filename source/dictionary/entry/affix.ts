@@ -2,11 +2,10 @@
 
 import {getAffixType} from "../../function/anatomy/function";
 import type {AffixSpelling, AffixType} from "../../function/anatomy/type";
-import type {Kind} from "../../util/misc";
 import type {Section} from "./section";
 
 
-export class SimpleAffixEntry implements Kind<"affix"> {
+export class SimpleAffixEntry {
 
   public readonly kind: "affix";
   public readonly number: number;
@@ -25,7 +24,7 @@ export class SimpleAffixEntry implements Kind<"affix"> {
 }
 
 
-export class AffixEntry extends SimpleAffixEntry implements Kind<"affix"> {
+export class AffixEntry extends SimpleAffixEntry {
 
   public readonly sections: ReadonlyArray<Section<"affix">>;
 

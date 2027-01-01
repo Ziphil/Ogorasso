@@ -1,12 +1,11 @@
 //
 
-import type {Kind} from "../../../util/misc";
-import type{SimpleWord} from "../word";
+import type {SimpleWord} from "../word";
 
 
-export interface ComparisonInformation extends Kind<"comparison"> {
+export interface ComparisonInformation {
 
-  readonly kind: "comparison";
+  readonly type: "comparison";
   readonly comparedWords: ReadonlyArray<SimpleWord>;
   readonly text: string;
   readonly hidden: boolean;
@@ -14,9 +13,9 @@ export interface ComparisonInformation extends Kind<"comparison"> {
 }
 
 
-export interface OtherInformation extends Kind<"meaning" | "usage" | "etymology" | "note" | "other"> {
+export interface OtherInformation {
 
-  readonly kind: "meaning" | "usage" | "etymology" | "note" | "other";
+  readonly type: "meaning" | "usage" | "etymology" | "note" | "other";
   readonly text: string;
   readonly hidden: boolean;
 
