@@ -156,8 +156,8 @@ describe("normal, suggest inflected forms", () => {
     expectHitMatches(dictionary, new NormalWordParameter("локоззе̂кровас", "spelling", "exact", createIgnoreOptions({})), 2617, [
       {kind: "inflection", inflection: {sort: "verbant", category: "adjective", voice: "active", phoricity: "substophoric", gender: "fire", case: "dative", definiteness: "definite"}}
     ]);
-    expectHitMatches(dictionary, new NormalWordParameter("ледо̀коззе̂клес", "spelling", "exact", createIgnoreOptions({})), 2617, [
-      {kind: "inflection", inflection: {sort: "verbant", category: "noun", voice: "passive", phoricity: "verbophoric", gender: "water", case: "dative", definiteness: "definite"}}
+    expectHitMatches(dictionary, new NormalWordParameter("до̀коззе̂клос", "spelling", "exact", createIgnoreOptions({})), 2617, [
+      {kind: "inflection", inflection: {sort: "verbant", category: "noun", voice: "passive", phoricity: "verbophoric", gender: "fire", case: "dative", definiteness: "indefinite"}}
     ]);
   });
   test("preposition", () => {

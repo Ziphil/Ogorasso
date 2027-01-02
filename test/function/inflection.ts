@@ -13,18 +13,18 @@ describe("inflections", () => {
       theme: "и",
       affixes: {prefixal: [], infixal: [], suffixal: [], terminal: []}
     } as Anatomy;
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("ци̂нат");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite"})).toBe("ци̂нта");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "dative", definiteness: "indefinite"})).toBe("ци̂нтос");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "ablative", definiteness: "indefinite"})).toBe("ци̂нтезам");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "instrumental", definiteness: "indefinite"})).toBe("ци̂нтут");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "locative", definiteness: "indefinite"})).toBe("ци̂нти");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("ци̂нтев");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "accusative", definiteness: "indefinite"})).toBe("ци̂нтовах");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("ци̂нтовзам");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "instrumental", definiteness: "indefinite"})).toBe("ци̂нтевот");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "definite"})).toBe("леци̂нат");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "instrumental", definiteness: "definite"})).toBe("лоци̂нтовот");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: false})).toBe("ци̂нат");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite", short: false})).toBe("ци̂нта");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "dative", definiteness: "indefinite", short: false})).toBe("ци̂нтос");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "ablative", definiteness: "indefinite", short: false})).toBe("ци̂нтезам");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "instrumental", definiteness: "indefinite", short: false})).toBe("ци̂нтут");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "locative", definiteness: "indefinite", short: false})).toBe("ци̂нти");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: false})).toBe("ци̂нтев");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "accusative", definiteness: "indefinite", short: false})).toBe("ци̂нтовах");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite", short: false})).toBe("ци̂нтовзам");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "instrumental", definiteness: "indefinite", short: false})).toBe("ци̂нтевот");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "definite", short: false})).toBe("леци̂нат");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "instrumental", definiteness: "definite", short: false})).toBe("лоци̂нтовот");
     expect(getForm(anatomy, {sort: "substant", category: "adjective", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("ци̂нтар");
     expect(getForm(anatomy, {sort: "substant", category: "adjective", phoricity: "verbophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("ци̂нтарозам");
   });
@@ -49,18 +49,18 @@ describe("inflections", () => {
       theme: "у",
       affixes: {prefixal: [], infixal: [], suffixal: [], terminal: []}
     } as Anatomy;
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("гу̂ббаш");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite"})).toBe("гу̂ббаша");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "dative", definiteness: "indefinite"})).toBe("гу̂ббашос");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "ablative", definiteness: "indefinite"})).toBe("гу̂ббашезам");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "instrumental", definiteness: "indefinite"})).toBe("гу̂ббашут");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "locative", definiteness: "indefinite"})).toBe("гу̂ббаши");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("гу̂ббашев");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "accusative", definiteness: "indefinite"})).toBe("гу̂ббашовах");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("гу̂ббашовзам");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "instrumental", definiteness: "indefinite"})).toBe("гу̂ббашевот");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "definite"})).toBe("легу̂ббаш");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "instrumental", definiteness: "definite"})).toBe("логу̂ббашовот");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: false})).toBe("гу̂ббаш");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite", short: false})).toBe("гу̂ббаша");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "dative", definiteness: "indefinite", short: false})).toBe("гу̂ббашос");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "ablative", definiteness: "indefinite", short: false})).toBe("гу̂ббашезам");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "instrumental", definiteness: "indefinite", short: false})).toBe("гу̂ббашут");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "locative", definiteness: "indefinite", short: false})).toBe("гу̂ббаши");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: false})).toBe("гу̂ббашев");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "accusative", definiteness: "indefinite", short: false})).toBe("гу̂ббашовах");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite", short: false})).toBe("гу̂ббашовзам");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "instrumental", definiteness: "indefinite", short: false})).toBe("гу̂ббашевот");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "definite", short: false})).toBe("легу̂ббаш");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "instrumental", definiteness: "definite", short: false})).toBe("логу̂ббашовот");
     expect(getForm(anatomy, {sort: "substant", category: "adjective", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("гу̂ббашар");
     expect(getForm(anatomy, {sort: "substant", category: "adjective", phoricity: "verbophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("гу̂ббашрозам");
   });
@@ -85,18 +85,18 @@ describe("inflections", () => {
       theme: "и",
       affixes: {prefixal: [], infixal: [], suffixal: [], terminal: []}
     } as Anatomy;
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("хи̂лаффе");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite"})).toBe("хи̂лаффа");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "dative", definiteness: "indefinite"})).toBe("хи̂лаффос");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "ablative", definiteness: "indefinite"})).toBe("хи̂лаффезам");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "instrumental", definiteness: "indefinite"})).toBe("хи̂лаффут");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "locative", definiteness: "indefinite"})).toBe("хи̂лаффи");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("хи̂лаффев");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "accusative", definiteness: "indefinite"})).toBe("хи̂лаффовах");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("хи̂лаффовзам");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "instrumental", definiteness: "indefinite"})).toBe("хи̂лаффевот");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "definite"})).toBe("лехи̂лаффе");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "instrumental", definiteness: "definite"})).toBe("лохи̂лаффовот");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: false})).toBe("хи̂лаффе");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite", short: false})).toBe("хи̂лаффа");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "dative", definiteness: "indefinite", short: false})).toBe("хи̂лаффос");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "ablative", definiteness: "indefinite", short: false})).toBe("хи̂лаффезам");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "instrumental", definiteness: "indefinite", short: false})).toBe("хи̂лаффут");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "locative", definiteness: "indefinite", short: false})).toBe("хи̂лаффи");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: false})).toBe("хи̂лаффев");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "accusative", definiteness: "indefinite", short: false})).toBe("хи̂лаффовах");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite", short: false})).toBe("хи̂лаффовзам");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "instrumental", definiteness: "indefinite", short: false})).toBe("хи̂лаффевот");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "definite", short: false})).toBe("лехи̂лаффе");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "instrumental", definiteness: "definite", short: false})).toBe("лохи̂лаффовот");
     expect(getForm(anatomy, {sort: "substant", category: "adjective", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("хи̂лаффар");
     expect(getForm(anatomy, {sort: "substant", category: "adjective", phoricity: "verbophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("хи̂лаффарозам");
   });
@@ -121,18 +121,18 @@ describe("inflections", () => {
       theme: "и",
       affixes: {prefixal: [], infixal: [], suffixal: [], terminal: []}
     } as Anatomy;
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("ажжи̂баӈ");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite"})).toBe("ажжи̂бӈа");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "dative", definiteness: "indefinite"})).toBe("ажжи̂бӈос");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "ablative", definiteness: "indefinite"})).toBe("ажжи̂бӈезам");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "instrumental", definiteness: "indefinite"})).toBe("ажжи̂бӈут");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "locative", definiteness: "indefinite"})).toBe("ажжи̂бӈи");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("ажжи̂бӈев");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "accusative", definiteness: "indefinite"})).toBe("ажжи̂бӈовах");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("ажжи̂бӈовзам");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "instrumental", definiteness: "indefinite"})).toBe("ажжи̂бӈевот");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "definite"})).toBe("лежжи̂баӈ");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "instrumental", definiteness: "definite"})).toBe("ложжи̂бӈовот");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: false})).toBe("ажжи̂баӈ");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite", short: false})).toBe("ажжи̂бӈа");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "dative", definiteness: "indefinite", short: false})).toBe("ажжи̂бӈос");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "ablative", definiteness: "indefinite", short: false})).toBe("ажжи̂бӈезам");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "instrumental", definiteness: "indefinite", short: false})).toBe("ажжи̂бӈут");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "locative", definiteness: "indefinite", short: false})).toBe("ажжи̂бӈи");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: false})).toBe("ажжи̂бӈев");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "accusative", definiteness: "indefinite", short: false})).toBe("ажжи̂бӈовах");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite", short: false})).toBe("ажжи̂бӈовзам");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "instrumental", definiteness: "indefinite", short: false})).toBe("ажжи̂бӈевот");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "definite", short: false})).toBe("лежжи̂баӈ");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "instrumental", definiteness: "definite", short: false})).toBe("ложжи̂бӈовот");
     expect(getForm(anatomy, {sort: "substant", category: "adjective", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("ажжи̂бӈар");
     expect(getForm(anatomy, {sort: "substant", category: "adjective", phoricity: "verbophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("ажжи̂бӈарозам");
   });
@@ -342,18 +342,18 @@ describe("inflections", () => {
       kind: "exceptional",
       spelling: "хе̂е"
     } as Anatomy;
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("хе̂е");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite"})).toBe("хе̂а");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("хе̂овзам");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: false})).toBe("хе̂е");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite", short: false})).toBe("хе̂а");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite", short: false})).toBe("хе̂овзам");
   });
   test("exceptional: и̂цце", () => {
     const anatomy = {
       kind: "exceptional",
       spelling: "и̂цце"
     } as Anatomy;
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("и̂цце");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite"})).toBe("и̂цца");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("и̂ццовзам");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: false})).toBe("и̂цце");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite", short: false})).toBe("и̂цца");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite", short: false})).toBe("и̂ццовзам");
   });
   test("exceptional: ѐ", () => {
     const anatomy = {
@@ -374,18 +374,18 @@ describe("inflections", () => {
       kind: "exceptional",
       spelling: "анне̂с"
     } as Anatomy;
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("анне̂с");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite"})).toBe("анне̂са");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("анне̂совзам");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: false})).toBe("анне̂с");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite", short: false})).toBe("анне̂са");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite", short: false})).toBe("анне̂совзам");
   });
   test("exceptional: е̂ддо", () => {
     const anatomy = {
       kind: "exceptional",
       spelling: "е̂ддо"
     } as Anatomy;
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("е̂дде");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite"})).toBe("е̂дда");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("е̂ддовзам");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: false})).toBe("е̂дде");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite", short: false})).toBe("е̂дда");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite", short: false})).toBe("е̂ддовзам");
   });
   test("exceptional: ѝ", () => {
     const anatomy = {
@@ -410,25 +410,25 @@ describe("inflections", () => {
       kind: "exceptional",
       spelling: "ко̂вук"
     } as Anatomy;
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "nominative", definiteness: "indefinite"})).toBe("ко̂вук");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "accusative", definiteness: "indefinite"})).toBe("ко̂вук");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("ко̂замвук");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "instrumental", definiteness: "indefinite"})).toBe("ку̂твук");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "locative", definiteness: "indefinite"})).toBe("ке̂вук");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "nominative", definiteness: "indefinite"})).toBe("ко̂ввук");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "accusative", definiteness: "indefinite"})).toBe("ко̂вахвук");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("ко̂взамвук");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "instrumental", definiteness: "indefinite"})).toBe("ко̂вотвук");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "locative", definiteness: "indefinite"})).toBe("ко̂вевук");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "nominative", definiteness: "indefinite", short: false})).toBe("ко̂вук");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "accusative", definiteness: "indefinite", short: false})).toBe("ко̂вук");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "ablative", definiteness: "indefinite", short: false})).toBe("ко̂замвук");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "instrumental", definiteness: "indefinite", short: false})).toBe("ку̂твук");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "locative", definiteness: "indefinite", short: false})).toBe("ке̂вук");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "nominative", definiteness: "indefinite", short: false})).toBe("ко̂ввук");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "accusative", definiteness: "indefinite", short: false})).toBe("ко̂вахвук");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "ablative", definiteness: "indefinite", short: false})).toBe("ко̂взамвук");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "instrumental", definiteness: "indefinite", short: false})).toBe("ко̂вотвук");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "locative", definiteness: "indefinite", short: false})).toBe("ко̂вевук");
   });
   test("exceptional: ко̂ддеву", () => {
     const anatomy = {
       kind: "exceptional",
       spelling: "ко̂ддеву"
     } as Anatomy;
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "dative", definiteness: "indefinite"})).toBe("ко̂ддосву");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "ablative", definiteness: "indefinite"})).toBe("ко̂ддозамву");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "locative", definiteness: "indefinite"})).toBe("ко̂ддеву");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "dative", definiteness: "indefinite", short: false})).toBe("ко̂ддосву");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "ablative", definiteness: "indefinite", short: false})).toBe("ко̂ддозамву");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "locative", definiteness: "indefinite", short: false})).toBe("ко̂ддеву");
   });
   test("exceptional: е̂к", () => {
     const anatomy = {
@@ -449,17 +449,17 @@ describe("inflections", () => {
   test("random 1", () => {
     expect(getForm(
       {kind: "simplex", root: ["ў", "з", "ц"], pattern: {sort: "substant", type: "ground"}, theme: "у", affixes: {prefixal: [], infixal: ["‧ед‧"], suffixal: [], terminal: []}},
-      {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite"}
+      {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite", short: false}
     )).toBe("оду̂цца");
     expect(getForm(
       {kind: "simplex", root: ["ў", "з", "ц"], pattern: {sort: "substant", type: "ground"}, theme: "у", affixes: {prefixal: [], infixal: ["‧ед‧"], suffixal: [], terminal: []}},
-      {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "dative", definiteness: "definite"}
+      {sort: "substant", category: "base", phoricity: "substophoric", gender: "water", case: "dative", definiteness: "definite", short: false}
     )).toBe("лоду̂ццевас");
   });
   test("random 2", () => {
     expect(getForm(
       {kind: "simplex", root: ["т", "б", "ҙ"], pattern: {sort: "verbant", type: "doubleFinal"}, theme: "у", affixes: {prefixal: [], infixal: [], suffixal: ["‧ал‧"], terminal: ["‧ҙ"]}},
-      {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "ablative", definiteness: "definite"}
+      {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "ablative", definiteness: "definite", short: false}
     )).toBe("лотбу̂ззалозмаз");
   });
   test("random 3", () => {
@@ -475,13 +475,13 @@ describe("inflections", () => {
   test("random 4", () => {
     expect(getForm(
       {kind: "simplex", root: ["ҙ", "р", "с"], pattern: {sort: "substant", type: "doubleFinal"}, theme: "и", affixes: {prefixal: [], infixal: ["‧еб‧"], suffixal: [], terminal: []}},
-      {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "definite"}
+      {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "definite", short: false}
     )).toBe("лезби̂рассе");
   });
   test("random 5", () => {
     expect(getForm(
       {kind: "simplex", root: ["г", "т", "к"], pattern: {sort: "substant", type: "doubleInitial"}, theme: "и", affixes: {prefixal: ["бо‧"], infixal: [], suffixal: [], terminal: []}},
-      {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "definite"}
+      {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "definite", short: false}
     )).toBe("лебогги̂так");
   });
   test("random 6", () => {
@@ -493,11 +493,11 @@ describe("inflections", () => {
   test("random 7", () => {
     expect(getForm(
       {kind: "simplex", root: ["ӈ", "ч", "ў"], pattern: {sort: "substant", type: "doubleFinal"}, theme: "и", affixes: {prefixal: [], infixal: [], suffixal: [], terminal: []}},
-      {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"}
+      {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: false}
     )).toBe("ӈи̂чое");
     expect(getForm(
       {kind: "simplex", root: ["ӈ", "ч", "ў"], pattern: {sort: "substant", type: "doubleFinal"}, theme: "и", affixes: {prefixal: [], infixal: [], suffixal: [], terminal: []}},
-      {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite"}
+      {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite", short: false}
     )).toBe("ӈи̂чоа");
   });
   test("random 7", () => {

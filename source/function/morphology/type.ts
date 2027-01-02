@@ -32,7 +32,7 @@ export type SubstantInflection = {
   gender: Gender,
   case: Case,
   definiteness: Definiteness,
-  short?: boolean
+  short: boolean
 } | {
   sort: "substant",
   category: "adjective",
