@@ -1,5 +1,6 @@
 //
 
+import {assertNever} from "../../util/misc";
 import {Inflection, InflectionDescriptor} from "./type";
 
 
@@ -12,8 +13,7 @@ export function toInflectionSpecifier(inflection: Inflection): InflectionDescrip
     } else if (inflection.category === "prepositional") {
       return `substant.prepositional.${inflection.gender}`;
     } else {
-      inflection satisfies never;
-      throw new Error("cannot occur");
+      return assertNever(inflection);
     }
   } else if (inflection.sort === "verbant") {
     if (inflection.category === "base") {
@@ -21,8 +21,7 @@ export function toInflectionSpecifier(inflection: Inflection): InflectionDescrip
     } else if (inflection.category === "adjective" || inflection.category === "noun") {
       return `verbant.${inflection.category}.${inflection.voice}.${inflection.phoricity}.${inflection.gender}.${inflection.case}.${inflection.definiteness}`;
     } else {
-      inflection.category satisfies never;
-      throw new Error("cannot occur");
+      return assertNever(inflection.category);
     }
   } else if (inflection.sort === "preposition") {
     if (inflection.type === "single") {
@@ -30,13 +29,11 @@ export function toInflectionSpecifier(inflection: Inflection): InflectionDescrip
     } else if (inflection.type === "attached") {
       return `preposition.attached.${inflection.phoricity}.${inflection.case}`;
     } else {
-      inflection satisfies never;
-      throw new Error("cannot occur");
+      return assertNever(inflection);
     }
   } else if (inflection.sort === "particle") {
     return `particle.${inflection.type}`;
   } else {
-    inflection satisfies never;
-    throw new Error("cannot occur");
+    return assertNever(inflection);
   }
 }

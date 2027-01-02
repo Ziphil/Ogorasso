@@ -12,7 +12,14 @@ import {
 import {isConsonant, toGraphemes} from "../surfacing/grapheme";
 import {toInflectionSpecifier} from "./function";
 import {getInflectionAffixes} from "./inflection";
-import {Inflection, InflectionDescriptor, ParticleInflection, PrepositionInflection, SubstantInflection, VerbantInflection} from "./type";
+import {
+  Inflection,
+  InflectionDescriptor,
+  ParticleInflection,
+  PrepositionInflection,
+  SubstantInflection,
+  VerbantInflection
+} from "./type";
 
 
 export const EXCEPTIONAL_SURFACE_FORMS = new Map<string, Map<InflectionDescriptor, string>>([
@@ -52,8 +59,10 @@ export const EXCEPTIONAL_SURFACE_FORMS = new Map<string, Map<InflectionDescripto
 ]);
 
 /** 与えられた語形成情報と屈折種から、その屈折形を生成します。
- * 与えられた語形成情報と屈折種の組み合わせが理論上であっても不可能な場合は、`undefined` を返します。
- * 語基によっては、理論上可能な屈折形であっても実際に使われないことがあります (副詞語素がない語基の副詞形など) が、そうであっても理論上生成できるのであればその生成された屈折形を返します。*/
+ * この際、与えられた語形成情報と屈折種の組み合わせに対して、機械的に可能な限りとにかく何らかの形を返そうとし、どうしても生成できない場合に限って `undefined` を返します。
+ * そのため、この関数が返す屈折形には、以下の 2 種類の “存在しない形” も含まれます。
+ * - 文法的に存在しないもの (`possible` でない) — 人称代体言の定形など
+ * - 意味的に使われないもの (`actual` でない) — 火類名詞の語素しかない体言に対する水類形など */
 export function getForm(anatomy: Anatomy, inflection: Inflection): string | undefined {
   if (anatomy.kind === "simplex") {
     if (inflection.sort === "verbant" || inflection.sort === "substant") {
@@ -190,13 +199,6 @@ export const EXCEPTIONAL_STEM_UNDERLYING_FORMS = new Map<string, string>([
   ["хо̂ддо", "хо̂дд"], ["то̂ддо", "то̂дд"], ["е̂ддо", "йо̂дд"], ["ко̂ддо", "ко̂дд"], ["фо̂ддо", "фо̂дд"], ["аффо̂ддо", "ффо̂дд"], ["но̂ддо", "но̂дд"], ["анно̂ддо", "нно̂дд"], ["ажжо̂ддо", "жжо̂дд"],
   ["хо̂чче", "хо̂чч"], ["то̂чче", "то̂чч"], ["е̂чче", "йо̂чч"], ["ко̂чче", "ко̂чч"], ["фо̂чче", "фо̂чч"], ["аффо̂чче", "ффо̂чч"], ["но̂чче", "но̂чч"], ["анно̂чче", "нно̂чч"], ["ажжо̂чче", "жжо̂чч"],
   ["е̂к", "ъе̂к"]
-]);
-
-/** 曲用として短形をとる単語 (の辞書形) です。
- * 人称代体言のみが該当します。
- * 辞書では、人称代体言は短形と前置形が同じエントリーになっており、辞書形として前置形の方が採用されているため、ここでも前置形が格納されています。 */
-export const EXCEPTIONAL_SHORTS = new Set([
-  "ѐ", "зѐ", "шѐ", "бамѐ", "цѐ"
 ]);
 
 /** 活用接辞のない語幹部分の基層形を計算します。
