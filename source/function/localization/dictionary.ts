@@ -1,6 +1,6 @@
 //
 
-import type {EquivalentType} from "../../dictionary";
+import type {EquivalentType, RelationType} from "../../dictionary";
 import type {NaturalLocale} from "./type";
 
 
@@ -32,4 +32,15 @@ export function localizeEquivalentType(type: EquivalentType, locale: NaturalLoca
 
 export function localizeEquivalentTypeSegment(type: EquivalentType[number], locale: NaturalLocale): string {
   return EQUIVALENT_TYPE_LABEL_MAP[type][locale];
+}
+
+const RELATION_TYPE_LABEL_MAP = {
+  synonymous: {ja: "類義語素", en: "Synonymous"},
+  antonymous: {ja: "対義語素", en: "Antonymous"},
+  interchangeable: {ja: "同義語素", en: "Interchangeable"},
+  other: {ja: "関連語", en: "Other"}
+} as const satisfies Record<RelationType, Record<NaturalLocale, string>>;
+
+export function localizeRelationType(type: RelationType, locale: NaturalLocale): string {
+  return RELATION_TYPE_LABEL_MAP[type][locale];
 }
