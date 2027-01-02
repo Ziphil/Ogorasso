@@ -3,39 +3,8 @@
 import {assertNever} from "../../util/misc";
 import {Anatomy} from "../anatomy";
 import {getInflectionSort} from "./form";
-import {Definiteness, Gender, Voice} from "./type";
+import {AdverbType, Case, Definiteness, Gender, Person, Phoricity, Tense, Voice} from "./type";
 
-
-export type SubstantInflectionForPossibility = {
-  sort: "substant",
-  category: "base",
-  definiteness: Definiteness
-} | {
-  sort: "substant",
-  category: "adjective"
-} | {
-  sort: "substant",
-  category: "adverb"
-} | {
-  sort: "substant",
-  category: "prepositional"
-};
-export type VerbantInflectionForPossibility = {
-  sort: "verbant",
-  category: "base",
-  voice: Voice
-} | {
-  sort: "verbant",
-  category: "noun",
-  voice: Voice,
-  gender: Gender,
-  definiteness: Definiteness
-} | {
-  sort: "verbant",
-  category: "adjective",
-  voice: Voice
-};
-export type InflectionForPossibility = SubstantInflectionForPossibility | VerbantInflectionForPossibility;
 
 const PERSONAL_SHORT_SUBSTANT_SPELLINGS = new Set([
   "ѐ", "зѐ", "шѐ", "бамѐ", "цѐ"
@@ -44,7 +13,9 @@ const DEMONSTRATIVE_SHORT_PROSUBSTANT_SPELLINGS = new Set([
   "хѐ", "тѐ", "ѝ", "кѐ", "фѐ", "аффѐ", "нѐ", "аннѐ", "ажжѐ"
 ]);
 
-/** 与えられた語形成情報に対して、与えられた屈折種が文法的に可能かどうかを判定します。 */
+/** 与えられた語形成情報に対して、与えられた屈折種が文法的に可能かどうか (文法的可能性) を判定します。
+ * 引数の `InflectionForPossibility` 型には省略可能プロパティが含まれていますが、これらのプロパティの値は文法的可能性に関与しないことを意味しています。
+ * ここに `Inflection` 型の値をそのまま渡せるようになっています。 */
 export function isInflectionPossible(anatomy: Anatomy, inflection: InflectionForPossibility): boolean {
   const inflectionSort = getInflectionSort(anatomy);
   if (inflectionSort === inflection.sort) {
@@ -115,3 +86,53 @@ export function isSubstantBaseFormShort(anatomy: Anatomy): boolean {
   const short = anatomy.kind === "exceptional" && (PERSONAL_SHORT_SUBSTANT_SPELLINGS.has(anatomy.spelling) || anatomy.spelling === "у");
   return short;
 }
+
+export type SubstantInflectionForPossibility = {
+  sort: "substant",
+  category: "base",
+  phoricity?: Phoricity,
+  gender?: Gender,
+  case?: Case,
+  definiteness: Definiteness,
+  short?: boolean
+} | {
+  sort: "substant",
+  category: "adjective",
+  phoricity?: Phoricity,
+  gender?: Gender,
+  case?: Case,
+  definiteness?: Definiteness
+} | {
+  sort: "substant",
+  category: "adverb",
+  type?: AdverbType
+} | {
+  sort: "substant",
+  category: "prepositional",
+  gender?: Gender
+};
+export type VerbantInflectionForPossibility = {
+  sort: "verbant",
+  category: "base",
+  voice: Voice,
+  tense?: Tense,
+  person?: Person,
+  gender?: Gender
+} | {
+  sort: "verbant",
+  category: "noun",
+  voice: Voice,
+  phoricity?: Phoricity,
+  gender: Gender,
+  case?: Case,
+  definiteness: Definiteness
+} | {
+  sort: "verbant",
+  category: "adjective",
+  voice: Voice,
+  phoricity?: Phoricity,
+  gender?: Gender,
+  case?: Case,
+  definiteness?: Definiteness
+};
+export type InflectionForPossibility = SubstantInflectionForPossibility | VerbantInflectionForPossibility;
