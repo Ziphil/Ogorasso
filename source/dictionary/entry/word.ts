@@ -31,7 +31,7 @@ export class Word extends SimpleWord {
   public readonly origin: Origin;
   public readonly oldSpellings: ReadonlyArray<string>;
   public readonly alternativeSpellings: ReadonlyArray<string>;
-  #inflectedFormSpecCache: ReadonlyMap<InflectionDescriptor, InflectedFormSpec> | null;
+  #cachedFormSpecMap: ReadonlyMap<InflectionDescriptor, FormSpec> | null;
 
   public constructor(initializer: Pick<Word, "number" | "spelling" | "sections" | "anatomy" | "origin" | "oldSpellings" | "alternativeSpellings">) {
     super(initializer);
@@ -40,19 +40,19 @@ export class Word extends SimpleWord {
     this.origin = initializer.origin;
     this.oldSpellings = initializer.oldSpellings;
     this.alternativeSpellings = initializer.alternativeSpellings;
-    this.#inflectedFormSpecCache = null;
+    this.#cachedFormSpecMap = null;
   }
 
   public preprocess(): void {
-    this.getInflectedFormCache();
+    this.getCachedFormSpecMap();
   }
 
-  public getAllPossibleInflectedFormSpecs(): ReadonlyArray<InflectedFormSpec> {
-    return Array.from(this.getInflectedFormCache().values());
+  public getAllPossibleFormSpecs(): ReadonlyArray<FormSpec> {
+    return Array.from(this.getCachedFormSpecMap().values());
   }
 
   public getForm(inflection: Inflection): string | undefined {
-    const spec = this.#inflectedFormSpecCache?.get(toInflectionDescriptor(inflection));
+    const spec = this.#cachedFormSpecMap?.get(toInflectionDescriptor(inflection));
     if (spec !== undefined) {
       return spec.form;
     } else {
@@ -65,10 +65,10 @@ export class Word extends SimpleWord {
     }
   }
 
-  private getInflectedFormCache(): ReadonlyMap<InflectionDescriptor, InflectedFormSpec> {
-    if (this.#inflectedFormSpecCache === null) {
+  private getCachedFormSpecMap(): ReadonlyMap<InflectionDescriptor, FormSpec> {
+    if (this.#cachedFormSpecMap === null) {
       const anatomy = this.anatomy?.toPlain() ?? null;
-      const specs = new Map<InflectionDescriptor, InflectedFormSpec>();
+      const specs = new Map<InflectionDescriptor, FormSpec>();
       if (anatomy !== null) {
         const inflections = getAllPossibleInflections(anatomy);
         for (const inflection of inflections) {
@@ -78,13 +78,13 @@ export class Word extends SimpleWord {
           }
         }
       }
-      this.#inflectedFormSpecCache = specs;
+      this.#cachedFormSpecMap = specs;
     }
-    return this.#inflectedFormSpecCache;
+    return this.#cachedFormSpecMap;
   }
 
 }
 
 
 export type Origin = "proper" | "loan" | "foreign";
-export type InflectedFormSpec = {inflection: Inflection, form: string};
+export type FormSpec = {inflection: Inflection, form: string};
