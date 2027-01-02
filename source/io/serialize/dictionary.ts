@@ -69,7 +69,7 @@ function serializeInflectedSpellings(word: Word): {} | null {
   if (word.anatomy !== null) {
     const plainAnatomy = word.anatomy.toPlain();
     if (plainAnatomy !== null) {
-      const inflectedSpellings = mapObjectKey(getAllPossibleForms(plainAnatomy), (descriptor) => localizeInflectionDescriptor(descriptor, "japanese"));
+      const inflectedSpellings = mapObjectKey(getAllPossibleForms(plainAnatomy), (descriptor) => localizeInflectionDescriptor(descriptor, "ja"));
       return inflectedSpellings;
     } else {
       return null;

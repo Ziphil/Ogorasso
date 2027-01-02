@@ -93,3 +93,6 @@ export type ParticleInflectionDescriptor = `particle.${"single" | "attached"}`;
 
 export type Inflection = VerbantInflection | SubstantInflection | PrepositionInflection | ParticleInflection;
 export type InflectionDescriptor = VerbantInflectionDescriptor | SubstantInflectionDescriptor | PrepositionInflectionDescriptor | ParticleInflectionDescriptor;
+
+type SegmentOf<S extends string> = S extends `${infer H}.${infer T}` ? H | SegmentOf<T> : S;
+export type InflectionDescriptorSegment = SegmentOf<InflectionDescriptor>;
