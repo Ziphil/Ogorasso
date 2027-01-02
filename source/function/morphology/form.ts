@@ -10,7 +10,7 @@ import {
   surfaceWeakConsonantsOnGraphemes
 } from "../surfacing";
 import {isConsonant, toGraphemes} from "../surfacing/grapheme";
-import {toInflectionSpecifier} from "./function";
+import {toInflectionDescriptor} from "./function";
 import {getInflectionAffixes} from "./inflection";
 import {
   Inflection,
@@ -76,7 +76,7 @@ export function getForm(anatomy: Anatomy, inflection: Inflection): string | unde
   } else if (anatomy.kind === "exceptional") {
     const exceptionalForms = EXCEPTIONAL_SURFACE_FORMS.get(anatomy.spelling);
     if (exceptionalForms) {
-      const surfaceForm = exceptionalForms.get(toInflectionSpecifier(inflection));
+      const surfaceForm = exceptionalForms.get(toInflectionDescriptor(inflection));
       if (surfaceForm !== undefined) {
         return surfaceForm;
       } else {
@@ -296,7 +296,7 @@ function getPrepositionSurfaceForm(anatomy: DefixAnatomy, inflection: Prepositio
   } else if (inflection.type === "attached") {
     const actualStem = (anatomy.spelling.endsWith("а")) ? anatomy.spelling.slice(0, -1) : anatomy.spelling;
     const additionalConsonant = (anatomy.spelling.length <= 2) ? "к" : "";
-    return `${actualStem}${additionalConsonant}${PREPOSITION_ATTACHED_SURFACE_FORMS.get(toInflectionSpecifier(inflection)) ?? ""}`;
+    return `${actualStem}${additionalConsonant}${PREPOSITION_ATTACHED_SURFACE_FORMS.get(toInflectionDescriptor(inflection)) ?? ""}`;
   } else {
     return assertNever(inflection);
   }

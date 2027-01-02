@@ -4,7 +4,7 @@ import {assertNever} from "../../util/misc";
 import {Inflection, InflectionDescriptor} from "./type";
 
 
-export function toInflectionSpecifier(inflection: Inflection): InflectionDescriptor {
+export function toInflectionDescriptor(inflection: Inflection): InflectionDescriptor {
   if (inflection.sort === "substant") {
     if (inflection.category === "base" || inflection.category === "adjective") {
       return `substant.${inflection.category}.${inflection.phoricity}.${inflection.gender}.${inflection.case}.${inflection.definiteness}`;

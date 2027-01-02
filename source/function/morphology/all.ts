@@ -3,7 +3,7 @@
 import {assertNever} from "../../util/misc";
 import {Anatomy} from "../anatomy";
 import {EXCEPTIONAL_SURFACE_FORMS, getForm, getInflectionSort} from "./form";
-import {toInflectionSpecifier} from "./function";
+import {toInflectionDescriptor} from "./function";
 import {isInflectionPossible, isSubstantBaseFormShort} from "./possibility";
 import {
   ADVERB_TYPES,
@@ -29,7 +29,7 @@ export function getAllPossibleInflections(anatomy: Anatomy): Array<Inflection> {
   if (exceptionalForms === undefined) {
     return inflections;
   } else {
-    const filteredInflections = inflections.filter((inflection) => exceptionalForms.has(toInflectionSpecifier(inflection)));
+    const filteredInflections = inflections.filter((inflection) => exceptionalForms.has(toInflectionDescriptor(inflection)));
     return filteredInflections;
   }
 }
@@ -147,7 +147,7 @@ export function getAllPossibleForms(anatomy: Anatomy): Record<InflectionDescript
   const forms = {} as Record<InflectionDescriptor, string | undefined>;
   for (const inflection of inflections) {
     const form = getForm(anatomy, inflection);
-    forms[toInflectionSpecifier(inflection)] = form;
+    forms[toInflectionDescriptor(inflection)] = form;
   }
   return forms;
 }
