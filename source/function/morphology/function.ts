@@ -27,7 +27,7 @@ export function toInflectionDescriptor(inflection: Inflection): InflectionDescri
     } else if (inflection.category === "adjective" || inflection.category === "noun") {
       return `verbant.${inflection.category}.${inflection.voice}.${inflection.phoricity}.${inflection.gender}.${inflection.case}.${inflection.definiteness}`;
     } else {
-      return assertNever(inflection.category);
+      return assertNever(inflection);
     }
   } else if (inflection.sort === "preposition") {
     if (inflection.type === "single") {

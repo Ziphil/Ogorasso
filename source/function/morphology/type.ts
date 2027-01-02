@@ -50,11 +50,11 @@ export type SubstantInflection = {
   gender: Gender
 };
 export type SubstantInflectionDescriptor =
-  `substant.${"base"}.${Phoricity}.${Gender}.${Case}.${Definiteness}` |
-  `substant.${"base"}.${Phoricity}.${Gender}.${Case}.${Definiteness}.short` |
-  `substant.${"adjective"}.${Phoricity}.${Gender}.${Case}.${Definiteness}` |
-  `substant.${"adverb"}.${AdverbType}` |
-  `substant.${"prepositional"}.${Gender}`;
+  `substant.base.${Phoricity}.${Gender}.${Case}.${Definiteness}` |
+  `substant.base.${Phoricity}.${Gender}.${Case}.${Definiteness}.short` |
+  `substant.adjective.${Phoricity}.${Gender}.${Case}.${Definiteness}` |
+  `substant.adverb.${AdverbType}` |
+  `substant.prepositional.${Gender}`;
 
 export type VerbantInflection = {
   sort: "verbant",
@@ -65,16 +65,25 @@ export type VerbantInflection = {
   gender: Gender
 } | {
   sort: "verbant",
-  category: "noun" | "adjective",
+  category: "noun",
   voice: Voice,
   phoricity: Phoricity,
   gender: Gender,
   case: Case,
   definiteness: Definiteness
-};
+} | {
+  sort: "verbant",
+  category: "adjective",
+  voice: Voice,
+  phoricity: Phoricity,
+  gender: Gender,
+  case: Case,
+  definiteness: Definiteness
+};;
 export type VerbantInflectionDescriptor =
-  `verbant.${"base"}.${Voice}.${Tense}.${Person}.${Gender}` |
-  `verbant.${"noun" | "adjective"}.${Voice}.${Phoricity}.${Gender}.${Case}.${Definiteness}`;
+  `verbant.base.${Voice}.${Tense}.${Person}.${Gender}` |
+  `verbant.noun.${Voice}.${Phoricity}.${Gender}.${Case}.${Definiteness}` |
+  `verbant.adjective.${Voice}.${Phoricity}.${Gender}.${Case}.${Definiteness}`;
 
 export type PrepositionInflection = {
   sort: "preposition",
