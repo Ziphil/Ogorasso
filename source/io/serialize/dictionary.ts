@@ -1,7 +1,7 @@
 //
 
 import {AnatomyRelation, Dictionary, RootEntry, Word} from "../../dictionary";
-import {decodeInflectionDescriptor, getAllPossibleForms} from "../../function";
+import {getAllPossibleForms, localizeInflectionDescriptor} from "../../function";
 import {assertNever, mapObjectKey} from "../../util/misc";
 
 
@@ -69,7 +69,7 @@ function serializeInflectedSpellings(word: Word): {} | null {
   if (word.anatomy !== null) {
     const plainAnatomy = word.anatomy.toPlain();
     if (plainAnatomy !== null) {
-      const inflectedSpellings = mapObjectKey(getAllPossibleForms(plainAnatomy), (descriptor) => decodeInflectionDescriptor(descriptor, "japanese"));
+      const inflectedSpellings = mapObjectKey(getAllPossibleForms(plainAnatomy), (descriptor) => localizeInflectionDescriptor(descriptor, "japanese"));
       return inflectedSpellings;
     } else {
       return null;

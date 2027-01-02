@@ -5,7 +5,7 @@ import {InflectionDescriptor} from "../morphology/type";
 
 export type NaturalLocale = "japanese" | "abbreviation";
 
-const INFLECTION_CODING_MAP = new Map<string, Record<NaturalLocale, string>>([
+const INFLECTION_LABEL_MAP = new Map<string, Record<NaturalLocale, string>>([
   ["verbant", {japanese: "用言", abbreviation: "VER"}],
   ["substant", {japanese: "体言", abbreviation: "SUB"}],
   ["preposition", {japanese: "前置辞", abbreviation: "PREP"}],
@@ -42,12 +42,12 @@ const INFLECTION_CODING_MAP = new Map<string, Record<NaturalLocale, string>>([
   ["attached", {japanese: "付随", abbreviation: "ATT"}]
 ]);
 
-export function decodeInflectionDescriptor(descriptor: InflectionDescriptor, locale: NaturalLocale): string {
+export function localizeInflectionDescriptor(descriptor: InflectionDescriptor, locale: NaturalLocale): string {
   const segments = descriptor.split(".");
-  const decodedSegments = segments.map((segment) => decodeInflectionDescriptorSegment(segment, locale));
-  return decodedSegments.join(".");
+  const localizedSegments = segments.map((segment) => localizeInflectionDescriptorSegment(segment, locale));
+  return localizedSegments.join(".");
 }
 
-export function decodeInflectionDescriptorSegment(segment: string, locale: NaturalLocale): string {
-  return INFLECTION_CODING_MAP.get(segment)?.[locale] ?? segment;
+export function localizeInflectionDescriptorSegment(segment: string, locale: NaturalLocale): string {
+  return INFLECTION_LABEL_MAP.get(segment)?.[locale] ?? segment;
 }

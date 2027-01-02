@@ -161,7 +161,7 @@
 このライブラリでは、離辞のうち語形変化を行う**前置辞** (`preposition`) と**小辞** (`particle`) のみ、語形成情報として保持している。
 
 ## 語形変化 (屈折)
-**関連するソースコード**: `source/function/morphology/*`, `source/function/coding/*`
+**関連するソースコード**: `source/function/morphology/*`, `source/function/localization/*`
 
 このライブラリで扱う語形変化は、以下の 4 種類である。
 単語に応じて、この 4 種類のうちのどれかの変化をする。
@@ -261,7 +261,7 @@
 各屈折形の屈折素性の値は `Inflection` 型で管理するが、これを文字列化して扱いやすくしたものが `InflectionDescriptor` である。
 これは、`Inflection` 型の各プロパティ値をピリオドで連結したものである。
 
-ただし、各屈折素性の値はソースコード中で使うための識別子なので、さらにこれを自然言語に翻訳する `decodeInflectionDescriptor` 関数が用意されている。
+ただし、各屈折素性の値はソースコード中で使うための識別子なので、さらにこれを自然言語での表記に変換する `localizeInflectionDescriptor` 関数が用意されている。
 
 ## 照合
 **関連するソースコード**: `source/function/collation/*`
