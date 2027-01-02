@@ -1,5 +1,6 @@
 //
 
+export * from "./actuality";
 export * from "./all";
 export * from "./form";
 export * from "./function";
