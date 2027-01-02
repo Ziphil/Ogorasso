@@ -38,7 +38,8 @@ const INFLECTION_LABEL_MAP = {
   firstPlural: {ja: "一人称複数", jaAbbr: "一複", en: "First plural", enAbbr: "1PL"},
   firstSingular: {ja: "一人称単数", jaAbbr: "一単", en: "First singular", enAbbr: "1SG"},
   single: {ja: "単独", jaAbbr: "独", en: "Single", enAbbr: "SNG"},
-  attached: {ja: "付随", jaAbbr: "付", en: "Attached", enAbbr: "ATT"}
+  attached: {ja: "付随", jaAbbr: "付", en: "Attached", enAbbr: "ATT"},
+  short: {ja: "短屈折", jaAbbr: "短", en: "Short", enAbbr: "SH"}
 } as const satisfies Record<InflectionDescriptorSegment, Record<NaturalLocaleWithAbbreviation, string>>;
 
 export function localizeInflectionDescriptor(descriptor: InflectionDescriptor, locale: NaturalLocaleWithAbbreviation): string {

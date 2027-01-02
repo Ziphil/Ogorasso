@@ -30,7 +30,7 @@ export class Dictionary {
    * これを実行しなくても正常に動作はしますが、読み込み直後に呼んでおくことで他の処理の高速化が期待できます。 */
   public preprocess(): void {
     for (const word of this.words) {
-      word.getAllPossibleInflectedFormSpecs();
+      word.preprocess();
     }
   }
 

@@ -6,8 +6,14 @@ import {Inflection, InflectionDescriptor} from "./type";
 
 export function toInflectionDescriptor(inflection: Inflection): InflectionDescriptor {
   if (inflection.sort === "substant") {
-    if (inflection.category === "base" || inflection.category === "adjective") {
-      return `substant.${inflection.category}.${inflection.phoricity}.${inflection.gender}.${inflection.case}.${inflection.definiteness}`;
+    if (inflection.category === "base") {
+      if (inflection.short) {
+        return `substant.base.${inflection.phoricity}.${inflection.gender}.${inflection.case}.${inflection.definiteness}.short`;
+      } else {
+        return `substant.base.${inflection.phoricity}.${inflection.gender}.${inflection.case}.${inflection.definiteness}`;
+      }
+    } else if (inflection.category === "adjective") {
+      return `substant.adjective.${inflection.phoricity}.${inflection.gender}.${inflection.case}.${inflection.definiteness}`;
     } else if (inflection.category === "adverb") {
       return `substant.adverb.${inflection.type}`;
     } else if (inflection.category === "prepositional") {

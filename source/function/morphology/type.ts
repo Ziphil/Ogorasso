@@ -50,7 +50,9 @@ export type SubstantInflection = {
   gender: Gender
 };
 export type SubstantInflectionDescriptor =
-  `substant.${"base" | "adjective"}.${Phoricity}.${Gender}.${Case}.${Definiteness}` |
+  `substant.${"base"}.${Phoricity}.${Gender}.${Case}.${Definiteness}` |
+  `substant.${"base"}.${Phoricity}.${Gender}.${Case}.${Definiteness}.short` |
+  `substant.${"adjective"}.${Phoricity}.${Gender}.${Case}.${Definiteness}` |
   `substant.${"adverb"}.${AdverbType}` |
   `substant.${"prepositional"}.${Gender}`;
 

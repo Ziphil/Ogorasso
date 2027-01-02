@@ -24,18 +24,18 @@ import {
 
 export const EXCEPTIONAL_SURFACE_FORMS = new Map<string, Map<InflectionDescriptor, string>>([
   ["у", new Map<InflectionDescriptor, string>([
-    ["substant.base.verbophoric.water.nominative.indefinite", "у"], ["substant.base.verbophoric.fire.nominative.indefinite", "у"],
-    ["substant.base.verbophoric.water.accusative.indefinite", "ух"], ["substant.base.verbophoric.fire.accusative.indefinite", "ух"],
-    ["substant.base.verbophoric.water.dative.indefinite", "ус"], ["substant.base.verbophoric.fire.dative.indefinite", "ус"],
-    ["substant.base.verbophoric.water.ablative.indefinite", "ум"], ["substant.base.verbophoric.fire.ablative.indefinite", "ум"],
-    ["substant.base.verbophoric.water.instrumental.indefinite", "ут"], ["substant.base.verbophoric.fire.instrumental.indefinite", "ут"],
-    ["substant.base.verbophoric.water.locative.indefinite", "у"], ["substant.base.verbophoric.fire.locative.indefinite", "у"],
-    ["substant.base.substophoric.water.nominative.indefinite", "ув"], ["substant.base.substophoric.fire.nominative.indefinite", "ув"],
-    ["substant.base.substophoric.water.accusative.indefinite", "увах"], ["substant.base.substophoric.fire.accusative.indefinite", "увах"],
-    ["substant.base.substophoric.water.dative.indefinite", "увас"], ["substant.base.substophoric.fire.dative.indefinite", "увас"],
-    ["substant.base.substophoric.water.ablative.indefinite", "увам"], ["substant.base.substophoric.fire.ablative.indefinite", "увам"],
-    ["substant.base.substophoric.water.instrumental.indefinite", "уват"], ["substant.base.substophoric.fire.instrumental.indefinite", "уват"],
-    ["substant.base.substophoric.water.locative.indefinite", "уве"], ["substant.base.substophoric.fire.locative.indefinite", "уве"]
+    ["substant.base.verbophoric.water.nominative.indefinite.short", "у"], ["substant.base.verbophoric.fire.nominative.indefinite.short", "у"],
+    ["substant.base.verbophoric.water.accusative.indefinite.short", "ух"], ["substant.base.verbophoric.fire.accusative.indefinite.short", "ух"],
+    ["substant.base.verbophoric.water.dative.indefinite.short", "ус"], ["substant.base.verbophoric.fire.dative.indefinite.short", "ус"],
+    ["substant.base.verbophoric.water.ablative.indefinite.short", "ум"], ["substant.base.verbophoric.fire.ablative.indefinite.short", "ум"],
+    ["substant.base.verbophoric.water.instrumental.indefinite.short", "ут"], ["substant.base.verbophoric.fire.instrumental.indefinite.short", "ут"],
+    ["substant.base.verbophoric.water.locative.indefinite.short", "у"], ["substant.base.verbophoric.fire.locative.indefinite.short", "у"],
+    ["substant.base.substophoric.water.nominative.indefinite.short", "ув"], ["substant.base.substophoric.fire.nominative.indefinite.short", "ув"],
+    ["substant.base.substophoric.water.accusative.indefinite.short", "увах"], ["substant.base.substophoric.fire.accusative.indefinite.short", "увах"],
+    ["substant.base.substophoric.water.dative.indefinite.short", "увас"], ["substant.base.substophoric.fire.dative.indefinite.short", "увас"],
+    ["substant.base.substophoric.water.ablative.indefinite.short", "увам"], ["substant.base.substophoric.fire.ablative.indefinite.short", "увам"],
+    ["substant.base.substophoric.water.instrumental.indefinite.short", "уват"], ["substant.base.substophoric.fire.instrumental.indefinite.short", "уват"],
+    ["substant.base.substophoric.water.locative.indefinite.short", "уве"], ["substant.base.substophoric.fire.locative.indefinite.short", "уве"]
   ])],
   ["ко̂вук", new Map<InflectionDescriptor, string>([
     ["substant.base.verbophoric.fire.nominative.indefinite", "ко̂вук"],

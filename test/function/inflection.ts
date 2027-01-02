@@ -400,10 +400,10 @@ describe("inflections", () => {
       kind: "exceptional",
       spelling: "у"
     } as Anatomy;
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite"})).toBe("у");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite"})).toBe("ух");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "locative", definiteness: "indefinite"})).toBe("у");
-    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "instrumental", definiteness: "indefinite"})).toBe("уват");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "nominative", definiteness: "indefinite", short: true})).toBe("у");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "water", case: "accusative", definiteness: "indefinite", short: true})).toBe("ух");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "verbophoric", gender: "fire", case: "locative", definiteness: "indefinite", short: true})).toBe("у");
+    expect(getForm(anatomy, {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "instrumental", definiteness: "indefinite", short: true})).toBe("уват");
   });
   test("exceptional: ко̂вук", () => {
     const anatomy = {

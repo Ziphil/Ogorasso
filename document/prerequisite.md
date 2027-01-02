@@ -260,6 +260,7 @@
 ### 屈折素性の表示
 各屈折形の屈折素性の値は `Inflection` 型で管理するが、これを文字列化して扱いやすくしたものが `InflectionDescriptor` である。
 これは、`Inflection` 型の各プロパティ値をピリオドで連結したものである。
+ただし、体言屈折の基本形の短屈折形 (`SubstantInflection.short` が `true`) については、末尾にさらに `.short` を付ける (例: `substant.base.verbophoric.water.nominative.indefinite.short`)。
 
 ただし、各屈折素性の値はソースコード中で使うための識別子なので、さらにこれを自然言語での表記に変換する `localizeInflectionDescriptor` 関数が用意されている。
 
