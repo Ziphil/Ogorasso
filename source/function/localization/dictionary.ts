@@ -27,7 +27,7 @@ const EQUIVALENT_TYPE_LABEL_MAP = {
 
 export function localizeEquivalentType(type: EquivalentType, locale: NaturalLocale): string {
   const localizedSegments = type.map((segment) => localizeEquivalentTypeSegment(segment, locale));
-  return localizedSegments.join(",");
+  return localizedSegments.join(", ");
 }
 
 export function localizeEquivalentTypeSegment(type: EquivalentType[number], locale: NaturalLocale): string {
