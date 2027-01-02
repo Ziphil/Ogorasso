@@ -32,7 +32,7 @@ export type SubstantInflection = {
   gender: Gender,
   case: Case,
   definiteness: Definiteness,
-  short?: boolean
+  short: boolean
 } | {
   sort: "substant",
   category: "adjective",
@@ -50,9 +50,11 @@ export type SubstantInflection = {
   gender: Gender
 };
 export type SubstantInflectionDescriptor =
-  `substant.${"base" | "adjective"}.${Phoricity}.${Gender}.${Case}.${Definiteness}` |
-  `substant.${"adverb"}.${AdverbType}` |
-  `substant.${"prepositional"}.${Gender}`;
+  `substant.base.${Phoricity}.${Gender}.${Case}.${Definiteness}` |
+  `substant.base.${Phoricity}.${Gender}.${Case}.${Definiteness}.short` |
+  `substant.adjective.${Phoricity}.${Gender}.${Case}.${Definiteness}` |
+  `substant.adverb.${AdverbType}` |
+  `substant.prepositional.${Gender}`;
 
 export type VerbantInflection = {
   sort: "verbant",
@@ -63,16 +65,25 @@ export type VerbantInflection = {
   gender: Gender
 } | {
   sort: "verbant",
-  category: "noun" | "adjective",
+  category: "noun",
   voice: Voice,
   phoricity: Phoricity,
   gender: Gender,
   case: Case,
   definiteness: Definiteness
-};
+} | {
+  sort: "verbant",
+  category: "adjective",
+  voice: Voice,
+  phoricity: Phoricity,
+  gender: Gender,
+  case: Case,
+  definiteness: Definiteness
+};;
 export type VerbantInflectionDescriptor =
-  `verbant.${"base"}.${Voice}.${Tense}.${Person}.${Gender}` |
-  `verbant.${"noun" | "adjective"}.${Voice}.${Phoricity}.${Gender}.${Case}.${Definiteness}`;
+  `verbant.base.${Voice}.${Tense}.${Person}.${Gender}` |
+  `verbant.noun.${Voice}.${Phoricity}.${Gender}.${Case}.${Definiteness}` |
+  `verbant.adjective.${Voice}.${Phoricity}.${Gender}.${Case}.${Definiteness}`;
 
 export type PrepositionInflection = {
   sort: "preposition",
@@ -93,3 +104,6 @@ export type ParticleInflectionDescriptor = `particle.${"single" | "attached"}`;
 
 export type Inflection = VerbantInflection | SubstantInflection | PrepositionInflection | ParticleInflection;
 export type InflectionDescriptor = VerbantInflectionDescriptor | SubstantInflectionDescriptor | PrepositionInflectionDescriptor | ParticleInflectionDescriptor;
+
+type SegmentOf<S extends string> = S extends `${infer H}.${infer T}` ? H | SegmentOf<T> : S;
+export type InflectionDescriptorSegment = SegmentOf<InflectionDescriptor>;

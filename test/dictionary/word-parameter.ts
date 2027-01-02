@@ -58,6 +58,13 @@ describe("normal", () => {
   test("regular match with invalid regexp", () => {
     expectHitNumbers(dictionary, new NormalWordParameter("(", "spelling", "regular", createIgnoreOptions({})), []);
   });
+  test("on terms", () => {
+    expectHitNumbers(dictionary, new NormalWordParameter("小麦", "term", "exact", createIgnoreOptions({})), [3066]);
+    expectHitNumbers(dictionary, new NormalWordParameter("月", "term", "exact", createIgnoreOptions({})), [120, 126]);
+    expectHitNumbers(dictionary, new NormalWordParameter("曲が", "term", "prefix", createIgnoreOptions({})), [1501, 2488]);
+    expectHitNumbers(dictionary, new NormalWordParameter("叩く", "term", "suffix", createIgnoreOptions({})), [3038]);
+    expectHitNumbers(dictionary, new NormalWordParameter("人工言語", "term", "part", createIgnoreOptions({})), [625, 1311]);
+  });
   test("search modes", () => {
     expectHitNumbers(dictionary, new NormalWordParameter("枕", "term", "exact", createIgnoreOptions({})), [2652]);
     expectHitNumbers(dictionary, new NormalWordParameter("枕", "spelling", "exact", createIgnoreOptions({})), []);
@@ -65,13 +72,6 @@ describe("normal", () => {
     expectHitNumbers(dictionary, new NormalWordParameter("ху̂ллад", "term", "exact", createIgnoreOptions({})), []);
     expectHitNumbers(dictionary, new NormalWordParameter("ху̂ллад", "both", "exact", createIgnoreOptions({})), [3040]);
     expectHitNumbers(dictionary, new NormalWordParameter("笛", "both", "exact", createIgnoreOptions({})), [3040]);
-  });
-  test("on terms", () => {
-    expectHitNumbers(dictionary, new NormalWordParameter("小麦", "term", "exact", createIgnoreOptions({})), [3066]);
-    expectHitNumbers(dictionary, new NormalWordParameter("月", "term", "exact", createIgnoreOptions({})), [120, 126]);
-    expectHitNumbers(dictionary, new NormalWordParameter("曲が", "term", "prefix", createIgnoreOptions({})), [1501, 2488]);
-    expectHitNumbers(dictionary, new NormalWordParameter("叩く", "term", "suffix", createIgnoreOptions({})), [3038]);
-    expectHitNumbers(dictionary, new NormalWordParameter("人工言語", "term", "part", createIgnoreOptions({})), [625, 1311]);
   });
   test("ignore diacritics", () => {
     expectHitNumbers(dictionary, new NormalWordParameter("мурраҕ", "spelling", "exact", createIgnoreOptions({})), []);
@@ -128,7 +128,7 @@ describe("normal, suggest inflected forms", () => {
       {kind: "direct"}
     ]);
   });
-  test("substant", () => {
+  test("inflection match, substant", () => {
     expectHitMatches(dictionary, new NormalWordParameter("лоти̂ввамов", "spelling", "exact", createIgnoreOptions({})), 3066, [
       {kind: "inflection", inflection: {sort: "substant", category: "base", phoricity: "substophoric", gender: "fire", case: "nominative", definiteness: "definite", short: false}}
     ]);
@@ -143,7 +143,7 @@ describe("normal, suggest inflected forms", () => {
       {kind: "inflection", inflection: {sort: "substant", category: "prepositional", gender: "water"}}
     ]);
   });
-  test("verbant", () => {
+  test("inflection match, verbant", () => {
     expectHitMatches(dictionary, new NormalWordParameter("текоззе̂к", "spelling", "exact", createIgnoreOptions({})), 2617, [
       {kind: "inflection", inflection: {sort: "verbant", category: "base", voice: "active", tense: "present", person: "second", gender: "water"}}
     ]);
@@ -156,11 +156,11 @@ describe("normal, suggest inflected forms", () => {
     expectHitMatches(dictionary, new NormalWordParameter("локоззе̂кровас", "spelling", "exact", createIgnoreOptions({})), 2617, [
       {kind: "inflection", inflection: {sort: "verbant", category: "adjective", voice: "active", phoricity: "substophoric", gender: "fire", case: "dative", definiteness: "definite"}}
     ]);
-    expectHitMatches(dictionary, new NormalWordParameter("ледо̀коззе̂клес", "spelling", "exact", createIgnoreOptions({})), 2617, [
-      {kind: "inflection", inflection: {sort: "verbant", category: "noun", voice: "passive", phoricity: "verbophoric", gender: "water", case: "dative", definiteness: "definite"}}
+    expectHitMatches(dictionary, new NormalWordParameter("до̀коззе̂клос", "spelling", "exact", createIgnoreOptions({})), 2617, [
+      {kind: "inflection", inflection: {sort: "verbant", category: "noun", voice: "passive", phoricity: "verbophoric", gender: "fire", case: "dative", definiteness: "indefinite"}}
     ]);
   });
-  test("preposition", () => {
+  test("inflection match, preposition", () => {
     expectHitMatches(dictionary, new NormalWordParameter("вос", "spelling", "exact", createIgnoreOptions({})), 280, [
       {kind: "direct"},
       {kind: "inflection", inflection: {sort: "preposition", type: "single"}}
@@ -172,7 +172,7 @@ describe("normal, suggest inflected forms", () => {
       {kind: "inflection", inflection: {sort: "preposition", type: "attached", phoricity: "substophoric", case: "ablative"}}
     ]);
   });
-  test("particle", () => {
+  test("inflection match, particle", () => {
     expectHitMatches(dictionary, new NormalWordParameter("бал", "spelling", "exact", createIgnoreOptions({})), 396, [
       {kind: "direct"},
       {kind: "inflection", inflection: {sort: "particle", type: "single"}}

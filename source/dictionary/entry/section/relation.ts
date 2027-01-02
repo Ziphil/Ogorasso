@@ -6,14 +6,15 @@ import type {SectionKind} from "./section";
 
 export interface Relation<K extends SectionKind = SectionKind> {
 
-  readonly type: RelationTypeMap[K];
+  readonly type: RelationTypeOf[K];
   readonly word: SimpleWord;
 
 }
 
 
-export type RelationTypeMap = {
+export type RelationTypeOf = {
   word: "synonymous" | "antonymous" | "interchangeable" | "other",
   root: "other",
   affix: "other"
 };
+export type RelationType = RelationTypeOf[keyof RelationTypeOf];

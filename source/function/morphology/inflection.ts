@@ -46,7 +46,7 @@ export function getInflectionAffixes(inflection: Inflection): InflectionAffixes 
         suffixal: [...categoryAffixes.suffixal, ...baseAffixes.suffixal]
       };
     } else {
-      return assertNever(inflection.category);
+      return assertNever(inflection);
     }
   } else if (inflection.sort === "preposition" || inflection.sort === "particle") {
     return {prefixal: [], suffixal: []};

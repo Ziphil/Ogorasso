@@ -33,7 +33,7 @@ export class NormalWordParameter {
       matches.push({kind: "direct"});
     }
     if (this.matchers.inflection !== null) {
-      for (const {inflection, form} of word.getAllPossibleInflectedFormSpecs()) {
+      for (const {inflection, form} of word.getAllPossibleFormSpecs()) {
         if (this.matchers.inflection(form)) {
           matches.push({kind: "inflection", inflection});
         }

@@ -1,6 +1,6 @@
 //
 
-import {Inflection, getAllPossibleInflections, getForm} from "../../function";
+import {Inflection, InflectionDescriptor, getAllPossibleInflections, getForm, toInflectionDescriptor} from "../../function";
 import {calcSpellingCollationKey} from "../../function/collation/collation";
 import type {SpellingCollationKey} from "../../function/collation/collation";
 import type {AnatomyRelation} from "../anatomy";
@@ -31,7 +31,9 @@ export class Word extends SimpleWord {
   public readonly origin: Origin;
   public readonly oldSpellings: ReadonlyArray<string>;
   public readonly alternativeSpellings: ReadonlyArray<string>;
-  #inflectedFormSpecs: ReadonlyArray<InflectedFormSpec> | null;
+
+  #cachedAllPossibleFormSpecs: ReadonlyArray<FormSpec> | null;
+  #cachedAllPossibleFormSpecMap: ReadonlyMap<InflectionDescriptor, FormSpec> | null;
 
   public constructor(initializer: Pick<Word, "number" | "spelling" | "sections" | "anatomy" | "origin" | "oldSpellings" | "alternativeSpellings">) {
     super(initializer);
@@ -40,40 +42,55 @@ export class Word extends SimpleWord {
     this.origin = initializer.origin;
     this.oldSpellings = initializer.oldSpellings;
     this.alternativeSpellings = initializer.alternativeSpellings;
-    this.#inflectedFormSpecs = null;
+    this.#cachedAllPossibleFormSpecs = null;
+    this.#cachedAllPossibleFormSpecMap = null;
   }
 
-  public getAllPossibleInflectedFormSpecs(): ReadonlyArray<InflectedFormSpec> {
-    if (this.#inflectedFormSpecs === null) {
-      this.#inflectedFormSpecs = this.calcAllPossibleInflectedFormSpecs();
-    }
-    return this.#inflectedFormSpecs;
+  public preprocess(): void {
+    this.getCachedAllPossibleFormSpecs();
   }
 
-  private calcAllPossibleInflectedFormSpecs(): ReadonlyArray<InflectedFormSpec> {
-    const anatomy = this.anatomy?.toPlain() ?? null;
-    if (anatomy !== null) {
-      const inflections = getAllPossibleInflections(anatomy);
-      return inflections.flatMap((inflection) => {
-        const form = getForm(anatomy, inflection);
-        return (form !== undefined) ? [{inflection, form}] : [];
-      });
-    } else {
-      return [];
-    }
+  public getAllPossibleFormSpecs(): ReadonlyArray<FormSpec> {
+    return this.getCachedAllPossibleFormSpecs();
   }
 
   public getForm(inflection: Inflection): string | undefined {
-    const anatomy = this.anatomy?.toPlain() ?? null;
-    if (anatomy !== null) {
-      return getForm(anatomy, inflection);
+    const spec = this.#cachedAllPossibleFormSpecMap?.get(toInflectionDescriptor(inflection));
+    if (spec !== undefined) {
+      return spec.form;
     } else {
-      return undefined;
+      const anatomy = this.anatomy?.toPlain() ?? null;
+      return (anatomy !== null) ? getForm(anatomy, inflection) : undefined;
     }
+  }
+
+  private getCachedAllPossibleFormSpecs(): ReadonlyArray<FormSpec> {
+    if (this.#cachedAllPossibleFormSpecs === null) {
+      this.#cachedAllPossibleFormSpecs = Array.from(this.getCachedAllPossibleFormSpecMap().values());
+    }
+    return this.#cachedAllPossibleFormSpecs;
+  }
+
+  private getCachedAllPossibleFormSpecMap(): ReadonlyMap<InflectionDescriptor, FormSpec> {
+    if (this.#cachedAllPossibleFormSpecMap === null) {
+      const anatomy = this.anatomy?.toPlain() ?? null;
+      const map = new Map<InflectionDescriptor, FormSpec>();
+      if (anatomy !== null) {
+        const inflections = getAllPossibleInflections(anatomy);
+        for (const inflection of inflections) {
+          const form = getForm(anatomy, inflection);
+          if (form !== undefined) {
+            map.set(toInflectionDescriptor(inflection), {inflection, form});
+          }
+        }
+      }
+      this.#cachedAllPossibleFormSpecMap = map;
+    }
+    return this.#cachedAllPossibleFormSpecMap;
   }
 
 }
 
 
 export type Origin = "proper" | "loan" | "foreign";
-export type InflectedFormSpec = {inflection: Inflection, form: string};
+export type FormSpec = {inflection: Inflection, form: string};

@@ -10,25 +10,32 @@ import {
   surfaceWeakConsonantsOnGraphemes
 } from "../surfacing";
 import {isConsonant, toGraphemes} from "../surfacing/grapheme";
-import {toInflectionSpecifier} from "./function";
+import {toInflectionDescriptor} from "./function";
 import {getInflectionAffixes} from "./inflection";
-import {Inflection, InflectionDescriptor, ParticleInflection, PrepositionInflection, SubstantInflection, VerbantInflection} from "./type";
+import {
+  Inflection,
+  InflectionDescriptor,
+  ParticleInflection,
+  PrepositionInflection,
+  SubstantInflection,
+  VerbantInflection
+} from "./type";
 
 
 export const EXCEPTIONAL_SURFACE_FORMS = new Map<string, Map<InflectionDescriptor, string>>([
   ["у", new Map<InflectionDescriptor, string>([
-    ["substant.base.verbophoric.water.nominative.indefinite", "у"], ["substant.base.verbophoric.fire.nominative.indefinite", "у"],
-    ["substant.base.verbophoric.water.accusative.indefinite", "ух"], ["substant.base.verbophoric.fire.accusative.indefinite", "ух"],
-    ["substant.base.verbophoric.water.dative.indefinite", "ус"], ["substant.base.verbophoric.fire.dative.indefinite", "ус"],
-    ["substant.base.verbophoric.water.ablative.indefinite", "ум"], ["substant.base.verbophoric.fire.ablative.indefinite", "ум"],
-    ["substant.base.verbophoric.water.instrumental.indefinite", "ут"], ["substant.base.verbophoric.fire.instrumental.indefinite", "ут"],
-    ["substant.base.verbophoric.water.locative.indefinite", "у"], ["substant.base.verbophoric.fire.locative.indefinite", "у"],
-    ["substant.base.substophoric.water.nominative.indefinite", "ув"], ["substant.base.substophoric.fire.nominative.indefinite", "ув"],
-    ["substant.base.substophoric.water.accusative.indefinite", "увах"], ["substant.base.substophoric.fire.accusative.indefinite", "увах"],
-    ["substant.base.substophoric.water.dative.indefinite", "увас"], ["substant.base.substophoric.fire.dative.indefinite", "увас"],
-    ["substant.base.substophoric.water.ablative.indefinite", "увам"], ["substant.base.substophoric.fire.ablative.indefinite", "увам"],
-    ["substant.base.substophoric.water.instrumental.indefinite", "уват"], ["substant.base.substophoric.fire.instrumental.indefinite", "уват"],
-    ["substant.base.substophoric.water.locative.indefinite", "уве"], ["substant.base.substophoric.fire.locative.indefinite", "уве"]
+    ["substant.base.verbophoric.water.nominative.indefinite.short", "у"], ["substant.base.verbophoric.fire.nominative.indefinite.short", "у"],
+    ["substant.base.verbophoric.water.accusative.indefinite.short", "ух"], ["substant.base.verbophoric.fire.accusative.indefinite.short", "ух"],
+    ["substant.base.verbophoric.water.dative.indefinite.short", "ус"], ["substant.base.verbophoric.fire.dative.indefinite.short", "ус"],
+    ["substant.base.verbophoric.water.ablative.indefinite.short", "ум"], ["substant.base.verbophoric.fire.ablative.indefinite.short", "ум"],
+    ["substant.base.verbophoric.water.instrumental.indefinite.short", "ут"], ["substant.base.verbophoric.fire.instrumental.indefinite.short", "ут"],
+    ["substant.base.verbophoric.water.locative.indefinite.short", "у"], ["substant.base.verbophoric.fire.locative.indefinite.short", "у"],
+    ["substant.base.substophoric.water.nominative.indefinite.short", "ув"], ["substant.base.substophoric.fire.nominative.indefinite.short", "ув"],
+    ["substant.base.substophoric.water.accusative.indefinite.short", "увах"], ["substant.base.substophoric.fire.accusative.indefinite.short", "увах"],
+    ["substant.base.substophoric.water.dative.indefinite.short", "увас"], ["substant.base.substophoric.fire.dative.indefinite.short", "увас"],
+    ["substant.base.substophoric.water.ablative.indefinite.short", "увам"], ["substant.base.substophoric.fire.ablative.indefinite.short", "увам"],
+    ["substant.base.substophoric.water.instrumental.indefinite.short", "уват"], ["substant.base.substophoric.fire.instrumental.indefinite.short", "уват"],
+    ["substant.base.substophoric.water.locative.indefinite.short", "уве"], ["substant.base.substophoric.fire.locative.indefinite.short", "уве"]
   ])],
   ["ко̂вук", new Map<InflectionDescriptor, string>([
     ["substant.base.verbophoric.fire.nominative.indefinite", "ко̂вук"],
@@ -52,8 +59,10 @@ export const EXCEPTIONAL_SURFACE_FORMS = new Map<string, Map<InflectionDescripto
 ]);
 
 /** 与えられた語形成情報と屈折種から、その屈折形を生成します。
- * 与えられた語形成情報と屈折種の組み合わせが理論上であっても不可能な場合は、`undefined` を返します。
- * 語基によっては、理論上可能な屈折形であっても実際に使われないことがあります (副詞語素がない語基の副詞形など) が、そうであっても理論上生成できるのであればその生成された屈折形を返します。*/
+ * この際、与えられた語形成情報と屈折種の組み合わせに対して、機械的に可能な限りとにかく何らかの形を返そうとし、どうしても生成できない場合に限って `undefined` を返します。
+ * そのため、この関数が返す屈折形には、以下の 2 種類の “存在しない形” も含まれます。
+ * - 文法的に存在しないもの (`possible` でない) — 人称代体言の定形など
+ * - 意味的に使われないもの (`actual` でない) — 火類名詞の語素しかない体言に対する水類形など */
 export function getForm(anatomy: Anatomy, inflection: Inflection): string | undefined {
   if (anatomy.kind === "simplex") {
     if (inflection.sort === "verbant" || inflection.sort === "substant") {
@@ -67,7 +76,7 @@ export function getForm(anatomy: Anatomy, inflection: Inflection): string | unde
   } else if (anatomy.kind === "exceptional") {
     const exceptionalForms = EXCEPTIONAL_SURFACE_FORMS.get(anatomy.spelling);
     if (exceptionalForms) {
-      const surfaceForm = exceptionalForms.get(toInflectionSpecifier(inflection));
+      const surfaceForm = exceptionalForms.get(toInflectionDescriptor(inflection));
       if (surfaceForm !== undefined) {
         return surfaceForm;
       } else {
@@ -192,13 +201,6 @@ export const EXCEPTIONAL_STEM_UNDERLYING_FORMS = new Map<string, string>([
   ["е̂к", "ъе̂к"]
 ]);
 
-/** 曲用として短形をとる単語 (の辞書形) です。
- * 人称代体言のみが該当します。
- * 辞書では、人称代体言は短形と前置形が同じエントリーになっており、辞書形として前置形の方が採用されているため、ここでも前置形が格納されています。 */
-export const EXCEPTIONAL_SHORTS = new Set([
-  "ѐ", "зѐ", "шѐ", "бамѐ", "цѐ"
-]);
-
 /** 活用接辞のない語幹部分の基層形を計算します。
  * 語幹頭もしくは語幹末が重子音の場合でも、緩衝母音の а や е は付与されません (これは `getUnderlyingForm` 関数で付加される)。
  * また、語末型語型接辞は無視されます (これは活用接辞として扱って `getUnderlyingForm` 関数で追加する)。 */
@@ -294,7 +296,7 @@ function getPrepositionSurfaceForm(anatomy: DefixAnatomy, inflection: Prepositio
   } else if (inflection.type === "attached") {
     const actualStem = (anatomy.spelling.endsWith("а")) ? anatomy.spelling.slice(0, -1) : anatomy.spelling;
     const additionalConsonant = (anatomy.spelling.length <= 2) ? "к" : "";
-    return `${actualStem}${additionalConsonant}${PREPOSITION_ATTACHED_SURFACE_FORMS.get(toInflectionSpecifier(inflection)) ?? ""}`;
+    return `${actualStem}${additionalConsonant}${PREPOSITION_ATTACHED_SURFACE_FORMS.get(toInflectionDescriptor(inflection)) ?? ""}`;
   } else {
     return assertNever(inflection);
   }

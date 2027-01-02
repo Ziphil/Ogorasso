@@ -5,13 +5,15 @@ import {
   ComparisonInformation,
   Entry,
   Equivalent,
-  EquivalentTypeMap,
+  EquivalentType,
+  EquivalentTypeOf,
   Information,
   OtherInformation,
   PatternEntry,
   Phrase,
   Relation,
-  RelationTypeMap,
+  RelationType,
+  RelationTypeOf,
   RootEntry,
   Section,
   SectionKind,
@@ -145,7 +147,7 @@ export function deserializeSection<K extends SectionKind>(rawSection: any, kind:
 export function deserializeEquivalent<K extends SectionKind>(rawEquivalent: any, kind: K): Equivalent<K> {
   const [genre, termString] = extractGenre(rawEquivalent["termString"]);
   const equivalent = {
-    type: deserializeEquivalentType(rawEquivalent["titles"], kind) as EquivalentTypeMap[K],
+    type: deserializeEquivalentType(rawEquivalent["titles"], kind) as EquivalentTypeOf[K],
     genre,
     terms: rawEquivalent["terms"],
     termString,
@@ -155,7 +157,7 @@ export function deserializeEquivalent<K extends SectionKind>(rawEquivalent: any,
   return equivalent;
 }
 
-function deserializeEquivalentType(rawTitles: Array<string>, kind: SectionKind): EquivalentTypeMap[SectionKind] {
+function deserializeEquivalentType(rawTitles: Array<string>, kind: SectionKind): EquivalentType {
   const rawTitleString = rawTitles.join(",");
   if (kind === "word") {
     if (rawTitleString === "名詞,水類") {
@@ -280,13 +282,13 @@ export function deserializePhrase(rawPhrase: any): Phrase {
 
 export function deserializeRelation<K extends SectionKind>(rawRelation: any, kind: K): Relation<K> {
   const relation = {
-    type: deserializeRelationType(rawRelation["titles"], kind) as RelationTypeMap[K],
+    type: deserializeRelationType(rawRelation["titles"], kind) as RelationTypeOf[K],
     word: new SimpleWord({number: rawRelation["number"], spelling: rawRelation["spelling"]})
   } satisfies Relation<K>;
   return relation;
 }
 
-function deserializeRelationType(rawTitles: Array<string>, kind: SectionKind): RelationTypeMap[SectionKind] {
+function deserializeRelationType(rawTitles: Array<string>, kind: SectionKind): RelationType {
   const rawTitleString = rawTitles.join(",");
   if (kind === "word") {
     if (rawTitleString === "類義語素") {
