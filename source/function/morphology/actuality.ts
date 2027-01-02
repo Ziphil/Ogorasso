@@ -13,7 +13,7 @@ export function isInflectionActual(equivalentTypes: ReadonlyArray<EquivalentType
     if (inflection.category === "base") {
       return equivalentTypes.some((type) => type[0] === "adjective" || (type[0] === "noun" && (type[1] === inflection.gender || type[1] === "biclass")));
     } else if (inflection.category === "adjective") {
-      return true;
+      return equivalentTypes.some((type) => type[0] === "adjective" || type[0] === "noun");
     } else if (inflection.category === "adverb") {
       return equivalentTypes.some((type) => type[0] === "adverb" && type[1] === inflection.type);
     } else if (inflection.category === "prepositional") {
