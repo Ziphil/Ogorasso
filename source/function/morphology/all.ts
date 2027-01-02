@@ -4,7 +4,7 @@ import {assertNever} from "../../util/misc";
 import {Anatomy} from "../anatomy";
 import {EXCEPTIONAL_SURFACE_FORMS, getForm, getInflectionSort} from "./form";
 import {toInflectionDescriptor} from "./function";
-import {isInflectionPossible, isSubstantBaseFormShort} from "./possibility";
+import {isInflectionPossible} from "./possibility";
 import {
   ADVERB_TYPES,
   CASES,
@@ -38,16 +38,17 @@ function getAllPossibleInflectionsBySort(anatomy: Anatomy): Array<Inflection> {
   const sort = getInflectionSort(anatomy);
   if (sort === "substant") {
     const inflections = [] as Array<SubstantInflection>;
-    for (const category of ["base"] as const) {
-      const short = isSubstantBaseFormShort(anatomy);
-      for (const definiteness of DEFINITENESSES) {
-        const possible = isInflectionPossible(anatomy, {sort, category, definiteness});
-        if (possible) {
-          for (const phoricity of PHORICITIES) {
-            for (const gender of GENDERS) {
-              for (const caze of CASES) {
-                const inflection = {sort, category, phoricity, gender, case: caze, definiteness, short};
-                inflections.push(inflection);
+    for (const short of [false, true]) {
+      for (const category of ["base"] as const) {
+        for (const definiteness of DEFINITENESSES) {
+          const possible = isInflectionPossible(anatomy, {sort, category, definiteness, short});
+          if (possible) {
+            for (const phoricity of PHORICITIES) {
+              for (const gender of GENDERS) {
+                for (const caze of CASES) {
+                  const inflection = {sort, category, phoricity, gender, case: caze, definiteness, short};
+                  inflections.push(inflection);
+                }
               }
             }
           }

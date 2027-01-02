@@ -21,7 +21,11 @@ export function isInflectionPossible(anatomy: Anatomy, inflection: InflectionFor
   if (inflectionSort === inflection.sort) {
     if (anatomy.kind === "simplex") {
       if (inflection.sort === "substant") {
-        return true;
+        if (inflection.category === "base") {
+          return inflection.short === false;
+        } else {
+          return true;
+        }
       } else if (inflection.sort === "verbant") {
         if (inflection.category === "noun") {
           return inflection.gender === "fire" && inflection.definiteness === "indefinite";
@@ -34,8 +38,9 @@ export function isInflectionPossible(anatomy: Anatomy, inflection: InflectionFor
     } else if (anatomy.kind === "exceptional") {
       if (inflection.sort === "substant") {
         if (inflection.category === "base") {
+          const short = isSubstantBaseFormShort(anatomy);
           if (inflection.definiteness === "indefinite") {
-            return !DEMONSTRATIVE_SHORT_PROSUBSTANT_SPELLINGS.has(anatomy.spelling);
+            return inflection.short === short && !DEMONSTRATIVE_SHORT_PROSUBSTANT_SPELLINGS.has(anatomy.spelling);
           } else if (inflection.definiteness === "definite") {
             return false;
           } else {
@@ -94,7 +99,7 @@ export type SubstantInflectionForPossibility = {
   gender?: Gender,
   case?: Case,
   definiteness: Definiteness,
-  short?: boolean
+  short: boolean
 } | {
   sort: "substant",
   category: "adjective",
