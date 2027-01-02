@@ -92,7 +92,7 @@ function getAllPossibleInflectionsBySort(anatomy: Anatomy): Array<Inflection> {
     const inflections = [] as Array<VerbantInflection>;
     for (const category of ["base"] as const) {
       for (const voice of VOICES) {
-        const possible = isInflectionPossible(anatomy, {sort, voice});
+        const possible = isInflectionPossible(anatomy, {sort, category, voice});
         if (possible) {
           for (const tense of TENSES) {
             for (const person of PERSONS) {
@@ -105,15 +105,32 @@ function getAllPossibleInflectionsBySort(anatomy: Anatomy): Array<Inflection> {
         }
       }
     }
-    for (const category of ["adjective", "noun"] as const) {
+    for (const category of ["noun"] as const) {
       for (const voice of VOICES) {
-        const possible = isInflectionPossible(anatomy, {sort, voice});
+        for (const gender of GENDERS) {
+          for (const definiteness of DEFINITENESSES) {
+            const possible = isInflectionPossible(anatomy, {sort, category, voice, gender, definiteness});
+            if (possible) {
+              for (const phoricity of PHORICITIES) {
+                for (const caze of CASES) {
+                  const inflection = {sort, category, voice, phoricity, gender, case: caze, definiteness};
+                  inflections.push(inflection);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    for (const category of ["adjective"] as const) {
+      for (const voice of VOICES) {
+        const possible = isInflectionPossible(anatomy, {sort, category, voice});
         if (possible) {
           for (const phoricity of PHORICITIES) {
             for (const gender of GENDERS) {
               for (const caze of CASES) {
                 for (const definiteness of DEFINITENESSES) {
-                  const inflection = {sort, category, voice, phoricity, gender, case: caze, definiteness} as const;
+                  const inflection = {sort, category, voice, phoricity, gender, case: caze, definiteness};
                   inflections.push(inflection);
                 }
               }

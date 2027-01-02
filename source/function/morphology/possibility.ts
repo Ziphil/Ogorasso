@@ -3,7 +3,7 @@
 import {assertNever} from "../../util/misc";
 import {Anatomy} from "../anatomy";
 import {getInflectionSort} from "./form";
-import {Definiteness, Voice} from "./type";
+import {Definiteness, Gender, Voice} from "./type";
 
 
 export type SubstantInflectionForPossibility = {
@@ -22,6 +22,17 @@ export type SubstantInflectionForPossibility = {
 };
 export type VerbantInflectionForPossibility = {
   sort: "verbant",
+  category: "base",
+  voice: Voice
+} | {
+  sort: "verbant",
+  category: "noun",
+  voice: Voice,
+  gender: Gender,
+  definiteness: Definiteness
+} | {
+  sort: "verbant",
+  category: "adjective",
   voice: Voice
 };
 export type InflectionForPossibility = SubstantInflectionForPossibility | VerbantInflectionForPossibility;
@@ -38,7 +49,17 @@ export function isInflectionPossible(anatomy: Anatomy, inflection: InflectionFor
   const inflectionSort = getInflectionSort(anatomy);
   if (inflectionSort === inflection.sort) {
     if (anatomy.kind === "simplex") {
-      return true;
+      if (inflection.sort === "substant") {
+        return true;
+      } else if (inflection.sort === "verbant") {
+        if (inflection.category === "noun") {
+          return inflection.gender === "fire" && inflection.definiteness === "indefinite";
+        } else {
+          return true;
+        }
+      } else {
+        return assertNever(inflection);
+      }
     } else if (anatomy.kind === "exceptional") {
       if (inflection.sort === "substant") {
         if (inflection.category === "base") {
@@ -60,7 +81,11 @@ export function isInflectionPossible(anatomy: Anatomy, inflection: InflectionFor
         }
       } else if (inflection.sort === "verbant") {
         if (inflection.voice === "active") {
-          return true;
+          if (inflection.category === "noun") {
+            return inflection.gender === "fire" && inflection.definiteness === "indefinite";
+          } else {
+            return true;
+          }
         } else if (inflection.voice === "passive") {
           return false;
         } else {
